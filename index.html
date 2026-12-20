@@ -683,10 +683,10 @@
         .wb-num { font: 900 26px/1 "Playfair Display", Georgia, serif; font-variant-numeric: tabular-nums lining-nums; color: #fff; letter-spacing: -.01em; }
         .wb-label { font-size: 11px; line-height: 1.25; color: rgba(255,255,255,.58); min-width: 0; }
         .wb-sp { display: inline-flex; align-items: center; gap: 6px; }
-        .char-keys { display: inline-flex; align-items: center; gap: 2px; padding: 2px 6px 2px 4px; border-radius: 999px; background: rgba(20,14,4,.82); color: #f3d27a; font: 700 9px/1 "Space Mono", monospace; box-shadow: inset 0 0 0 1px rgba(232,185,35,.45); }
-        .char-keys .key-ico { width: 11px; height: 11px; transform: rotate(-35deg); }
-        .wb-key { display: inline-grid; place-items: center; width: 14px; height: 14px; color: #e8b923; filter: drop-shadow(0 0 6px rgba(232,185,35,.55)); }
-        .wb-key .key-ico { width: 15px; height: 15px; transform: rotate(-35deg); }
+        .char-keys { display: inline-flex; align-items: center; gap: 2px; padding: 1px 6px 1px 2px; white-space: nowrap; border-radius: 999px; background: rgba(24,12,6,.86); color: #f1b98d; font: 700 11px/1 "Space Mono", monospace; box-shadow: inset 0 0 0 1px rgba(217,132,79,.55), 0 1px 3px rgba(0,0,0,.35); }
+        .char-keys .key-ico { width: 18px; height: 18px; filter: drop-shadow(0 0 3px rgba(217,132,79,.45)); }
+        .wb-key { display: inline-grid; place-items: center; width: 18px; height: 18px; filter: drop-shadow(0 0 6px rgba(217,132,79,.55)); }
+        .wb-key .key-ico { width: 20px; height: 20px; }
         .wb-sphere { width: 14px; height: 14px; border-radius: 999px; flex: none;
             background: radial-gradient(circle at 35% 30%, #ffd2c2 0 12%, #ff4b3a 30%, #b3120a 70%, #5c0602); box-shadow: 0 0 10px rgba(255,75,58,.55), inset 0 0 0 1px rgba(255,210,194,.4); }
         .wb-rolls { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 11px 0; border-top: 1px solid rgba(255,255,255,.12); min-width: 0; }
@@ -3422,7 +3422,7 @@
         }
 
         // Llavecita de Mudae (dorada) para las fichas y la portada
-        const KEY_SVG = '<svg viewBox="0 0 24 24" class="key-ico" aria-hidden="true"><circle cx="7.5" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11.6 12H21M17.5 12v3.4M20.4 12v2.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+        const KEY_SVG = '<svg viewBox="-1 -1 26 26" class="key-ico" aria-hidden="true"><defs><linearGradient id="kgrad" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="18" y2="24"><stop offset="0" stop-color="#ffd6b0"/><stop offset=".45" stop-color="#d9844f"/><stop offset="1" stop-color="#8a3f1f"/></linearGradient></defs><g transform="rotate(-45 12 12)" fill="none" stroke="url(#kgrad)" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10.2C6.2 6.6 6.9 1.2 10 1.9c1.1.3 1.7 1.1 2 2 .3-.9.9-1.7 2-2 3.1-.7 3.8 4.7-2 8.3Z" stroke-width="2.1"/><path d="M12 10.4V23" stroke-width="2.5"/><path d="M12 18.2h3.4M12 21.4h4" stroke-width="2.2"/></g></svg>';
 
         function isAdminUser(user) {
             if (!user) return false;
@@ -4301,12 +4301,12 @@
                                 </button>
                             ` : ''}
                             <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between">
-                                <span class="px-2 py-0.5 rounded-full bg-gold text-ink font-mono text-[10px] font-bold shadow">
+                                <span class="px-2 py-0.5 rounded-full bg-gold text-ink font-mono text-[10px] font-bold shadow whitespace-nowrap">
                                     ${Number(char.kakera || 0).toLocaleString('es-ES')} ka
                                 </span>
                                 <span class="flex items-center gap-1">
                                     ${Number(char.keys) > 0 ? `<span class="char-keys" title="${Number(char.keys)} llave${Number(char.keys) === 1 ? '' : 's'} de este personaje">${KEY_SVG}${Number(char.keys)}</span>` : ''}
-                                    <span class="px-1.5 py-0.5 rounded-full bg-ink/80 text-white font-mono text-[9px] flex items-center gap-1">
+                                    <span class="px-1.5 py-0.5 rounded-full bg-ink/80 text-white font-mono text-[9px] flex items-center gap-1 whitespace-nowrap">
                                         ♥ ${likesCount}
                                     </span>
                                 </span>
