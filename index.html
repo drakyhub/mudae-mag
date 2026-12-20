@@ -876,6 +876,11 @@
         .gp-mhead h3 { font: 900 26px/1.1 "Playfair Display", Georgia, serif; margin-top: 4px; }
         .gp-mclose { width: 34px; height: 34px; border-radius: 99px; background: #23232b; color: #f4f1ea; font-size: 16px; flex: none; }
         .gp-mbody { padding: 16px 22px 22px; }
+        .gp-mbox { position: relative; }
+        .gp-confirm { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 24px; border-radius: 24px; background: rgba(12,12,16,.9); backdrop-filter: blur(3px); text-align: center; animation: gpIn .18s ease-out; }
+        .gp-confirm-t { font: 900 24px/1.15 "Playfair Display", Georgia, serif; color: #f4f1ea; }
+        .gp-confirm-s { color: rgba(244,241,234,.65); font-size: 14px; margin: 8px auto 18px; max-width: 34ch; }
+        .gp-confirm-b { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
         .gp-pips { display: flex; gap: 5px; margin: 2px 0 14px; }
         .gp-pips i { flex: 1; height: 6px; border-radius: 99px; background: rgba(255,255,255,.1); transition: background .3s; }
         .gp-pips i.on { background: linear-gradient(90deg, #d6ad3e, #fff1b0); box-shadow: 0 0 8px rgba(230,200,110,.5); }
@@ -960,6 +965,1178 @@
         [data-skin="gp-legend"] { --sk-bg: #0e0b14; --sk-surface: #171222; --sk-surface-2: #130f1c; --sk-ink: #f6efff; --sk-muted: #b7a6d6; --sk-line: #2f2445; --sk-accent: #f5d76e; --sk-on-accent: #1b1405; --sk-deep: #07050b;
             --sk-pattern: conic-gradient(from 200deg at 50% -10%, rgba(245,215,110,.18), rgba(168,85,247,.16), rgba(108,195,255,.12), rgba(245,215,110,.18)), repeating-conic-gradient(rgba(255,255,255,.035) 0 25%, transparent 0 50%); --sk-size: auto, 40px 40px; }
         html body[data-skin="gp-legend"] { color-scheme: dark; }
+
+        /* ===================== MUDAE ARENA ===================== */
+
+/* =====================================================================
+   MUDAE ARENA — DESIGN SYSTEM & ANIMATIONS (CSS AISLADO, PREFIJO .ar-*)
+   Estética: Editorial "MUDAE MAG" + Tablero TCG de Combate
+   Compatible con cualquier index.html sin depender de Tailwind.
+   ===================================================================== */
+:root {
+  /* Paleta Editorial MUDAE MAG */
+  --ar-paper: #faf6ee;
+  --ar-paper-alt: #f2ece0;
+  --ar-ink: #141312;
+  --ar-ink-soft: #4a453f;
+  --ar-border: #d8d0c0;
+  --ar-crimson: #b91c1c;
+  --ar-crimson-bright: #ef4444;
+  --ar-gold: #e5b32a;
+  --ar-gold-bright: #fde047;
+
+  /* Paleta Tablero de Combate */
+  --ar-mat-1: #161412;
+  --ar-mat-2: #241f1a;
+  --ar-mat-line: rgba(245, 224, 178, 0.08);
+  --ar-glass: rgba(25, 22, 19, 0.82);
+
+  /* 4 Tipos */
+  --ar-furia: #ef4444;
+  --ar-furia-bg: #450a0a;
+  --ar-furia-glow: rgba(239, 68, 68, 0.55);
+
+  --ar-mistico: #a855f7;
+  --ar-mistico-bg: #3b0764;
+  --ar-mistico-glow: rgba(168, 85, 247, 0.55);
+
+  --ar-astuto: #06b6d4;
+  --ar-astuto-bg: #083344;
+  --ar-astuto-glow: rgba(6, 182, 212, 0.55);
+
+  --ar-bastion: #eab308;
+  --ar-bastion-bg: #422006;
+  --ar-bastion-glow: rgba(234, 179, 8, 0.55);
+
+  /* Rarezas */
+  --ar-r-common: #94a3b8;
+  --ar-r-rare: #3b82f6;
+  --ar-r-epic: #a855f7;
+  --ar-r-legend: #f59e0b;
+  --ar-r-mythic: #ec4899;
+
+  --ar-radius: 14px;
+  --ar-shadow-print: 4px 4px 0 #141312;
+  --ar-font-display: "Impact", "Arial Black", system-ui, sans-serif;
+  --ar-font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ar-font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+#view-arena, #view-arena *, #ar-modal, #ar-modal * { box-sizing: border-box; }
+#view-arena { font-family: var(--ar-font-ui); color: var(--ar-ink); }
+
+/* ---------- SHELL PRINCIPAL / CABECERA EDITORIAL ---------- */
+.ar-shell {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.ar-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fffdf9;
+  border: 2px solid var(--ar-ink);
+  border-radius: 16px;
+  padding: 14px 18px;
+  box-shadow: var(--ar-shadow-print);
+  margin-bottom: 14px;
+}
+
+.ar-brand { display: flex; align-items: center; gap: 12px; }
+.ar-logo {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: var(--ar-ink);
+  color: var(--ar-gold-bright);
+  display: grid; place-items: center;
+  font-family: var(--ar-font-display);
+  font-size: 20px;
+  border: 2px solid var(--ar-gold);
+  box-shadow: 0 0 18px rgba(245, 197, 66, 0.35);
+}
+.ar-kicker {
+  font-family: var(--ar-font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--ar-crimson);
+  font-weight: 800;
+}
+.ar-title {
+  margin: 0;
+  font-family: var(--ar-font-display);
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.ar-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.ar-tab-btn {
+  border: 2px solid var(--ar-ink);
+  background: var(--ar-paper-alt);
+  color: var(--ar-ink);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: transform .12s, background .15s, box-shadow .15s;
+}
+.ar-tab-btn:hover { transform: translateY(-2px); box-shadow: 0 3px 0 var(--ar-ink); }
+.ar-tab-btn.active {
+  background: var(--ar-ink);
+  color: var(--ar-gold-bright);
+  box-shadow: 0 3px 0 var(--ar-crimson);
+}
+.ar-sound-btn {
+  border: 2px solid var(--ar-ink);
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ar-view { display: none; animation: ar-fade-in .28s ease; }
+.ar-view.active { display: block; }
+@keyframes ar-fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---------- BADGES Y CHIPS ---------- */
+.ar-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  font-family: var(--ar-font-mono);
+  border: 1.5px solid rgba(255,255,255,.18);
+}
+.ar-pill.ok { background: #14532d; color: #bbf7d0; border-color: #22c55e; }
+.ar-pill.warn { background: #713f12; color: #fef08a; border-color: #eab308; }
+.ar-pill.err { background: #7f1d1d; color: #fecaca; border-color: #ef4444; }
+.ar-pill.mod { background: var(--ar-crimson); color: #fff; border-color: var(--ar-gold); }
+
+/* ---------- TABLERO DE COMBATE (ARENA 3v3) ---------- */
+.ar-arena-frame {
+  position: relative;
+  border: 3px solid var(--ar-ink);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 50% 45%, #2e261f 0%, var(--ar-mat-2) 45%, var(--ar-mat-1) 100%);
+  box-shadow: 6px 6px 0 var(--ar-ink), inset 0 0 80px rgba(0,0,0,.65);
+  overflow: hidden;
+  color: #f8f5ef;
+}
+.ar-arena-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--ar-mat-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ar-mat-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+.ar-arena-frame.shake-sm { animation: ar-board-shake-sm .28s cubic-bezier(.36,.07,.19,.97); }
+.ar-arena-frame.shake-lg { animation: ar-board-shake-lg .46s cubic-bezier(.36,.07,.19,.97); }
+@keyframes ar-board-shake-sm {
+  0%,100%{transform:translate(0,0)}
+  20%{transform:translate(-5px,3px)} 40%{transform:translate(5px,-3px)}
+  60%{transform:translate(-3px,-2px)} 80%{transform:translate(3px,2px)}
+}
+@keyframes ar-board-shake-lg {
+  0%,100%{transform:translate(0,0) rotate(0)}
+  15%{transform:translate(-10px,6px) rotate(-.6deg)} 30%{transform:translate(10px,-5px) rotate(.6deg)}
+  45%{transform:translate(-7px,-4px) rotate(-.4deg)} 60%{transform:translate(7px,5px) rotate(.3deg)}
+  80%{transform:translate(-3px,2px)}
+}
+
+/* Partículas ambientales del tablero */
+#ar-ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Capa de efectos VFX encima de todo el tablero */
+#ar-vfx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  overflow: hidden;
+}
+
+/* Top HUD Broadcast */
+.ar-hud-top {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 16px;
+  background: linear-gradient(180deg, rgba(10,9,8,.92), rgba(20,18,16,.7));
+  border-bottom: 2px solid rgba(229,179,42,.35);
+}
+.ar-player-hud { display: flex; flex-direction: column; gap: 6px; }
+.ar-player-hud.right { align-items: flex-end; text-align: right; }
+.ar-player-name-row { display: flex; align-items: center; gap: 8px; }
+.ar-hud-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-weight: 900; font-size: 13px;
+  border: 2px solid var(--ar-gold);
+  background: linear-gradient(135deg, #3f3f46, #18181b);
+  box-shadow: 0 0 12px rgba(245,197,66,.25);
+}
+.ar-ko-pips { display: flex; gap: 4px; align-items: center; }
+.ar-ko-pip {
+  width: 13px; height: 13px; border-radius: 3px;
+  transform: rotate(45deg);
+  border: 1.5px solid #6b7280;
+  background: rgba(255,255,255,.06);
+  transition: all .25s ease;
+}
+.ar-ko-pip.lit {
+  background: var(--ar-crimson-bright);
+  border-color: #fecaca;
+  box-shadow: 0 0 10px var(--ar-crimson-bright);
+  animation: ar-pip-pop .35s ease;
+}
+@keyframes ar-pip-pop { 0%{transform:rotate(45deg) scale(1.7)} 100%{transform:rotate(45deg) scale(1)} }
+
+/* Orbes de Energía Kakera ⚡ */
+.ar-energy-bar { display: flex; align-items: center; gap: 5px; font-family: var(--ar-font-mono); font-size: 11px; }
+.ar-energy-orb {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 1.5px solid rgba(253,224,71,.35);
+  background: rgba(255,255,255,.06);
+  transition: all .22s ease;
+}
+.ar-energy-orb.full {
+  background: radial-gradient(circle at 35% 35%, #fff, #fde047 45%, #d97706 100%);
+  border-color: #fef9c3;
+  box-shadow: 0 0 10px rgba(253,224,71,.85);
+  animation: ar-orb-pulse 1.8s infinite ease-in-out;
+}
+@keyframes ar-orb-pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
+
+.ar-hud-center {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  text-align: center;
+}
+.ar-turn-badge {
+  background: var(--ar-gold);
+  color: var(--ar-ink);
+  font-family: var(--ar-font-display);
+  font-size: 16px;
+  padding: 2px 16px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  letter-spacing: .06em;
+  box-shadow: 0 0 16px rgba(229,179,42,.5);
+}
+.ar-turn-order {
+  display: flex; align-items: center; gap: 4px;
+  background: rgba(0,0,0,.45);
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.12);
+}
+.ar-to-chip {
+  width: 24px; height: 24px; border-radius: 50%;
+  font-size: 10px; font-weight: 900;
+  display: grid; place-items: center;
+  border: 2px solid #fff;
+  transition: transform .2s;
+}
+.ar-to-chip.now { transform: scale(1.22); box-shadow: 0 0 10px var(--ar-gold-bright); border-color: var(--ar-gold-bright); }
+.ar-to-chip.ally { background: #1e3a8a; }
+.ar-to-chip.enemy { background: #7f1d1d; }
+
+/* Zona de Batalla (3 Carriles vs 3 Carriles + Banquillo) */
+.ar-battlefield {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 112px 1fr 78px 1fr 112px;
+  gap: 10px;
+  padding: 18px 14px 12px;
+  align-items: center;
+  min-height: 360px;
+}
+
+/* Banquillo Lateral */
+.ar-bench {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: rgba(0,0,0,.36);
+  border: 1.5px dashed rgba(255,255,255,.18);
+  border-radius: 14px;
+  padding: 8px 6px;
+}
+.ar-bench-title {
+  font-family: var(--ar-font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: rgba(255,255,255,.55);
+  text-align: center;
+}
+.ar-bench-slot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(30,27,24,.92);
+  border: 1.5px solid rgba(255,255,255,.15);
+  border-radius: 9px;
+  padding: 4px 5px;
+  cursor: pointer;
+  transition: transform .15s, border-color .15s, box-shadow .15s;
+}
+.ar-bench-slot:hover { transform: scale(1.04); border-color: var(--ar-gold); }
+.ar-bench-slot.swap-ready {
+  border-color: #22c55e;
+  box-shadow: 0 0 12px rgba(34,197,94,.65);
+  animation: ar-pulse-green 1s infinite;
+}
+@keyframes ar-pulse-green { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+.ar-bench-slot.ko { opacity: .35; filter: grayscale(1); pointer-events: none; }
+.ar-bench-mini-av {
+  width: 28px; height: 28px; border-radius: 6px;
+  display: grid; place-items: center;
+  font-weight: 900; font-size: 11px; color: #fff;
+  flex-shrink: 0;
+}
+.ar-bench-meta { min-width: 0; flex: 1; }
+.ar-bench-name { font-size: 10px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ar-bench-hp { height: 4px; background: rgba(255,255,255,.15); border-radius: 99px; overflow: hidden; margin-top: 2px; }
+.ar-bench-hp > i { display: block; height: 100%; background: #22c55e; }
+
+/* Lado de 3 Carriles */
+.ar-side {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+  position: relative;
+}
+.ar-lane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px 8px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(0,0,0,.22));
+  border: 1.5px solid rgba(255,255,255,.1);
+  transition: border-color .2s, background .2s;
+}
+.ar-lane.lane-vanguard {
+  border-color: rgba(229,179,42,.38);
+  background: linear-gradient(180deg, rgba(229,179,42,.08), rgba(0,0,0,.28));
+}
+.ar-lane.synergy-linked {
+  box-shadow: inset 0 0 22px rgba(168,85,247,.25), 0 0 14px rgba(168,85,247,.25);
+  border-color: rgba(192,132,252,.7);
+}
+.ar-lane-label {
+  font-family: var(--ar-font-mono);
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: rgba(255,255,255,.6);
+}
+.ar-lane.lane-vanguard .ar-lane-label { color: var(--ar-gold-bright); }
+
+/* Divisor VS Central */
+.ar-clash-divider {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; position: relative; height: 100%;
+}
+.ar-clash-line {
+  width: 2px; height: 90px;
+  background: linear-gradient(180deg, transparent, var(--ar-gold), transparent);
+}
+.ar-vs-emblem {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ar-crimson), #450a0a);
+  border: 3px solid var(--ar-gold);
+  display: grid; place-items: center;
+  font-family: var(--ar-font-display);
+  font-size: 22px; color: #fff;
+  box-shadow: 0 0 26px rgba(239,68,68,.55), 0 0 8px rgba(253,224,71,.7);
+  animation: ar-vs-pulse 2.6s infinite ease-in-out;
+}
+@keyframes ar-vs-pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.07)} }
+
+/* Conector visual de Sinergia */
+.ar-synergy-tag {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #581c87, #7e22ce, #581c87);
+  color: #f3e8ff;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid #d8b4fe;
+  white-space: nowrap;
+  z-index: 6;
+  box-shadow: 0 0 14px rgba(168,85,247,.7);
+  animation: ar-synergy-glow 2s infinite ease-in-out;
+}
+@keyframes ar-synergy-glow { 0%,100%{box-shadow:0 0 10px rgba(168,85,247,.6)} 50%{box-shadow:0 0 20px rgba(216,180,254,.95)} }
+
+/* ---------- CARTA DE PERSONAJE TCG (REUTILIZABLE) ---------- */
+.ar-card {
+  position: relative;
+  width: 100%;
+  max-width: 158px;
+  border-radius: 13px;
+  background: #1d1b18;
+  color: #fff;
+  border: 2.5px solid var(--ar-r-common);
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  transform-style: preserve-3d;
+  transition: transform .18s ease, box-shadow .2s ease, border-color .2s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,.45);
+}
+.ar-card:hover { transform: translateY(-4px); }
+
+/* Rarezas */
+.ar-card.r-common { border-color: #94a3b8; }
+.ar-card.r-rare   { border-color: #3b82f6; box-shadow: 0 6px 18px rgba(59,130,246,.32); }
+.ar-card.r-epic   { border-color: #a855f7; box-shadow: 0 6px 20px rgba(168,85,247,.42); }
+.ar-card.r-legend { border-color: #f59e0b; box-shadow: 0 6px 24px rgba(245,158,11,.5); }
+.ar-card.r-mythic {
+  border-color: transparent;
+  background:
+    linear-gradient(#1b1620, #1b1620) padding-box,
+    linear-gradient(135deg, #ec4899, #f59e0b, #22d3ee, #a855f7, #ec4899) border-box;
+  background-size: 100% 100%, 300% 300%;
+  animation: ar-mythic-border 4s linear infinite;
+  box-shadow: 0 8px 28px rgba(236,72,153,.5);
+}
+@keyframes ar-mythic-border { 0%{background-position:0 0,0% 50%} 100%{background-position:0 0,300% 50%} }
+
+/* Nivel 5 borde dorado interior + shimmer */
+.ar-card.lv5::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(253,224,71,.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: ar-holo-sweep 3.4s infinite ease-in-out;
+  pointer-events: none;
+  z-index: 4;
+}
+@keyframes ar-holo-sweep {
+  0%, 40% { transform: translateX(-130%); }
+  75%, 100% { transform: translateX(130%); }
+}
+
+/* Recompensas del Gran Premio Mudae reutilizadas */
+.ar-card.gp-frame-holo {
+  border: 3px solid transparent !important;
+  background: linear-gradient(#1d1b18,#1d1b18) padding-box,
+              linear-gradient(135deg,#06b6d4,#a855f7,#ec4899,#facc15) border-box !important;
+  box-shadow: 0 0 22px rgba(168,85,247,.6) !important;
+}
+.ar-card.gp-frame-fire {
+  border: 3px solid #f97316 !important;
+  animation: ar-fire-flicker 1.2s infinite alternate !important;
+}
+@keyframes ar-fire-flicker {
+  from { box-shadow: 0 0 12px rgba(249,115,22,.6), 0 0 22px rgba(239,68,68,.35); }
+  to   { box-shadow: 0 0 22px rgba(251,191,36,.9), 0 0 34px rgba(239,68,68,.7); }
+}
+.ar-card.gp-frame-neon {
+  border: 3px solid #22d3ee !important;
+  animation: ar-neon-pulse 1.6s infinite alternate !important;
+}
+@keyframes ar-neon-pulse {
+  from { box-shadow: 0 0 10px rgba(34,211,238,.55); }
+  to   { box-shadow: 0 0 26px rgba(34,211,238,.95), inset 0 0 14px rgba(34,211,238,.25); }
+}
+
+/* Estados en batalla */
+.ar-card.in-field { animation: ar-breathe 3.2s infinite ease-in-out; }
+@keyframes ar-breathe { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)} }
+
+.ar-card.active-turn {
+  animation: ar-active-spotlight 1.4s infinite ease-in-out !important;
+  z-index: 8;
+}
+@keyframes ar-active-spotlight {
+  0%,100% { box-shadow: 0 0 0 3px var(--ar-gold-bright), 0 0 24px rgba(253,224,71,.7); transform: translateY(-5px) scale(1.03); }
+  50%     { box-shadow: 0 0 0 5px var(--ar-gold-bright), 0 0 36px rgba(253,224,71,.95); transform: translateY(-7px) scale(1.045); }
+}
+.ar-card.targetable {
+  box-shadow: 0 0 0 3px var(--ar-crimson-bright), 0 0 22px var(--ar-crimson-bright);
+  cursor: crosshair;
+}
+.ar-card.taunting::before {
+  content: "🛡️ PROVOCA";
+  position: absolute;
+  top: 28px; left: 50%; transform: translateX(-50%);
+  background: #ca8a04; color: #141312;
+  font-size: 8px; font-weight: 900;
+  padding: 1px 6px; border-radius: 99px;
+  z-index: 6; white-space: nowrap;
+  border: 1px solid #fef08a;
+  box-shadow: 0 0 10px rgba(234,179,8,.8);
+}
+.ar-card.stunned .ar-card-art { filter: saturate(.25) brightness(.75); }
+.ar-card.stunned::before {
+  content: "💫 ATURDIDO";
+  position: absolute;
+  top: 40%; left: 50%; transform: translate(-50%,-50%);
+  background: rgba(15,23,42,.88); color: #fde047;
+  font-size: 9px; font-weight: 900;
+  padding: 3px 7px; border-radius: 8px;
+  z-index: 7; white-space: nowrap;
+  border: 1px solid #fde047;
+}
+
+/* Animaciones de acción sobre cartas */
+.ar-card.anim-lunge-r { animation: ar-lunge-r .42s cubic-bezier(.22,1,.36,1) !important; z-index: 15; }
+.ar-card.anim-lunge-l { animation: ar-lunge-l .42s cubic-bezier(.22,1,.36,1) !important; z-index: 15; }
+@keyframes ar-lunge-r {
+  0%{transform:translateX(0) scale(1)} 30%{transform:translateX(-14px) rotate(-4deg)}
+  60%{transform:translateX(110px) scale(1.1) rotate(5deg)} 100%{transform:translateX(0) scale(1)}
+}
+@keyframes ar-lunge-l {
+  0%{transform:translateX(0) scale(1)} 30%{transform:translateX(14px) rotate(4deg)}
+  60%{transform:translateX(-110px) scale(1.1) rotate(-5deg)} 100%{transform:translateX(0) scale(1)}
+}
+.ar-card.anim-shadow { animation: ar-shadow-blink .55s ease !important; z-index: 15; }
+@keyframes ar-shadow-blink {
+  0%{opacity:1;transform:scale(1)} 25%{opacity:0;transform:scale(.75) translateX(40px);filter:brightness(2)}
+  55%{opacity:0;transform:scale(1.15) translateX(130px)} 75%{opacity:1;transform:scale(1.06) translateX(30px)}
+  100%{opacity:1;transform:scale(1) translateX(0)}
+}
+.ar-card.anim-hit { animation: ar-hit-shake .36s ease !important; }
+@keyframes ar-hit-shake {
+  0%{transform:translate(0);filter:brightness(2.5) sepia(1) hue-rotate(-50deg) saturate(4)}
+  25%{transform:translate(-9px,4px)} 50%{transform:translate(9px,-3px);filter:brightness(1.5)}
+  75%{transform:translate(-5px,2px)} 100%{transform:translate(0);filter:none}
+}
+.ar-card.anim-ko { animation: ar-ko-shatter .8s forwards ease-out !important; }
+@keyframes ar-ko-shatter {
+  0%{transform:scale(1);filter:none;opacity:1}
+  25%{transform:scale(1.08) rotate(-5deg);filter:brightness(3) saturate(0)}
+  100%{transform:scale(.55) translateY(28px) rotate(12deg);filter:grayscale(1) blur(3px);opacity:0}
+}
+.ar-card.anim-swap-in { animation: ar-swap-in .48s cubic-bezier(.16,1,.3,1) !important; }
+@keyframes ar-swap-in {
+  0%{opacity:0;transform:translateX(-45px) scale(.8) rotate(-6deg)}
+  60%{opacity:1;transform:translateX(8px) scale(1.05)}
+  100%{opacity:1;transform:translateX(0) scale(1)}
+}
+
+/* Interior de la carta */
+.ar-card-top {
+  position: absolute;
+  top: 5px; left: 5px; right: 5px;
+  display: flex; justify-content: space-between; align-items: center;
+  z-index: 3;
+}
+.ar-type-badge {
+  width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 12px;
+  border: 1.5px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,.55);
+}
+.ar-type-furia   { background: var(--ar-furia); }
+.ar-type-mistico { background: var(--ar-mistico); }
+.ar-type-astuto  { background: var(--ar-astuto); }
+.ar-type-bastion { background: var(--ar-bastion); color: #141312; }
+
+.ar-cost-gem {
+  background: rgba(15,15,18,.9);
+  color: var(--ar-gold-bright);
+  border: 1.5px solid var(--ar-gold);
+  border-radius: 7px;
+  font-family: var(--ar-font-mono);
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2px 5px;
+}
+
+.ar-card-art {
+  position: relative;
+  height: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1.5px solid rgba(255,255,255,.15);
+}
+.ar-card-art-svg { width: 100%; height: 100%; object-fit: cover; display: grid; place-items: center; font-size: 46px; }
+.ar-card-glare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.32), transparent 55%);
+  opacity: 0;
+  transition: opacity .2s;
+  pointer-events: none;
+}
+.ar-card:hover .ar-card-glare { opacity: 1; }
+
+.ar-card-body { padding: 6px 7px 7px; background: linear-gradient(180deg, #211e1b, #141210); }
+.ar-card-name-row { display: flex; justify-content: space-between; align-items: center; gap: 3px; }
+.ar-card-name { font-size: 11px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ar-card-lv {
+  font-family: var(--ar-font-mono);
+  font-size: 9px; font-weight: 900;
+  padding: 1px 4px; border-radius: 4px;
+  background: rgba(255,255,255,.12);
+}
+.ar-card.lv5 .ar-card-lv { background: linear-gradient(90deg,#f59e0b,#fde047); color: #141312; }
+.ar-card-series { font-size: 9px; color: #a8a29e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
+.ar-card-stars { font-size: 9px; color: #fde047; letter-spacing: 1px; line-height: 1; }
+
+/* Barra HP + Escudo */
+.ar-hp-wrap {
+  position: relative;
+  height: 10px;
+  background: #0c0a09;
+  border-radius: 99px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.15);
+  margin: 4px 0 3px;
+}
+.ar-hp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+  transition: width .35s cubic-bezier(.22,1,.36,1);
+}
+.ar-hp-fill.mid { background: linear-gradient(90deg, #d97706, #facc15); }
+.ar-hp-fill.low { background: linear-gradient(90deg, #991b1b, #ef4444); animation: ar-hp-danger 1s infinite alternate; }
+@keyframes ar-hp-danger { from{filter:brightness(1)} to{filter:brightness(1.4)} }
+.ar-shield-fill {
+  position: absolute;
+  top: 0; right: 0; height: 100%;
+  background: repeating-linear-gradient(45deg, rgba(192,132,252,.75) 0 4px, rgba(216,180,254,.45) 4px 8px);
+  transition: width .3s ease;
+}
+.ar-hp-text {
+  display: flex; justify-content: space-between;
+  font-family: var(--ar-font-mono);
+  font-size: 9px; color: #e7e5e4;
+}
+.ar-stats-mini {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 2px;
+  margin-top: 4px; text-align: center;
+  font-family: var(--ar-font-mono); font-size: 8.5px;
+  background: rgba(255,255,255,.05); border-radius: 6px; padding: 2px 0;
+}
+.ar-badges-strip {
+  position: absolute; bottom: 5px; left: 5px; display: flex; gap: 3px; z-index: 3;
+}
+.ar-mini-tag {
+  font-size: 8px; font-weight: 900;
+  padding: 1px 4px; border-radius: 4px;
+  background: rgba(0,0,0,.78); border: 1px solid rgba(255,255,255,.25);
+}
+.ar-mini-tag.cap { background: #f59e0b; color: #141312; border-color: #fef08a; }
+.ar-mini-tag.bond { background: #be123c; color: #fff; }
+.ar-mini-tag.guest { background: #334155; color: #e2e8f0; }
+
+/* ---------- BARRA DE ACCIONES (ACTION DOCK) ---------- */
+.ar-action-dock {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(180deg, rgba(20,18,16,.88), rgba(10,9,8,.98));
+  border-top: 2px solid rgba(229,179,42,.35);
+  align-items: center;
+}
+.ar-sel-unit { display: flex; align-items: center; gap: 10px; }
+.ar-sel-av {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: grid; place-items: center; font-size: 24px;
+  border: 2px solid var(--ar-gold);
+}
+.ar-skills-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ar-skill-btn {
+  position: relative;
+  border: 2px solid rgba(255,255,255,.2);
+  border-radius: 12px;
+  background: rgba(255,255,255,.06);
+  color: #fff;
+  padding: 9px 10px;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform .13s, border-color .15s, background .15s;
+}
+.ar-skill-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--ar-gold); background: rgba(255,255,255,.12); }
+.ar-skill-btn:disabled { opacity: .4; cursor: not-allowed; }
+.ar-skill-btn.ult-ready {
+  border-color: var(--ar-gold-bright);
+  background: linear-gradient(135deg, rgba(245,158,11,.35), rgba(185,28,28,.4));
+  box-shadow: 0 0 18px rgba(253,224,71,.45);
+  animation: ar-ult-btn 1.6s infinite alternate;
+}
+@keyframes ar-ult-btn { from{box-shadow:0 0 10px rgba(253,224,71,.35)} to{box-shadow:0 0 24px rgba(253,224,71,.8)} }
+.ar-skill-btn.swap-active { border-color: #22c55e; background: rgba(20,83,45,.55); }
+.ar-skill-title { font-size: 12px; font-weight: 900; display: flex; justify-content: space-between; align-items: center; }
+.ar-skill-desc { font-size: 10px; color: #d6d3d1; margin-top: 2px; line-height: 1.25; }
+
+/* Panel de Demos de Animación */
+.ar-demo-bar {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  padding: 10px 14px;
+  background: #fffdf9;
+  border: 2px solid var(--ar-ink);
+  border-radius: 14px;
+  margin-top: 12px;
+  box-shadow: 3px 3px 0 var(--ar-ink);
+}
+.ar-demo-btn {
+  border: 1.5px solid var(--ar-ink);
+  background: var(--ar-paper-alt);
+  color: var(--ar-ink);
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .1s, background .15s;
+}
+.ar-demo-btn:hover { background: var(--ar-gold-bright); transform: translateY(-1px); }
+
+/* Ticker de Crónica Deportiva */
+.ar-ticker {
+  position: relative; z-index: 5;
+  display: flex; align-items: center;
+  background: var(--ar-crimson);
+  color: #fff;
+  font-size: 11px; font-weight: 800;
+  overflow: hidden;
+  border-top: 2px solid var(--ar-ink);
+}
+.ar-ticker-label {
+  background: var(--ar-ink); color: var(--ar-gold-bright);
+  padding: 6px 12px; font-family: var(--ar-font-mono);
+  font-size: 10px; text-transform: uppercase; letter-spacing: .12em;
+  flex-shrink: 0; z-index: 2;
+}
+.ar-ticker-track {
+  white-space: nowrap;
+  padding: 6px 0;
+  display: inline-block;
+  animation: ar-ticker-scroll 22s linear infinite;
+}
+@keyframes ar-ticker-scroll { 0%{transform:translateX(20%)} 100%{transform:translateX(-100%)} }
+
+/* ---------- EFECTOS VFX DINÁMICOS ---------- */
+.ar-float-num {
+  position: absolute;
+  font-family: var(--ar-font-display);
+  font-weight: 900;
+  pointer-events: none;
+  z-index: 40;
+  text-shadow: 0 3px 0 #000, 0 0 12px rgba(0,0,0,.85);
+  transform: translate(-50%, -50%);
+  animation: ar-float-pop 1.15s cubic-bezier(.16,1,.3,1) forwards;
+  white-space: nowrap;
+}
+.ar-float-num.dmg    { color: #fff; font-size: 30px; }
+.ar-float-num.super  { color: #fde047; font-size: 38px; text-shadow: 0 3px 0 #7f1d1d, 0 0 18px #f59e0b; }
+.ar-float-num.resist { color: #94a3b8; font-size: 22px; }
+.ar-float-num.crit   { color: #fb923c; font-size: 40px; text-shadow: 0 3px 0 #450a0a, 0 0 22px #ef4444; }
+.ar-float-num.heal   { color: #4ade80; font-size: 28px; text-shadow: 0 2px 0 #052e16, 0 0 14px #22c55e; }
+.ar-float-num.shield { color: #d8b4fe; font-size: 24px; text-shadow: 0 2px 0 #3b0764, 0 0 14px #a855f7; }
+@keyframes ar-float-pop {
+  0%   { opacity: 0; transform: translate(-50%, -20%) scale(.4); }
+  18%  { opacity: 1; transform: translate(-50%, -70%) scale(1.22); }
+  45%  { opacity: 1; transform: translate(-50%, -95%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -155%) scale(.88); }
+}
+
+.ar-float-tag {
+  position: absolute;
+  font-family: var(--ar-font-mono);
+  font-size: 11px; font-weight: 900;
+  padding: 2px 8px; border-radius: 99px;
+  transform: translate(-50%, -50%);
+  animation: ar-tag-rise 1.1s ease forwards;
+  z-index: 41;
+  white-space: nowrap;
+}
+@keyframes ar-tag-rise {
+  0%{opacity:0;transform:translate(-50%,0) scale(.6)}
+  20%{opacity:1;transform:translate(-50%,-18px) scale(1.08)}
+  100%{opacity:0;transform:translate(-50%,-48px) scale(.95)}
+}
+
+/* Corte diagonal (Furia / Astuto) */
+.ar-vfx-slash {
+  position: absolute; width: 170px; height: 170px;
+  transform: translate(-50%,-50%) rotate(-30deg);
+  pointer-events: none; z-index: 35;
+  animation: ar-slash-fx .38s ease-out forwards;
+}
+@keyframes ar-slash-fx {
+  0%{opacity:0;transform:translate(-50%,-50%) rotate(-30deg) scale(.3)}
+  35%{opacity:1;transform:translate(-50%,-50%) rotate(-30deg) scale(1.1)}
+  100%{opacity:0;transform:translate(-50%,-50%) rotate(-30deg) scale(1.35)}
+}
+
+/* Anillo astral (Místico) */
+.ar-vfx-astral {
+  position: absolute; width: 160px; height: 160px;
+  border-radius: 50%;
+  border: 4px dashed #d8b4fe;
+  box-shadow: 0 0 28px #a855f7, inset 0 0 28px rgba(168,85,247,.5);
+  transform: translate(-50%,-50%) scale(.2);
+  animation: ar-astral-expand .68s ease-out forwards;
+}
+@keyframes ar-astral-expand {
+  0%{opacity:1;transform:translate(-50%,-50%) scale(.2) rotate(0)}
+  70%{opacity:.95;transform:translate(-50%,-50%) scale(1.15) rotate(130deg)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.55) rotate(180deg)}
+}
+
+/* Escudo muro (Bastión) */
+.ar-vfx-wall {
+  position: absolute; width: 150px; height: 150px;
+  border-radius: 22px;
+  border: 4px solid #fde047;
+  background: radial-gradient(circle, rgba(250,204,21,.28), transparent 70%);
+  box-shadow: 0 0 30px rgba(234,179,8,.75);
+  transform: translate(-50%,-50%) scale(1.6);
+  animation: ar-wall-slam .55s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes ar-wall-slam {
+  0%{opacity:0;transform:translate(-50%,-50%) scale(1.75)}
+  35%{opacity:1;transform:translate(-50%,-50%) scale(.94)}
+  70%{opacity:1;transform:translate(-50%,-50%) scale(1.03)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.18)}
+}
+
+/* Partículas */
+.ar-particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 36;
+  animation: ar-part-fly var(--dur, .65s) cubic-bezier(.12,.8,.32,1) forwards;
+}
+@keyframes ar-part-fly {
+  0%   { opacity: 1; transform: translate(0,0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.1); }
+}
+
+/* CUT-IN DE DEFINITIVA (Estilo Anime / Revista) */
+.ar-cutin {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8,7,6,.68);
+  backdrop-filter: blur(3px);
+  z-index: 50;
+  pointer-events: none;
+  animation: ar-cutin-bg 1.35s ease forwards;
+}
+@keyframes ar-cutin-bg { 0%{opacity:0} 15%,75%{opacity:1} 100%{opacity:0} }
+.ar-cutin-band {
+  width: 120%;
+  transform: rotate(-4deg);
+  background: linear-gradient(90deg, var(--ar-crimson), #7f1d1d 35%, #141312 65%, var(--ar-gold));
+  border-top: 4px solid var(--ar-gold-bright);
+  border-bottom: 4px solid var(--ar-gold-bright);
+  padding: 20px 12%;
+  display: flex; align-items: center; justify-content: center; gap: 22px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.85);
+  animation: ar-cutin-slide 1.35s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes ar-cutin-slide {
+  0%   { transform: rotate(-4deg) translateX(-110%); }
+  20%  { transform: rotate(-4deg) translateX(0); }
+  75%  { transform: rotate(-4deg) translateX(12px); }
+  100% { transform: rotate(-4deg) translateX(115%); }
+}
+.ar-cutin-emoji { font-size: 64px; filter: drop-shadow(0 6px 14px rgba(0,0,0,.7)); }
+.ar-cutin-sub { font-family: var(--ar-font-mono); font-size: 12px; color: var(--ar-gold-bright); letter-spacing: .2em; text-transform: uppercase; }
+.ar-cutin-title { font-family: var(--ar-font-display); font-size: 38px; color: #fff; line-height: 1; text-shadow: 3px 3px 0 #000; }
+
+/* Banner de Victoria / Derrota */
+.ar-banner-overlay {
+  position: absolute; inset: 0; z-index: 55;
+  display: grid; place-items: center;
+  background: rgba(10,9,8,.72); backdrop-filter: blur(4px);
+}
+.ar-banner-box {
+  text-align: center;
+  background: #fffdf9; color: var(--ar-ink);
+  border: 4px solid var(--ar-ink);
+  border-radius: 20px;
+  padding: 28px 40px;
+  box-shadow: 8px 8px 0 var(--ar-crimson);
+  animation: ar-banner-pop .45s cubic-bezier(.16,1,.3,1);
+}
+@keyframes ar-banner-pop { 0%{transform:scale(.45) rotate(-4deg);opacity:0} 100%{transform:scale(1) rotate(0);opacity:1} }
+
+/* ---------- CONSTRUCTOR DE MAZO (9 CARTAS · 25 PC) ---------- */
+.ar-panel {
+  background: #fffdf9;
+  border: 2px solid var(--ar-ink);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--ar-shadow-print);
+}
+.ar-deck-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
+.ar-quota-grid { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 12px; }
+.ar-budget-wrap { margin-bottom: 14px; }
+.ar-budget-bar {
+  height: 14px; background: var(--ar-paper-alt);
+  border: 2px solid var(--ar-ink); border-radius: 99px; overflow: hidden;
+}
+.ar-budget-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #16a34a, #eab308, #dc2626);
+  transition: width .3s ease;
+}
+.ar-deck-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ar-deck-slot {
+  border: 2px dashed #a8a29e;
+  border-radius: 12px;
+  min-height: 98px;
+  padding: 6px;
+  background: var(--ar-paper-alt);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 3px;
+  transition: transform .15s, border-color .15s;
+}
+.ar-deck-slot.filled { border-style: solid; border-color: var(--ar-ink); background: #fff; cursor: pointer; }
+.ar-deck-slot.filled:hover { transform: translateY(-2px); box-shadow: 0 3px 0 var(--ar-ink); }
+.ar-deck-slot.starter { border-color: var(--ar-gold); background: #fefce8; }
+.ar-relics-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.ar-relic-card {
+  border: 2px solid var(--ar-ink); border-radius: 12px; padding: 9px;
+  background: linear-gradient(135deg, #1f1c18, #302820); color: #fff;
+  font-size: 11px;
+}
+.ar-coll-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 10px; }
+
+/* ---------- TORRE DEL HAREM (PVE ROGUELIKE) ---------- */
+.ar-tower-layout { display: grid; grid-template-columns: 340px 1fr; gap: 16px; }
+.ar-tower-list { display: flex; flex-direction: column-reverse; gap: 12px; position: relative; padding-left: 26px; }
+.ar-tower-list::before {
+  content: ""; position: absolute; left: 10px; top: 18px; bottom: 18px; width: 4px;
+  background: repeating-linear-gradient(180deg, var(--ar-crimson) 0 8px, var(--ar-gold) 8px 16px);
+  border-radius: 99px;
+}
+.ar-floor-node {
+  position: relative;
+  border: 2px solid var(--ar-ink);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: #fff;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+}
+.ar-floor-node::before {
+  content: ""; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--ar-paper); border: 3px solid var(--ar-ink);
+}
+.ar-floor-node.done { background: #f0fdf4; border-color: #16a34a; }
+.ar-floor-node.done::before { background: #16a34a; border-color: #14532d; }
+.ar-floor-node.current { background: #fef2f2; border-color: var(--ar-crimson); box-shadow: 0 0 0 3px rgba(185,28,28,.2); }
+.ar-floor-node.current::before { background: var(--ar-crimson); animation: ar-pip-pop 1.2s infinite alternate; }
+.ar-floor-node.boss { background: linear-gradient(135deg, #1b1521, #3b0764); color: #fff; border-color: var(--ar-gold); }
+.ar-floor-node:hover { transform: translateX(4px); }
+
+/* Cartas flip de ventaja temporal */
+.ar-buffs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+.ar-flip-card { perspective: 900px; height: 170px; cursor: pointer; }
+.ar-flip-inner {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .6s cubic-bezier(.16,1,.3,1);
+}
+.ar-flip-card.flipped .ar-flip-inner { transform: rotateY(180deg); }
+.ar-flip-face {
+  position: absolute; inset: 0; backface-visibility: hidden;
+  border: 2.5px solid var(--ar-ink); border-radius: 14px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 14px;
+  box-shadow: var(--ar-shadow-print);
+}
+.ar-flip-back { background: linear-gradient(135deg, #141312, #2d2520); color: var(--ar-gold-bright); }
+.ar-flip-front { background: #fff; transform: rotateY(180deg); }
+
+/* Liga / Divisiones */
+.ar-league-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.ar-div-badge {
+  flex: 1; min-width: 100px; text-align: center;
+  border: 2px solid var(--ar-ink); border-radius: 12px; padding: 8px;
+  font-size: 11px; font-weight: 900; text-transform: uppercase;
+}
+
+/* ---------- GALERÍA DE CARTAS Y UPGRADE ---------- */
+.ar-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 14px; }
+
+/* Responsive móvil */
+@media (max-width: 980px) {
+  .ar-battlefield { grid-template-columns: 1fr; }
+  .ar-bench { flex-direction: row; overflow-x: auto; }
+  .ar-bench-slot { min-width: 100px; }
+  .ar-clash-divider { flex-direction: row; padding: 4px 0; }
+  .ar-clash-line { width: 60px; height: 2px; }
+  .ar-hud-top { grid-template-columns: 1fr; text-align: center; }
+  .ar-player-hud, .ar-player-hud.right { align-items: center; text-align: center; }
+  .ar-action-dock { grid-template-columns: 1fr; }
+  .ar-skills-row { grid-template-columns: repeat(2, 1fr); }
+  .ar-deck-layout, .ar-tower-layout, .ar-buffs-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- MUDAE ARENA · piezas añadidas para el juego real (mismo lenguaje del diseño) ---------- */
+.ar-card-art-svg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ar-card-art-svg .ar-fallback { font-size: 46px; }
+.ar-card.is-sel { outline: 3px solid var(--ar-gold-bright); outline-offset: 2px; }
+.ar-card.in-deck { opacity: .45; filter: grayscale(.6); }
+.ar-card.dim { opacity: .5; }
+.ar-bench-mini-av { overflow: hidden; }
+.ar-bench-mini-av img { width: 100%; height: 100%; object-fit: cover; }
+.ar-to-chip { overflow: hidden; background-size: cover !important; background-position: center !important; }
+.ar-sel-av { overflow: hidden; }
+.ar-sel-av img { width: 100%; height: 100%; object-fit: cover; }
+.ar-lane-empty { width: 100%; max-width: 158px; min-height: 214px; border: 2px dashed rgba(255,255,255,.18); border-radius: 13px; display: grid; place-items: center; text-align: center;
+  font-family: var(--ar-font-mono); font-size: 10px; color: rgba(255,255,255,.45); padding: 8px; }
+.ar-lane-empty.need { border-color: #22c55e; color: #bbf7d0; animation: ar-pulse-green 1s infinite; }
+.ar-wait { grid-column: 1 / -1; font-family: var(--ar-font-mono); font-size: 12px; color: #fde047; text-align: center; padding: 10px; }
+
+/* Vestíbulo (elegir combate) */
+.ar-lobby { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.ar-lobby h3 { margin: 2px 0 8px; font-family: var(--ar-font-display); font-size: 20px; letter-spacing: .03em; }
+.ar-mode-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ar-mode { border: 2px solid var(--ar-ink); border-radius: 14px; padding: 12px; background: var(--ar-paper-alt); text-align: left; cursor: pointer; transition: transform .12s, box-shadow .12s; color: var(--ar-ink); }
+.ar-mode:hover { transform: translateY(-2px); box-shadow: 0 4px 0 var(--ar-ink); }
+.ar-mode b { display: block; font-family: var(--ar-font-display); font-size: 16px; letter-spacing: .03em; }
+.ar-mode span { display: block; font-size: 11px; color: var(--ar-ink-soft); margin-top: 3px; }
+.ar-mode.dark { background: linear-gradient(135deg, #1b1521, #3b0764); color: #fff; border-color: var(--ar-gold); }
+.ar-mode.dark span { color: #e9d5ff; }
+.ar-mode[disabled] { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+.ar-rivals { display: grid; gap: 8px; max-height: 330px; overflow-y: auto; }
+.ar-rival { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; border: 2px solid var(--ar-ink); border-radius: 12px; padding: 7px 9px; background: #fff; }
+.ar-rival img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--ar-gold); }
+.ar-rival b { font-size: 13px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ar-rival small { font-family: var(--ar-font-mono); font-size: 10px; color: var(--ar-ink-soft); }
+.ar-btn { border: 2px solid var(--ar-ink); background: var(--ar-ink); color: var(--ar-gold-bright); padding: 8px 14px; border-radius: 999px; font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; cursor: pointer; transition: transform .12s, box-shadow .12s; white-space: nowrap; }
+.ar-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 3px 0 var(--ar-crimson); }
+.ar-btn.light { background: var(--ar-paper-alt); color: var(--ar-ink); }
+.ar-btn.red { background: var(--ar-crimson); color: #fff; }
+.ar-btn:disabled { opacity: .4; cursor: not-allowed; }
+.ar-stat-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 12px; }
+.ar-stat { border: 2px solid var(--ar-ink); border-radius: 10px; padding: 5px 10px; background: #fff; font-family: var(--ar-font-mono); font-size: 11px; font-weight: 800; }
+.ar-stat b { font-family: var(--ar-font-display); font-size: 16px; font-weight: 400; margin-right: 4px; }
+.ar-div-badge.on { outline: 3px solid var(--ar-crimson); outline-offset: 2px; transform: translateY(-2px); }
+
+/* Mazo */
+.ar-deck-slot { position: relative; overflow: hidden; }
+.ar-deck-slot img.ar-slot-img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; border: 2px solid var(--ar-ink); }
+.ar-deck-slot.picked { outline: 3px solid var(--ar-crimson); outline-offset: 2px; }
+.ar-deck-slot .ar-slot-x { position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--ar-ink); background: #fff; font-size: 11px; line-height: 1; cursor: pointer; }
+.ar-deck-slot .ar-slot-cap { position: absolute; top: 3px; left: 3px; font-size: 10px; border: 1.5px solid var(--ar-ink); border-radius: 6px; background: #fff; padding: 0 4px; cursor: pointer; }
+.ar-deck-slot .ar-slot-cap.on { background: #f59e0b; }
+.ar-slot-role { font-size: 9px; font-family: var(--ar-font-mono); color: #57534e; }
+.ar-relic-card { cursor: pointer; transition: transform .12s, box-shadow .12s; opacity: .55; }
+.ar-relic-card.on { opacity: 1; box-shadow: 0 0 0 3px var(--ar-gold-bright), 0 0 18px rgba(253,224,71,.4); }
+.ar-relic-card:hover { transform: translateY(-2px); }
+.ar-relics-row.all { grid-template-columns: repeat(3, 1fr); }
+.ar-filter { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.ar-filter button { border: 1.5px solid var(--ar-ink); background: var(--ar-paper-alt); border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 800; cursor: pointer; }
+.ar-filter button.on { background: var(--ar-ink); color: var(--ar-gold-bright); }
+.ar-deck-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+.ar-errors { font-size: 11.5px; color: var(--ar-crimson); font-weight: 700; margin-top: 8px; }
+
+/* Cartas y mejoras */
+.ar-cards-layout { display: grid; grid-template-columns: 320px 1fr; gap: 16px; align-items: start; }
+.ar-up-box { position: sticky; top: 90px; }
+.ar-up-box .ar-card { max-width: 190px; margin: 0 auto 12px; }
+.ar-up-line { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; padding: 6px 0; border-bottom: 1px dashed var(--ar-border); }
+.ar-up-line b { font-family: var(--ar-font-mono); }
+.ar-passives { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.ar-passives button { border: 2px solid var(--ar-ink); border-radius: 10px; padding: 7px; background: #fff; font-size: 11px; text-align: left; cursor: pointer; }
+.ar-passives button b { display: block; font-size: 12px; }
+.ar-passives button.on { background: var(--ar-ink); color: var(--ar-gold-bright); }
+
+/* Torre */
+.ar-floor-node.locked { opacity: .6; cursor: default; }
+.ar-floor-node.lost { background: #fef2f2; border-color: #991b1b; opacity: .8; }
+.ar-flip-card.chosen .ar-flip-front { box-shadow: 0 0 0 4px var(--ar-crimson), var(--ar-shadow-print); }
+.ar-buffs-held { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+/* Registro y resultado */
+.ar-log { max-height: 140px; overflow-y: auto; text-align: left; font-size: 11px; font-family: var(--ar-font-mono); background: var(--ar-paper-alt); border: 1.5px solid var(--ar-ink); border-radius: 10px; padding: 8px 10px; margin: 10px 0 14px; }
+.ar-log div { padding: 2px 0; border-bottom: 1px dotted #d6d3d1; }
+.ar-banner-box { max-width: 520px; max-height: 90%; overflow-y: auto; }
+.ar-match-bar { justify-content: space-between; }
+.ar-match-bar .ar-log-inline { font-family: var(--ar-font-mono); font-size: 11px; color: var(--ar-ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+
+/* Modal propio (pasivas, avisos) */
+#ar-modal { position: fixed; inset: 0; z-index: 75; display: none; place-items: center; padding: 16px; background: rgba(10,9,8,.72); backdrop-filter: blur(4px); }
+#ar-modal.open { display: grid; }
+#ar-modal .ar-banner-box { width: min(520px, 100%); }
+
+@media (max-width: 980px) {
+  .ar-lobby, .ar-cards-layout { grid-template-columns: 1fr; }
+  .ar-mode-row { grid-template-columns: 1fr; }
+  .ar-up-box { position: static; }
+  .ar-lane-empty { min-height: 120px; }
+}
+@media (max-width: 640px) {
+  .ar-header { padding: 12px; }
+  .ar-nav { width: 100%; }
+  .ar-tab-btn { padding: 6px 10px; font-size: 10px; }
+  .ar-side { gap: 6px; }
+  .ar-card-art { height: 84px; }
+  .ar-stats-mini { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ar-ticker-track { animation-duration: 60s; }
+}
+.ar-banner-overlay { pointer-events: auto; }
+
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-gold selection:text-white">
@@ -1133,6 +2310,9 @@
                         Gran Premio
                         <span id="gp-nav-badge" class="hidden bg-crimson text-white text-[10px] font-mono px-1.5 rounded-full">0</span>
                     </button>
+                    <button onclick="switchTab('arena')" id="tab-btn-arena" class="tab-nav-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-neutral-600 hover:text-ink transition flex items-center gap-1.5">
+                        Arena ⚔️
+                    </button>
                 </nav>
 
                 <!-- Guía de comandos de Mudae -->
@@ -1278,7 +2458,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
             <!-- COLUMNA IZQUIERDA (9 cols): PESTAÑAS DE CONTENIDO -->
-            <div class="lg:col-span-9">
+            <div class="lg:col-span-9" id="main-col">
 
                 <!-- VISTA 1: CATÁLOGO EDITORIAL COMPACTO (HASTA 6 POR FILA) -->
                 <div id="view-catalog" class="space-y-4">
@@ -1455,6 +2635,166 @@
                             <div id="shop-tower-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5"></div>
                         </div>
                     </div>
+                </div>
+
+                <!-- VISTA: MUDAE ARENA (juego de cartas 3v3 con tus personajes) -->
+                <div id="view-arena" class="hidden">
+                <div class="ar-shell">
+                  <header class="ar-header">
+                    <div class="ar-brand">
+                      <div class="ar-logo">⚔️</div>
+                      <div>
+                        <div class="ar-kicker" id="ar-edition-kicker">Edición semanal</div>
+                        <h1 class="ar-title">MUDAE ARENA</h1>
+                      </div>
+                    </div>
+                    <nav class="ar-nav">
+                      <button class="ar-tab-btn active" data-tab="board" onclick="AR.view('board')">Tablero 3v3</button>
+                      <button class="ar-tab-btn" data-tab="deck" onclick="AR.view('deck')" id="ar-tab-deck">Mazo (9 · 25 PC)</button>
+                      <button class="ar-tab-btn" data-tab="cards" onclick="AR.view('cards')">Cartas y Marcos</button>
+                      <button class="ar-tab-btn" data-tab="tower" onclick="AR.view('tower')">Torre del Harem</button>
+                      <button class="ar-sound-btn" id="ar-sound-toggle" title="Activar/Silenciar efectos de sonido" onclick="AR.sound(this)">🔊 SFX ON</button>
+                    </nav>
+                  </header>
+
+                  <!-- ==================== VISTA 1: TABLERO DE COMBATE ==================== -->
+                  <section id="view-board" class="ar-view active">
+                    <div id="ar-lobby"></div>
+                    <div class="ar-arena-frame" id="ar-arena-frame">
+                      <canvas id="ar-ambient-canvas"></canvas>
+                      <div id="ar-vfx-layer"></div>
+                      <div class="ar-hud-top">
+                        <div class="ar-player-hud left">
+                          <div class="ar-player-name-row">
+                            <div class="ar-hud-avatar" id="ar-p1-av">?</div>
+                            <div>
+                              <div style="font-weight:900;font-size:13px" id="ar-p1-name">TÚ</div>
+                              <div class="ar-ko-pips" id="ar-p1-kos"></div>
+                            </div>
+                          </div>
+                          <div class="ar-energy-bar">
+                            <span style="color:#fde047;font-weight:900">⚡ <span id="ar-p1-en-num">0</span>/6</span>
+                            <div id="ar-p1-orbs" style="display:flex;gap:4px"></div>
+                            <span id="ar-p1-syn"></span>
+                          </div>
+                        </div>
+                        <div class="ar-hud-center">
+                          <div class="ar-turn-badge" id="ar-turn-label">PREPARADOS</div>
+                          <div class="ar-turn-order" id="ar-turn-order"></div>
+                          <div class="ar-pill mod" id="ar-edition-pill">Edición</div>
+                        </div>
+                        <div class="ar-player-hud right">
+                          <div class="ar-player-name-row" style="flex-direction:row-reverse">
+                            <div class="ar-hud-avatar" style="border-color:#ef4444" id="ar-p2-av">?</div>
+                            <div>
+                              <div style="font-weight:900;font-size:13px" id="ar-p2-name">RIVAL</div>
+                              <div class="ar-ko-pips" style="justify-content:flex-end" id="ar-p2-kos"></div>
+                            </div>
+                          </div>
+                          <div class="ar-energy-bar" style="flex-direction:row-reverse">
+                            <span style="color:#fde047;font-weight:900">⚡ <span id="ar-p2-en-num">0</span>/6</span>
+                            <div id="ar-p2-orbs" style="display:flex;gap:4px"></div>
+                            <span id="ar-p2-syn"></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="ar-battlefield">
+                        <aside class="ar-bench" id="ar-p1-bench"></aside>
+                        <div class="ar-side" id="ar-p1-field"></div>
+                        <div class="ar-clash-divider">
+                          <div class="ar-clash-line"></div>
+                          <div class="ar-vs-emblem">VS</div>
+                          <div class="ar-clash-line"></div>
+                        </div>
+                        <div class="ar-side" id="ar-p2-field"></div>
+                        <aside class="ar-bench" id="ar-p2-bench"></aside>
+                      </div>
+                      <div class="ar-action-dock">
+                        <div class="ar-sel-unit" id="ar-sel-unit"></div>
+                        <div class="ar-skills-row" id="ar-skills-row"></div>
+                      </div>
+                      <div class="ar-ticker">
+                        <div class="ar-ticker-label">📰 Crónica</div>
+                        <div style="overflow:hidden;flex:1">
+                          <div class="ar-ticker-track" id="ar-ticker-text">Elige un combate para empezar. La crónica contará lo que pase en la arena.</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="ar-demo-bar ar-match-bar" id="ar-match-bar">
+                      <span class="ar-log-inline" id="ar-log-inline">Sin combate en curso.</span>
+                      <button class="ar-demo-btn" id="ar-speed-btn" onclick="AR.speed()">⏩ Velocidad x1</button>
+                      <button class="ar-demo-btn" id="ar-forfeit-btn" onclick="AR.forfeit()" style="background:#141312;color:#fff">🏳️ Rendirse</button>
+                    </div>
+                  </section>
+
+                  <!-- ==================== VISTA 2: CONSTRUCTOR DE MAZO ==================== -->
+                  <section id="view-deck" class="ar-view">
+                    <div class="ar-deck-layout">
+                      <div class="ar-panel">
+                        <div class="ar-kicker">Reglamento Oficial · 3 Campo + 6 Banquillo</div>
+                        <h2 style="margin:2px 0 6px;font-family:var(--ar-font-display);font-size:22px">TU MAZO (9 CARTAS)</h2>
+                        <div class="ar-quota-grid" id="ar-quotas"></div>
+                        <div class="ar-budget-wrap">
+                          <div style="display:flex;justify-content:space-between;font-family:var(--ar-font-mono);font-size:11px;font-weight:800;margin-bottom:4px">
+                            <span>PRESUPUESTO DE CONVOCATORIA</span>
+                            <span id="ar-pc-label">0 / 25 PC</span>
+                          </div>
+                          <div class="ar-budget-bar"><div class="ar-budget-fill" id="ar-pc-fill" style="width:0%"></div></div>
+                        </div>
+                        <div class="ar-deck-grid" id="ar-deck-grid"></div>
+                        <div class="ar-errors" id="ar-deck-errors"></div>
+                        <div style="margin-top:14px">
+                          <div class="ar-kicker">Ranuras de Reliquia (elige 3)</div>
+                          <div class="ar-relics-row all" id="ar-relics"></div>
+                        </div>
+                        <div class="ar-deck-actions">
+                          <button class="ar-btn" id="ar-save-deck" onclick="AR.saveDeck()">Guardar mazo</button>
+                          <button class="ar-btn light" onclick="AR.autoDeck()">Autocompletar</button>
+                          <button class="ar-btn light" onclick="AR.clearDeck()">Vaciar</button>
+                          <span style="font-size:11px;color:var(--ar-ink-soft)">Pulsa dos huecos para cambiarlos de sitio. Los 3 primeros salen al campo.</span>
+                        </div>
+                      </div>
+                      <div class="ar-panel">
+                        <div class="ar-kicker">Pulsa una carta para meterla en el mazo</div>
+                        <h2 style="margin:2px 0 10px;font-family:var(--ar-font-display);font-size:22px">COLECCIÓN</h2>
+                        <div class="ar-filter" id="ar-coll-filter"></div>
+                        <div class="ar-coll-grid" id="ar-coll-grid"></div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- ==================== VISTA 3: CARTAS, RAREZAS Y MARCOS ==================== -->
+                  <section id="view-cards" class="ar-view">
+                    <div class="ar-cards-layout">
+                      <div class="ar-panel ar-up-box" id="ar-up-box"></div>
+                      <div class="ar-panel">
+                        <div class="ar-kicker">Mueve el ratón encima para probar el brillo holográfico 3D</div>
+                        <h2 style="margin:2px 0 12px;font-family:var(--ar-font-display);font-size:24px">RAREZAS, Nv.5, CAPITÁN Y MARCOS DEL GRAN PREMIO</h2>
+                        <div class="ar-filter" id="ar-gal-filter"></div>
+                        <div class="ar-gallery-grid" id="ar-gallery-grid"></div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- ==================== VISTA 4: TORRE DEL HAREM & LIGA ==================== -->
+                  <section id="view-tower" class="ar-view">
+                    <div class="ar-tower-layout">
+                      <div class="ar-panel">
+                        <div class="ar-kicker">PvE Diario Tipo Roguelike · Cura 30% entre pisos</div>
+                        <h2 style="margin:2px 0 12px;font-family:var(--ar-font-display);font-size:22px">TORRE DEL HAREM</h2>
+                        <div class="ar-tower-list" id="ar-tower-list"></div>
+                      </div>
+                      <div class="ar-panel">
+                        <div id="ar-tower-side"></div>
+                        <div style="margin-top:22px">
+                          <div class="ar-kicker">Liga Semanal (sincronizada con getWeekStart)</div>
+                          <div class="ar-league-strip" id="ar-league"></div>
+                          <div class="ar-stat-row" id="ar-league-stats"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                </div>
                 </div>
 
                 <!-- VISTA: GRAN PREMIO MUDAE (carrera semanal con minijuegos) -->
@@ -1688,7 +3028,7 @@
             </div>
 
             <!-- COLUMNA DERECHA (3 cols): SIDEBAR EDITORIAL -->
-            <aside class="lg:col-span-3 space-y-5">
+            <aside class="lg:col-span-3 space-y-5" id="main-sidebar">
 
                 <!-- Widget 0: Usuarios del Servidor -->
                 <div class="bg-white rounded-2xl border border-neutral-200 p-5 shadow-sm">
@@ -3111,9 +4451,10 @@
             let m = document.getElementById('gp-modal');
             if (!m) {
                 m = document.createElement('div'); m.id = 'gp-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
-                m.innerHTML = '<div class="gp-mbox"><div class="gp-mhead"><div><p id="gp-m-kicker"></p><h3 id="gp-m-title"></h3></div><button class="gp-mclose" aria-label="Cerrar" onclick="GP.close()">✕</button></div><div class="gp-mbody" id="gp-m-body"></div></div>';
-                m.addEventListener('click', (e) => { if (e.target === m) gpCloseModal(); });
-                document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.classList.contains('open')) gpCloseModal(); });
+                m.innerHTML = '<div class="gp-mbox"><div class="gp-mhead"><div><p id="gp-m-kicker"></p><h3 id="gp-m-title"></h3></div><button class="gp-mclose" aria-label="Cerrar" onclick="GP.exit()">✕</button></div><div class="gp-mbody" id="gp-m-body"></div></div>';
+                // Pinchar fuera no cierra una partida en curso (solo los avisos y resultados)
+                m.addEventListener('click', (e) => { if (e.target === m && !gpActive) gpCloseModal(); });
+                document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.classList.contains('open')) gpRequestClose(); });
                 document.body.appendChild(m);
             }
             document.getElementById('gp-m-kicker').textContent = kicker;
@@ -3122,7 +4463,20 @@
             m.querySelector('.gp-mbox').classList.toggle('wide', wide);
             m.classList.add('open');
         }
+        // Salir a mitad de partida cuenta como fallo: primero se pregunta
+        function gpRequestClose() {
+            if (!gpActive) return gpCloseModal();
+            const box = document.querySelector('#gp-modal .gp-mbox'); if (!box || box.querySelector('.gp-confirm')) return;
+            box.insertAdjacentHTML('beforeend', `<div class="gp-confirm" role="alertdialog" aria-label="Salir de la partida">
+                <div><p class="gp-confirm-t">¿Seguro que quieres salir?</p><p class="gp-confirm-s">Contará como fallo y el motor tardará 15 minutos en enfriarse.</p>
+                <div class="gp-confirm-b"><button class="gp-btn gp-btn-gold" id="gp-stay">Seguir jugando</button><button class="gp-btn gp-btn-ghost" id="gp-leave">Salir</button></div></div></div>`);
+            const close = () => box.querySelector('.gp-confirm')?.remove();
+            document.getElementById('gp-stay').onclick = close;
+            document.getElementById('gp-leave').onclick = () => { close(); gpCloseModal(); };
+            document.getElementById('gp-stay').focus();
+        }
         function gpCloseModal() {
+            document.querySelector('#gp-modal .gp-confirm')?.remove();
             gpClearTimers();
             if (gpActive?.onAbort) { const f = gpActive.onAbort; gpActive = null; f(); }
             gpActive = null;
@@ -3319,9 +4673,1230 @@
 
         setInterval(() => { if (!document.getElementById('gp-modal')?.classList.contains('open')) renderGranPremio(); }, 30000);
 
+
+        // =====================================================================
+        // MUDAE ARENA — juego de cartas 3v3 con los personajes del server
+        //  · Todo el progreso vive en mudae_users/{id}.arenaState (0 lecturas extra).
+        //  · Los duelos son asíncronos: luchas contra el mazo de defensa guardado del rival (IA).
+        // =====================================================================
+        const AR_TYPES = ['furia', 'mistico', 'astuto', 'bastion'];
+        const AR_BEATS = { furia: 'mistico', mistico: 'astuto', astuto: 'bastion', bastion: 'furia' };  // Furia → Místico → Astuto → Bastión → Furia
+        const TYPE_META = {
+            furia:   { icon: '🔥', label: 'Furia',   skill: 'Estallido',       bg: 'linear-gradient(135deg,#7f1d1d,#ef4444)', color: '#ef4444', desc: '×1,45. Si noquea: +1 ⚡ y ×0,50 a otro rival.' },
+            mistico: { icon: '🔮', label: 'Místico', skill: 'Sello Astral',    bg: 'linear-gradient(135deg,#4c1d95,#a855f7)', color: '#a855f7', desc: '×1,10 ignorando 30% DEF + escudo 25% al aliado más herido.' },
+            astuto:  { icon: '⚡', label: 'Astuto',  skill: 'Puñal en Sombra', bg: 'linear-gradient(135deg,#164e63,#06b6d4)', color: '#06b6d4', desc: 'Salta la Vanguardia: ×1,15 al Centro o Retaguardia, +25% crítico.' },
+            bastion: { icon: '🛡️', label: 'Bastión', skill: 'Muralla',         bg: 'linear-gradient(135deg,#713f12,#eab308)', color: '#eab308', desc: 'Provoca hasta su siguiente acción, +40% DEF y 25% de espinas.' }
+        };
+        const AR_TYPE_MOD = {
+            furia:   { hp: .92, atk: 1.20, def: .85, vel: 1.05 },
+            mistico: { hp: .98, atk: 1.05, def: 1.00, vel: 1.08 },
+            astuto:  { hp: .88, atk: 1.12, def: .80, vel: 1.25 },
+            bastion: { hp: 1.28, atk: .82, def: 1.28, vel: .82 }
+        };
+        const AR_RARITY = [
+            { id: 'common', label: 'Común', min: 0, max: 119, cost: 1, base: { hp: 95, atk: 24, def: 10, vel: 12 }, ult: 'Golpe de Corazón', ultDesc: '×1,80 + cura 20% al equipo' },
+            { id: 'rare', label: 'Raro', min: 120, max: 249, cost: 2, base: { hp: 115, atk: 30, def: 13, vel: 14 }, ult: 'Chispa Doble', ultDesc: 'Golpea a 2 rivales ×1,15' },
+            { id: 'epic', label: 'Épico', min: 250, max: 449, cost: 3, base: { hp: 135, atk: 37, def: 16, vel: 16 }, ult: 'Onda Editorial', ultDesc: '×1,60 y −20% DEF 2 turnos' },
+            { id: 'legend', label: 'Legendario', min: 450, max: 799, cost: 4, base: { hp: 160, atk: 45, def: 19, vel: 18 }, ult: 'Aura de Portada', ultDesc: '×1,80 y +20% ATQ a un aliado 2 turnos' },
+            { id: 'mythic', label: 'Mítico', min: 800, max: 1600, cost: 5, base: { hp: 190, atk: 54, def: 22, vel: 21 }, ult: 'Clímax de Temporada', ultDesc: '×2,10 ignorando escudos; aturde si hay ventaja' }
+        ];
+        // Tipos corregidos a mano si el grupo lo vota: { 'nombre normalizado o id': 'bastion' }
+        const AR_OVERRIDES = {};
+        // 'fixed' = tramos de kakera · 'percentile' = top 5% Mítico, 12% Legendario, 23% Épico, 30% Raro, 30% Común
+        const AR_RARITY_MODE = 'fixed';
+        const AR_RELICS = [
+            { id: 'chispa', icon: '💍', name: 'Anillo de Chispa', desc: '+15% prob. crítico.' },
+            { id: 'kevlar', icon: '🦺', name: 'Chaleco de Kevlar', desc: '−15% daño Súper Efectivo recibido.' },
+            { id: 'ouroboros', icon: '⚡', name: 'Batería Ouroboros', desc: '+1 ⚡ al entrar al campo.' },
+            { id: 'sangre', icon: '🩸', name: 'Sello de Sangre', desc: 'Roba 15% del daño como vida.' },
+            { id: 'capa', icon: '🧥', name: 'Capa de Relevo', desc: 'El primer relevo en vivo cuesta 0 ⚡.' },
+            { id: 'saga', icon: '📿', name: 'Amuleto de Saga', desc: 'Cuenta como +1 de la serie aliada (Dúo/Trío).' }
+        ];
+        const AR_PASSIVES = [
+            { id: 'frenesi', name: 'Frenesí', desc: '+15% ATQ con menos del 50% de vida.' },
+            { id: 'regen', name: 'Regeneración', desc: 'Recupera 6% de vida cada turno.' },
+            { id: 'piel', name: 'Piel Dura', desc: 'Recibe un 10% menos de daño.' },
+            { id: 'bateria', name: 'Batería', desc: '+1 ⚡ cada vez que noquea.' }
+        ];
+        const AR_EDITIONS = [
+            { id: 'shonen', name: 'Fiebre Shonen', desc: 'Furia +15% daño', icon: '🔥' },
+            { id: 'nomythic', name: 'Sin Míticos', desc: 'No se permiten Míticos en el mazo', icon: '🚫' },
+            { id: 'budget', name: 'Presupuesto Ajustado', desc: 'El mazo cuesta como mucho 20 PC', icon: '💸' },
+            { id: 'sagas', name: 'Guerra de Sagas', desc: 'El Trío da +35% ATQ', icon: '📚' },
+            { id: 'overclock', name: 'Overclock', desc: 'Empiezas con 4 ⚡', icon: '🔋' }
+        ];
+        const AR_LEAGUE = [
+            { id: 'bronce', name: 'Bronce', icon: '🥉', min: 0, style: 'background:#fef3c7' },
+            { id: 'plata', name: 'Plata', icon: '🥈', min: 1050, style: 'background:#f1f5f9' },
+            { id: 'oro', name: 'Oro', icon: '🥇', min: 1150, style: 'background:#fde68a' },
+            { id: 'portada', name: 'Portada', icon: '📰', min: 1250, style: 'background:#fee2e2;border-color:var(--ar-crimson)' },
+            { id: 'leyenda', name: 'Leyenda', icon: '👑', min: 1350, style: 'background:#141312;color:#fde047;border-color:#fde047' }
+        ];
+        const AR_UP_COST = { 1: 40, 2: 90, 3: 160, 4: 260 };   // para pasar del nivel N al N+1
+        const AR_UP_STAMPS = 15;                               // alternativa de 1 → 2 con Sellos de Pista
+        const AR_BUFFS = [
+            { id: 'astutos', icon: '⚡', name: 'Asesinos de Élite', desc: '+20% ATQ a todos tus Astutos' },
+            { id: 'energia', icon: '🔋', name: 'Sobrecarga Inicial', desc: 'Empiezas cada piso con 4 ⚡' },
+            { id: 'escudo', icon: '🛡️', name: 'Vanguardia Blindada', desc: 'Escudo de 25% HP al entrar' },
+            { id: 'furias', icon: '🔥', name: 'Sangre Caliente', desc: '+20% ATQ a todos tus Furia' },
+            { id: 'coro', icon: '🔮', name: 'Coro Astral', desc: '+20% DEF a todo tu equipo' },
+            { id: 'botiquin', icon: '💚', name: 'Botiquín', desc: 'Entre pisos curas 50% en vez de 30%' },
+            { id: 'halcon', icon: '🎯', name: 'Ojo de Halcón', desc: '+15% prob. crítico' }
+        ];
+        const AR_FLOORS = [
+            { n: 1, name: 'Calentamiento', ess: 20 },
+            { n: 2, name: 'Equipo Rivales', ess: 30 },
+            { n: 3, name: 'Prueba de Sinergia', ess: 40 },
+            { n: 4, name: 'Élite del Servidor', ess: 50, shards: 1 },
+            { n: 5, name: 'JEFE MÍTICO', ess: 80, shards: 2, boss: true }
+        ];
+        const AR_DUEL_REWARDED = 8;           // duelos al día que dan Esencia
+        const AR_GENERIC_SERIES = new Set(['coleccion mudae', 'mudae mag', 'serie', '']);
+        const AR_LANES = ['Vanguardia', 'Centro', 'Retaguardia'];
+
+        const arNorm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+        const arSeriesKey = (s) => { const k = arNorm(s); return AR_GENERIC_SERIES.has(k) ? null : k; };
+        function arHash(str) { let h = 2166136261; for (const ch of String(str)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+        function arTypeOf(c) {
+            const key = arNorm(c.name).replace(/[^a-z0-9]/g, '');
+            return AR_OVERRIDES[c.id] || AR_OVERRIDES[key] || AR_TYPES[arHash(key) % 4];
+        }
+        let arPctCache = null;
+        function arRarityOf(c) {
+            const ka = Number(c.kakera) || 0;
+            if (AR_RARITY_MODE === 'percentile') {
+                if (!arPctCache || arPctCache.n !== characters.length) arPctCache = { n: characters.length, sorted: characters.map(x => Number(x.kakera) || 0).sort((a, b) => b - a) };
+                const s = arPctCache.sorted; const rank = s.findIndex(v => v <= ka) / Math.max(1, s.length);
+                return AR_RARITY[rank < .05 ? 4 : rank < .17 ? 3 : rank < .40 ? 2 : rank < .70 ? 1 : 0];
+            }
+            return [...AR_RARITY].reverse().find(r => ka >= r.min) || AR_RARITY[0];
+        }
+        const arWeek = () => getWeekStart();
+        const arToday = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+        function arEdition(ws = arWeek()) { return AR_EDITIONS[Math.floor((ws + 3 * 86400000) / (7 * 86400000)) % AR_EDITIONS.length]; }
+        const arBudget = () => (arEdition().id === 'budget' ? 20 : 25);
+        const arLeagueOf = (elo) => [...AR_LEAGUE].reverse().find(l => elo >= l.min) || AR_LEAGUE[0];
+
+        // ---------- estado guardado ----------
+        function arBlank() {
+            return { elo: 1000, eloAt: 0, essence: 120, awakeningShards: 0, deckIds: [], defenseDeck: [], defenseRelics: [], captainId: null,
+                relics: ['ouroboros', 'chispa', 'saga'], upgrades: {}, tower: { date: '', floor: 1, buffs: [], hpMap: {}, lost: false, crowned: false, pick: null },
+                weeklyStats: { week: arWeek(), wins: 0, losses: 0, streak: 0, bestStreak: 0, headlines: [] }, history: [], duelsDay: { date: '', n: 0 }, rev: 0 };
+        }
+        function arNormalize(raw) {
+            const b = arBlank(); const s = { ...b, ...(raw || {}) };
+            s.tower = { ...b.tower, ...(raw?.tower || {}) }; s.weeklyStats = { ...b.weeklyStats, ...(raw?.weeklyStats || {}) };
+            s.upgrades = { ...(raw?.upgrades || {}) }; s.duelsDay = { ...b.duelsDay, ...(raw?.duelsDay || {}) };
+            const ws = arWeek();
+            if (s.weeklyStats.week !== ws) {   // liga semanal: se archiva y el ELO se acerca a 1000
+                if (raw?.weeklyStats) s.history = [{ week: s.weeklyStats.week, elo: s.elo, wins: s.weeklyStats.wins, losses: s.weeklyStats.losses, div: arLeagueOf(s.elo).name }, ...(s.history || [])].slice(0, 8);
+                s.elo = Math.round(1000 + (s.elo - 1000) / 2);
+                s.weeklyStats = { ...b.weeklyStats, week: ws };
+            }
+            if (s.tower.date !== arToday()) s.tower = { ...b.tower, date: arToday() };
+            if (s.duelsDay.date !== arToday()) s.duelsDay = { date: arToday(), n: 0 };
+            return s;
+        }
+        let arLocal = null;
+        function arMyState() {
+            const me = getCurrentUser(); if (!me) return null;
+            const srv = me.arenaState;
+            if (!arLocal || arLocal.uid !== me.id || (srv && srv !== arLocal.st && (Number(srv.rev) || 0) > (Number(arLocal.st.rev) || 0))) arLocal = { uid: me.id, st: arNormalize(srv) };
+            else if (srv && srv !== arLocal.st && (Number(srv.eloAt) || 0) > (Number(arLocal.st.eloAt) || 0)) { arLocal.st.elo = srv.elo; arLocal.st.eloAt = srv.eloAt; }  // ELO que cambió un rival al retarte
+            if (arLocal.st.tower.date !== arToday() || arLocal.st.weeklyStats.week !== arWeek()) arLocal.st = arNormalize(arLocal.st);
+            me.arenaState = arLocal.st;
+            return arLocal.st;
+        }
+        async function arSave() {
+            const me = getCurrentUser(); const st = arMyState(); if (!me || !st) return;
+            st.rev = (Number(st.rev) || 0) + 1;
+            try { await updateDoc(getUserDocRef(me.id), { arenaState: st }); }
+            catch (e) { console.error('[ARENA] No se pudo guardar:', e); showToast('No se pudo guardar tu progreso de la Arena.', 'crimson'); }
+        }
+
+        // ---------- cartas ----------
+        function arStats(rar, type, ka, lv = 1, stars = 0, opts = {}) {
+            const span = Math.max(1, rar.max - rar.min);
+            const micro = opts.guest ? 1 : 1 + .10 * Math.min(1, Math.max(0, ((Number(ka) || 0) - rar.min) / span));
+            const lvM = 1 + .07 * (Math.min(5, lv) - 1);
+            const starM = 1 + [0, .04, .08, .12][Math.min(3, stars)];
+            const cap = opts.captain ? 1.15 : 1;
+            const m = AR_TYPE_MOD[type];
+            return {
+                maxHp: Math.round(rar.base.hp * m.hp * micro * lvM * cap * (opts.bond ? 1.05 : 1)),
+                atk: Math.round(rar.base.atk * m.atk * micro * lvM * starM * cap),
+                def: Math.round(rar.base.def * m.def * micro * lvM * starM * cap),
+                vel: Math.round(rar.base.vel * m.vel * micro * cap)
+            };
+        }
+        function arPinnedOf(u) { return u ? getPinnedIds(u) : []; }
+        function arCardFromChar(c, st, opts = {}) {
+            const owner = users.find(u => u.id === c.ownerId);
+            const up = (st?.upgrades || {})[c.id] || {};
+            const rar = arRarityOf(c), type = arTypeOf(c);
+            const lv = opts.lv ?? (Number(up.lv) || 1), stars = opts.stars ?? (Number(up.stars) || 0);
+            const bond = opts.bond ?? (Boolean(c.nickname) || arPinnedOf(owner).includes(c.id));
+            const captain = opts.captain ?? (st?.captainId === c.id && lv >= 5 && ['common', 'rare'].includes(rar.id));
+            const s = arStats(rar, type, c.kakera, lv, stars, { bond, captain });
+            const pinned = arPinnedOf(owner).includes(c.id);
+            return { id: c.id, charId: c.id, name: c.nickname || c.name, realName: c.name, series: c.series || 'Colección', type, rarity: rar.id, cost: rar.cost, lv, stars,
+                passive: up.passive || null, ...s, hp: s.maxHp, image: c.image || '', bond, cap: captain, frame: pinned ? gpFrameClass(owner) : '', ka: Number(c.kakera) || 0 };
+        }
+        function arGuest(type, i = 0) {
+            const rar = AR_RARITY[0]; const s = arStats(rar, type, 0, 1, 0, { guest: true });
+            return { id: `guest:${type}:${i}`, charId: null, name: 'Invitado de Revista', series: 'MUDAE MAG', type, rarity: 'common', cost: 1, lv: 1, stars: 0, passive: null, ...s, hp: s.maxHp, image: '', guest: true, emoji: '📰' };
+        }
+        function arCardById(id, st) {
+            if (!id) return null;
+            if (String(id).startsWith('guest:')) { const [, t, i] = String(id).split(':'); return AR_TYPES.includes(t) ? arGuest(t, Number(i) || 0) : null; }
+            const c = characters.find(x => x.id === id);
+            return c ? arCardFromChar(c, st) : null;
+        }
+        function arMyChars() { const me = getCurrentUser(); return me ? characters.filter(c => c.ownerId === me.id && c.name) : []; }
+
+        // ---------- reglas del mazo ----------
+        function arValidate(ids, st) {
+            const errors = [];
+            const cards = ids.map(id => arCardById(id, st));
+            const filled = cards.filter(Boolean);
+            const counts = { furia: 0, mistico: 0, astuto: 0, bastion: 0 };
+            filled.forEach(c => counts[c.type]++);
+            const cost = filled.reduce((a, c) => a + c.cost, 0);
+            const mythic = filled.filter(c => c.rarity === 'mythic').length, legend = filled.filter(c => c.rarity === 'legend').length;
+            const guests = filled.filter(c => c.guest).length;
+            const ed = arEdition(), budget = arBudget();
+            if (filled.length !== 9) errors.push(`Faltan ${9 - filled.length} cartas (el mazo lleva 9).`);
+            for (const t of AR_TYPES) if (counts[t] < 2) errors.push(`Te faltan ${2 - counts[t]} de ${TYPE_META[t].label}.`);
+            if (filled.length === 9 && AR_TYPES.some(t => counts[t] > 3)) errors.push('Solo puede haber 1 carta extra (Flex) de un mismo tipo.');
+            const maxM = ed.id === 'nomythic' ? 0 : 1;
+            if (mythic > maxM) errors.push(ed.id === 'nomythic' ? 'Esta semana (Sin Míticos) no se permiten Míticos.' : 'Máximo 1 Mítico.');
+            if (legend > 2) errors.push('Máximo 2 Legendarios.');
+            if (cost > budget) errors.push(`Te pasas del presupuesto: ${cost} de ${budget} PC.`);
+            if (guests > 2) errors.push('Máximo 2 Invitados de Revista.');
+            if (new Set(ids.filter(Boolean)).size !== ids.filter(Boolean).length) errors.push('Hay cartas repetidas.');
+            const me = getCurrentUser();
+            if (filled.some(c => !c.guest && characters.find(x => x.id === c.id)?.ownerId !== me?.id)) errors.push('Hay cartas que ya no son tuyas.');
+            return { ok: !errors.length, errors, cards, counts, cost, mythic, legend, guests, budget, maxM };
+        }
+
+        // =====================================================================
+        // MOTOR DE COMBATE
+        // =====================================================================
+        let arMatch = null;
+        let arSpeed = 1;
+        let arSoundOn = true;
+        const arSleep = (ms) => new Promise(r => setTimeout(r, ms / arSpeed));
+        const arR = (x) => Math.round(x);
+
+        function arMakeSide(key, name, cards, relics, { ai = false, avatar = '', buffs = [], hpMap = null, target = 5 } = {}) {
+            const units = cards.map((c, i) => {
+                const u = { ...c, uid: `${key}${i}-${c.id}`, side: key, shield: 0, atkBuffs: [], defBuffs: [], wall: false, stun: 0, ko: false, duoShield: false, ultDiscount: false };
+                if (hpMap && c.charId && hpMap[c.charId] !== undefined) u.hp = Math.max(1, arR(u.maxHp * hpMap[c.charId]));
+                return u;
+            });
+            const seriesCount = {};
+            units.forEach(u => { const k = arSeriesKey(u.series); if (k) seriesCount[k] = (seriesCount[k] || 0) + 1; });
+            return { key, name, avatar, ai, units, field: units.slice(0, 3), bench: units.slice(3), energy: 2, kos: 0, relics: new Set(relics || []), buffs: new Set(buffs), relayUsed: false, capaUsed: false, deckSeries: seriesCount, target };
+        }
+        const arEnemy = (side) => (side.key === 'A' ? arMatch.B : arMatch.A);
+        const arAlive = (side) => side.field.filter(u => u && !u.ko);
+        function arSynergy(side) {
+            const cnt = {};
+            arAlive(side).forEach(u => { const k = arSeriesKey(u.series); if (k) cnt[k] = (cnt[k] || 0) + 1; });
+            if (side.relics.has('saga')) { const top = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0]; if (top) cnt[top[0]] = Math.min(3, top[1] + 1); }
+            return cnt;
+        }
+        function arSynLevel(u) { const k = arSeriesKey(u.series); if (!k) return 0; const s = arSynergy(arMatch[u.side]); return s[k] >= 3 ? 3 : s[k] >= 2 ? 2 : 0; }
+        function arAtk(u) {
+            const side = arMatch[u.side]; let m = 1 + u.atkBuffs.reduce((a, b) => a + b.m, 0);
+            const syn = arSynLevel(u); if (syn === 3) m *= arEdition().id === 'sagas' ? 1.35 : 1.25; else if (syn === 2) m *= 1.12;
+            if (u.passive === 'frenesi' && u.hp < u.maxHp * .5) m *= 1.15;
+            if ((side.buffs.has('astutos') && u.type === 'astuto') || (side.buffs.has('furias') && u.type === 'furia')) m *= 1.2;
+            return u.atk * m;
+        }
+        function arDef(u) {
+            const side = arMatch[u.side]; let m = 1 + u.defBuffs.reduce((a, b) => a + b.m, 0);
+            if (arSynLevel(u) === 3) m *= 1.2;
+            if (u.wall) m *= 1 + .4 * (u.lv >= 5 ? 1.15 : 1);
+            if (side.buffs.has('coro')) m *= 1.2;
+            return u.def * Math.max(.2, m);
+        }
+        const arVel = (u) => u.vel * (arSynLevel(u) === 3 ? 1.15 : 1);
+        const arTypeMult = (a, d) => (AR_BEATS[a.type] === d.type ? 1.3 : AR_BEATS[d.type] === a.type ? .8 : 1);
+        function arCalc(att, def, mult, o = {}) {
+            const side = arMatch[att.side], dside = arMatch[def.side];
+            const tm = arTypeMult(att, def);
+            let crit = .10 + (side.relics.has('chispa') ? .15 : 0) + (side.buffs.has('halcon') ? .15 : 0) + (o.critBonus || 0);
+            const isCrit = o.noCrit ? false : Math.random() < crit;
+            const defEf = arDef(def) * (1 - (o.ignoreDef || 0));
+            let dmg = (arAtk(att) * mult - defEf * .60) * tm * (isCrit ? 1.5 : 1);
+            if (arEdition().id === 'shonen' && att.type === 'furia') dmg *= 1.15;
+            if (tm > 1 && dside.relics.has('kevlar')) dmg *= .85;
+            if (def.passive === 'piel') dmg *= .9;
+            return { dmg: Math.max(5, arR(dmg)), tm, crit: isCrit };
+        }
+        function arFront(side, { ignoreTaunt = false } = {}) {
+            const alive = arAlive(side);
+            if (!ignoreTaunt) { const t = alive.find(u => u.wall); if (t) return t; }
+            for (let i = 0; i < 3; i++) if (side.field[i] && !side.field[i].ko) return side.field[i];
+            return null;
+        }
+        function arLog(msg) {
+            if (!arMatch) return;
+            arMatch.log.push(msg);
+            const el = document.getElementById('ar-log-inline'); if (el) el.textContent = msg;
+        }
+
+        // ---------- aplicar daño, curas, KOs ----------
+        async function arHit(att, def, mult, o = {}) {
+            if (!def || def.ko) return { dmg: 0, ko: false };
+            const r = arCalc(att, def, mult, o);
+            let dmg = r.dmg;
+            if (!o.ignoreShield && def.shield > 0) { const abs = Math.min(def.shield, dmg); def.shield -= abs; dmg -= abs; }
+            def.hp -= dmg;
+            const c = getCardCenter(def.uid);
+            if (c.el) { c.el.classList.remove('anim-hit'); void c.el.offsetWidth; c.el.classList.add('anim-hit'); }
+            const kind = r.crit ? 'crit' : r.tm > 1 ? 'super' : r.tm < 1 ? 'resist' : 'dmg';
+            const tag = r.tm > 1 ? (r.crit ? '¡SÚPER EFECTIVO + CRÍTICO!' : '¡SÚPER EFECTIVO!') : r.tm < 1 ? 'RESISTIDO' : r.crit ? '¡CRÍTICO!' : null;
+            spawnFloating(c.x, c.y, `-${r.dmg}${r.crit ? '!' : ''}`, kind, tag, r.tm > 1 ? '#b91c1c' : r.tm < 1 ? '#334155' : '#9a3412');
+            if (r.crit || r.tm > 1) { arSfx('crit'); screenShake(true); } else { arSfx('hit'); screenShake(false); }
+            // espinas de Muralla
+            if (def.wall && dmg > 0 && !att.ko) { const th = Math.max(1, arR(r.dmg * .25)); att.hp -= th; const a = getCardCenter(att.uid); spawnFloating(a.x, a.y - 10, `-${th}`, 'resist', 'ESPINAS', '#ca8a04'); if (att.hp <= 0) await arKO(att, def); }
+            // Sello de Sangre
+            if (arMatch[att.side].relics.has('sangre') && !att.ko) { const h = arR(r.dmg * .15); att.hp = Math.min(att.maxHp, att.hp + h); }
+            let ko = false;
+            if (def.hp <= 0) { ko = true; await arKO(def, att); }
+            return { ...r, ko };
+        }
+        async function arKO(u, killer) {
+            if (u.ko) return;
+            u.ko = true; u.hp = 0; u.shield = 0;
+            const side = arMatch[u.side], other = arEnemy(side);
+            other.kos += 1;
+            side.energy = Math.min(6, side.energy + 1);          // Último Aliento
+            if (killer && killer.passive === 'bateria' && !killer.ko) arMatch[killer.side].energy = Math.min(6, arMatch[killer.side].energy + 1);
+            const c = getCardCenter(u.uid);
+            arSfx('ko'); screenShake(true);
+            if (c.el) c.el.classList.add('anim-ko');
+            spawnParticles(c.x, c.y, '#ef4444', 34); spawnParticles(c.x, c.y, '#fde047', 18);
+            spawnFloating(c.x, c.y, 'K.O.!', 'crit', '+1 ⚡ Último Aliento', '#7f1d1d');
+            arLog(`💀 ${u.name} cae. ${other.name} suma ${other.kos} K.O.`);
+            pushTicker(`¡K.O.! ${u.name} cae en la ${AR_LANES[side.field.indexOf(u)] || 'arena'}. ${other.name} lleva ${other.kos} de ${other.target}.`);
+            await arSleep(650);
+            const i = side.field.indexOf(u); if (i >= 0) side.field[i] = null;
+            arRender();
+        }
+        function arHeal(u, amount, label = null) {
+            if (!u || u.ko || amount <= 0) return;
+            const h = Math.min(u.maxHp - u.hp, arR(amount)); if (h <= 0) return;
+            u.hp += h; const c = getCardCenter(u.uid); spawnFloating(c.x, c.y, `+${h}`, 'heal', label);
+        }
+        function arShield(u, amount, label = null) {
+            if (!u || u.ko) return;
+            u.shield = Math.min(u.maxHp, (u.shield || 0) + arR(amount));
+            const c = getCardCenter(u.uid); spawnFloating(c.x, c.y, `+${arR(amount)} 🛡`, 'shield', label, '#6b21a8'); arSfx('shield');
+        }
+        // Entrar al campo (desde el banquillo o al empezar)
+        function arOnEnter(u, fromBench) {
+            const side = arMatch[u.side];
+            if (fromBench && side.relics.has('ouroboros')) side.energy = Math.min(6, side.energy + 1);
+            const k = arSeriesKey(u.series);
+            if (fromBench && k && (side.deckSeries[k] || 0) >= 4) u.shield += arR(u.maxHp * .15);
+            if (side.buffs.has('escudo')) u.shield += arR(u.maxHp * .25);
+        }
+        function arCheckDuos(side) {
+            for (const u of arAlive(side)) if (!u.duoShield && arSynLevel(u) >= 2) { u.duoShield = true; u.shield += arR(u.maxHp * .12); }
+        }
+
+        // ---------- acciones ----------
+        function arUltCost(u) { return 4 - (arSynLevel(u) >= 2 && !u.ultDiscount ? 1 : 0); }
+        function arSwapCost(side) { return side.relics.has('capa') && !side.capaUsed ? 0 : 1; }
+        async function arDoBasic(u) {
+            const side = arMatch[u.side], t = arFront(arEnemy(side)); if (!t) return;
+            const a = getCardCenter(u.uid);
+            if (a.el) a.el.classList.add(side.key === 'A' ? 'anim-lunge-r' : 'anim-lunge-l');
+            await arSleep(190);
+            const d = getCardCenter(t.uid); spawnSlash(d.x, d.y, '#fde047'); spawnParticles(d.x, d.y, '#fff', 10);
+            const r = await arHit(u, t, 1);
+            side.energy = Math.min(6, side.energy + 1);
+            arLog(`${u.name} ataca a ${t.name}: −${r.dmg}${r.tm > 1 ? ' (¡súper efectivo!)' : ''}.`);
+            if (r.tm > 1 || r.crit) pushTicker(`${u.name} castiga a ${t.name} con un básico ${r.tm > 1 ? '¡SÚPER EFECTIVO!' : 'crítico'} (−${r.dmg}).`);
+        }
+        async function arDoSkill(u, target = null) {
+            const side = arMatch[u.side], foe = arEnemy(side), pow = u.lv >= 5 ? 1.15 : 1;
+            side.energy -= 2;
+            const a = getCardCenter(u.uid);
+            if (u.type === 'furia') {
+                const t = arFront(foe); if (!t) return;
+                if (a.el) a.el.classList.add(side.key === 'A' ? 'anim-lunge-r' : 'anim-lunge-l');
+                await arSleep(190);
+                const d = getCardCenter(t.uid); spawnSlash(d.x, d.y, '#ef4444'); spawnParticles(d.x, d.y, '#fb923c', 26);
+                const r = await arHit(u, t, 1.45 * pow);
+                arLog(`🔥 ${u.name} usa Estallido sobre ${t.name}: −${r.dmg}.`);
+                pushTicker(`¡ESTALLIDO DE FURIA! ${u.name} golpea a ${t.name} por −${r.dmg}${r.tm > 1 ? ' ¡SÚPER EFECTIVO!' : ''}.`);
+                if (r.ko) {
+                    side.energy = Math.min(6, side.energy + 1);
+                    const rest = arAlive(foe); if (rest.length) { await arSleep(260); const t2 = rest[Math.floor(Math.random() * rest.length)]; const d2 = getCardCenter(t2.uid); spawnSlash(d2.x, d2.y, '#fb923c'); const r2 = await arHit(u, t2, .5 * pow); arLog(`…y el estallido alcanza a ${t2.name}: −${r2.dmg}.`); }
+                }
+            } else if (u.type === 'mistico') {
+                const t = arFront(foe); if (!t) return;
+                const d = getCardCenter(t.uid); arSfx('shield'); spawnAstral(d.x, d.y); spawnParticles(d.x, d.y, '#c084fc', 20);
+                await arSleep(240);
+                const r = await arHit(u, t, 1.10 * pow, { ignoreDef: .3 });
+                const ally = arAlive(side).sort((x, y) => x.hp / x.maxHp - y.hp / y.maxHp)[0];
+                if (ally) { const c = getCardCenter(ally.uid); spawnAstral(c.x, c.y); arShield(ally, ally.maxHp * .25 * pow, 'ESCUDO ASTRAL'); }
+                arLog(`🔮 ${u.name} lanza Sello Astral sobre ${t.name} (−${r.dmg}) y protege a ${ally?.name}.`);
+                pushTicker(`${u.name} (Místico) lanza Sello Astral sobre ${t.name} y da escudo a ${ally?.name}.`);
+            } else if (u.type === 'astuto') {
+                const back = arAlive(foe).filter(x => foe.field.indexOf(x) > 0);
+                const t = target && !target.ko ? target : (back.sort((x, y) => x.hp - y.hp)[0] || arFront(foe, { ignoreTaunt: true }));
+                if (!t) return;
+                const layer = document.getElementById('ar-vfx-layer'); const d = getCardCenter(t.uid);
+                const ghost = document.createElement('div');
+                ghost.style.cssText = `position:absolute;left:${a.x}px;top:${a.y}px;font-size:44px;transform:translate(-50%,-50%);filter:drop-shadow(0 0 18px #06b6d4);transition:all ${.26 / arSpeed}s cubic-bezier(.16,1,.3,1);z-index:34;pointer-events:none;`;
+                ghost.textContent = '⚡'; layer?.appendChild(ghost);
+                if (a.el) a.el.classList.add('anim-shadow');
+                requestAnimationFrame(() => { ghost.style.left = `${d.x}px`; ghost.style.top = `${d.y}px`; ghost.style.transform = 'translate(-50%,-50%) scale(1.6)'; });
+                await arSleep(270); ghost.remove();
+                spawnSlash(d.x, d.y, '#06b6d4'); spawnParticles(d.x, d.y, '#22d3ee', 24);
+                const r = await arHit(u, t, 1.15 * pow, { critBonus: .25, ignoreShield: true });
+                arLog(`⚡ ${u.name} salta la Vanguardia con Puñal en Sombra: −${r.dmg} a ${t.name}.`);
+                pushTicker(`¡PUÑAL EN SOMBRA! ${u.name} salta la Vanguardia y golpea a ${t.name} (−${r.dmg}).`);
+            } else {
+                u.wall = true;
+                const c = getCardCenter(u.uid); arSfx('shield'); spawnWall(c.x, c.y); spawnParticles(c.x, c.y, '#fde047', 16);
+                spawnFloating(c.x, c.y, '+40% DEF', 'shield', 'MURALLA + PROVOCA', '#ca8a04');
+                arLog(`🛡️ ${u.name} levanta la Muralla: provoca y devuelve espinas.`);
+                pushTicker(`${u.name} levanta Muralla: provoca los ataques rivales y devuelve 25% en espinas.`);
+            }
+        }
+        async function arDoUlt(u) {
+            const side = arMatch[u.side], foe = arEnemy(side), rar = AR_RARITY.find(r => r.id === u.rarity);
+            side.energy -= arUltCost(u);
+            if (arSynLevel(u) >= 2) u.ultDiscount = true;
+            arSfx('ult');
+            const art = u.image ? `<img src="${escapeHtml(u.image)}" alt="" style="width:86px;height:86px;object-fit:cover;border-radius:14px;border:3px solid #fde047">` : TYPE_META[u.type].icon;
+            spawnCutin(art, `DEFINITIVA · ${rar.label.toUpperCase()} ${'★'.repeat(AR_RARITY.indexOf(rar) + 1)}`, rar.ult.toUpperCase());
+            await arSleep(920);
+            const t = arFront(foe, { ignoreTaunt: u.rarity === 'mythic' }); if (!t) return;
+            const d = getCardCenter(t.uid); spawnAstral(d.x, d.y); spawnSlash(d.x, d.y, '#fde047'); spawnParticles(d.x, d.y, '#ec4899', 36);
+            let r;
+            if (u.rarity === 'common') { r = await arHit(u, t, 1.8); arAlive(side).forEach(x => arHeal(x, x.maxHp * .2, 'CURA')); }
+            else if (u.rarity === 'rare') { r = await arHit(u, t, 1.15); const t2 = arAlive(foe).find(x => x !== t); if (t2) { await arSleep(200); const d2 = getCardCenter(t2.uid); spawnSlash(d2.x, d2.y, '#3b82f6'); await arHit(u, t2, 1.15); } }
+            else if (u.rarity === 'epic') { r = await arHit(u, t, 1.6); if (!t.ko) { t.defBuffs.push({ m: -.2, t: 2 }); const c = getCardCenter(t.uid); spawnFloating(c.x, c.y + 20, '−20% DEF', 'resist', '2 TURNOS', '#7e22ce'); } }
+            else if (u.rarity === 'legend') { r = await arHit(u, t, 1.8); const ally = arAlive(side).filter(x => x !== u).sort((a, b) => b.atk - a.atk)[0] || u; if (!ally.ko) { ally.atkBuffs.push({ m: .2, t: 2 }); const c = getCardCenter(ally.uid); spawnFloating(c.x, c.y, '+20% ATQ', 'heal', 'AURA DE PORTADA', '#b45309'); } }
+            else { const adv = arTypeMult(u, t) > 1; r = await arHit(u, t, 2.1, { ignoreShield: true }); if (adv && !t.ko) { t.stun = 1; const c = getCardCenter(t.uid); spawnFloating(c.x, c.y + 20, '💫', 'shield', '¡ATURDIDO 1 TURNO!', '#9d174d'); } }
+            arLog(`💥 ${u.name} desata ${rar.ult} sobre ${t.name}: −${r?.dmg || 0}.`);
+            pushTicker(`¡TITULAR DE PORTADA! ${u.name} desata ${rar.ult} (−${r?.dmg || 0} a ${t.name}).`);
+        }
+        async function arDoSwap(u, benchIdx, free = false) {
+            const side = arMatch[u.side];
+            const incoming = side.bench[benchIdx]; if (!incoming || incoming.ko) return;
+            const lane = side.field.indexOf(u);
+            if (!free) { const cost = arSwapCost(side); side.energy -= cost; if (side.relics.has('capa')) side.capaUsed = true; side.relayUsed = true; }
+            side.field[lane] = incoming; side.bench[benchIdx] = u;
+            u.wall = false;
+            arOnEnter(incoming, true); arCheckDuos(side);
+            arSfx('swap'); arRender();
+            const c = getCardCenter(incoming.uid);
+            if (c.el) c.el.classList.add('anim-swap-in');
+            spawnParticles(c.x, c.y, '#4ade80', 14);
+            spawnFloating(c.x, c.y, 'RELEVO!', 'shield', incoming.shield > 0 ? '+Escudo' : null, '#15803d');
+            arLog(`🔄 Relevo: entra ${incoming.name} por ${u.name}.`);
+            pushTicker(`Relevo táctico de ${side.name}: entra ${incoming.name} en la ${AR_LANES[lane]}.`);
+            await arSleep(420);
+        }
+        async function arFillLane(side, lane, benchIdx) {
+            const incoming = side.bench[benchIdx]; if (!incoming || incoming.ko) return;
+            side.bench.splice(benchIdx, 1);
+            side.field[lane] = incoming;
+            arOnEnter(incoming, true); arCheckDuos(side);
+            arSfx('swap'); arRender();
+            const c = getCardCenter(incoming.uid); if (c.el) c.el.classList.add('anim-swap-in');
+            spawnParticles(c.x, c.y, '#4ade80', 12);
+            arLog(`↪ ${incoming.name} sale a la ${AR_LANES[lane]}.`);
+            await arSleep(380);
+        }
+
+        // ---------- IA táctica ----------
+        function arBestBench(side, vsType = null) {
+            const opts = side.bench.map((b, i) => ({ b, i })).filter(x => !x.b.ko);
+            if (!opts.length) return -1;
+            const score = (b) => (b.hp / b.maxHp) * 100 + (vsType && AR_BEATS[b.type] === vsType ? 40 : 0) - (vsType && AR_BEATS[vsType] === b.type ? 30 : 0) + b.atk * .3;
+            return opts.sort((x, y) => score(y.b) - score(x.b))[0].i;
+        }
+        function arAIChoose(u) {
+            const side = arMatch[u.side], foe = arEnemy(side), front = arFront(foe);
+            if (!front) return { kind: 'basic' };
+            const est = (mult, t, o) => arCalc(u, t, mult, { ...o, noCrit: true }).dmg;
+            const killFront = (mult, o) => est(mult, front, o) >= front.hp + (o?.ignoreShield ? 0 : front.shield);
+            const adv = arTypeMult(u, front) > 1;
+            // 1) Relevo si está muy tocado o en clara desventaja
+            if (!side.relayUsed && side.energy >= arSwapCost(side) && (u.hp < u.maxHp * .22 || (arTypeMult(front, u) > 1 && u.hp < u.maxHp * .5))) {
+                const bi = arBestBench(side, front.type);
+                if (bi >= 0 && side.bench[bi].hp > u.hp * 1.5) return { kind: 'swap', benchIdx: bi };
+            }
+            // 2) Definitiva si remata o hay ventaja
+            if (side.energy >= arUltCost(u) && (killFront(2) || adv || side.energy >= 6 || u.rarity === 'common' && arAlive(side).some(x => x.hp < x.maxHp * .5))) return { kind: 'ult' };
+            // 3) Habilidad de tipo
+            if (side.energy >= 2) {
+                if (u.type === 'furia' && (killFront(1.45) || adv)) return { kind: 'skill' };
+                if (u.type === 'mistico' && (adv || arAlive(side).some(x => x.hp < x.maxHp * .5))) return { kind: 'skill' };
+                if (u.type === 'astuto') { const back = arAlive(foe).filter(x => foe.field.indexOf(x) > 0); const t = back.find(x => est(1.15, x, { ignoreShield: true }) >= x.hp) || back.find(x => arTypeMult(u, x) > 1) || back.sort((a, b) => a.hp - b.hp)[0]; if (t) return { kind: 'skill', target: t }; }
+                if (u.type === 'bastion' && !u.wall && u.hp > u.maxHp * .35 && arAlive(side).some(x => x !== u && x.hp < x.maxHp * .6)) return { kind: 'skill' };
+            }
+            return { kind: 'basic' };
+        }
+
+        // ---------- entrada del jugador ----------
+        function arAsk(unit, mode = 'act', extra = {}) {
+            return new Promise(resolve => { arMatch.waiting = { unit, mode, resolve, ...extra }; arRender(); });
+        }
+        function arAnswer(choice) { const w = arMatch?.waiting; if (!w) return; arMatch.waiting = null; w.resolve(choice); }
+
+        // ---------- bucle ----------
+        async function arFillEmpty(side) {
+            for (let lane = 0; lane < 3; lane++) {
+                if (side.field[lane] || arMatch.over) continue;
+                if (!side.bench.some(b => !b.ko)) continue;
+                if (side.ai) { const bi = arBestBench(side, arFront(arEnemy(side))?.type); if (bi >= 0) await arFillLane(side, lane, bi); }
+                else { const ch = await arAsk(null, 'fill', { lane }); if (ch?.kind === 'fill') await arFillLane(side, lane, ch.benchIdx); }
+            }
+        }
+        function arCheckEnd() {
+            if (arMatch.over) return true;
+            const A = arMatch.A, B = arMatch.B;
+            const deadA = !arAlive(A).length && !A.bench.some(b => !b.ko), deadB = !arAlive(B).length && !B.bench.some(b => !b.ko);
+            if (A.kos >= A.target || deadB) { arMatch.over = 'A'; return true; }
+            if (B.kos >= B.target || deadA) { arMatch.over = 'B'; return true; }
+            return false;
+        }
+        async function arRunMatch() {
+            const m = arMatch;
+            for (const s of [m.A, m.B]) { s.field.forEach(u => arOnEnter(u, false)); arCheckDuos(s); }
+            pushTicker(`¡Empieza el combate! ${m.A.name} contra ${m.B.name} · Edición ${arEdition().name}.`);
+            while (!m.over && m === arMatch) {
+                m.turn += 1;
+                for (const s of [m.A, m.B]) {
+                    if (m.turn > 1) s.energy = Math.min(6, s.energy + 2);
+                    s.relayUsed = false;
+                    for (const u of arAlive(s)) {
+                        u.atkBuffs = u.atkBuffs.map(b => ({ ...b, t: b.t - 1 })).filter(b => b.t > 0);
+                        u.defBuffs = u.defBuffs.map(b => ({ ...b, t: b.t - 1 })).filter(b => b.t > 0);
+                        if (u.passive === 'regen') arHeal(u, u.maxHp * .06);
+                        if (arSynLevel(u) === 3) arHeal(u, u.maxHp * .08);
+                    }
+                    if (arAlive(s).some(u => arSynLevel(u) === 3)) s.energy = Math.min(6, s.energy + 1);
+                }
+                arRender();
+                await arSleep(300);
+                const order = [...arAlive(m.A), ...arAlive(m.B)].map(u => ({ u, r: Math.random() })).sort((a, b) => (arVel(b.u) - arVel(a.u)) || (a.r - b.r)).map(x => x.u);
+                m.order = order;
+                for (const u of order) {
+                    if (m.over || m !== arMatch) break;
+                    const side = m[u.side];
+                    if (u.ko || !side.field.includes(u)) continue;
+                    m.acting = u; arRender();
+                    if (u.stun) { u.stun = 0; arLog(`💫 ${u.name} está aturdido y pierde el turno.`); await arSleep(450); continue; }
+                    u.wall = false;
+                    const ch = side.ai ? arAIChoose(u) : await arAsk(u, 'act');
+                    if (m !== arMatch) return;
+                    if (!ch || ch.kind === 'forfeit') { m.over = 'B'; break; }
+                    if (side.ai) await arSleep(380);
+                    if (ch.kind === 'basic') await arDoBasic(u);
+                    else if (ch.kind === 'skill') await arDoSkill(u, ch.target);
+                    else if (ch.kind === 'ult') await arDoUlt(u);
+                    else if (ch.kind === 'swap') await arDoSwap(u, ch.benchIdx);
+                    m.acting = null;
+                    for (const s of [m.A, m.B]) arCheckDuos(s);
+                    arRender();
+                    if (arCheckEnd()) break;
+                    await arSleep(260);
+                    await arFillEmpty(m.A); await arFillEmpty(m.B);
+                    if (arCheckEnd()) break;
+                }
+                if (m.turn > 60 && !m.over) m.over = m.A.kos >= m.B.kos ? 'A' : 'B';   // seguro contra combates eternos
+            }
+            if (m === arMatch) await arFinish();
+        }
+
+        // ---------- empezar combates ----------
+        function arMyDeckCards(st) { const v = arValidate(st.deckIds, st); return v.ok ? v.cards : null; }
+        function arPickCatalog(filter, n, exclude = new Set(), lvFn = () => 1) {
+            const me = getCurrentUser();
+            const pool = gpShuffle(characters.filter(c => c.name && c.ownerId !== me?.id && !exclude.has(c.id) && filter(c)));
+            return pool.slice(0, n).map(c => { exclude.add(c.id); return arCardFromChar(c, null, { lv: lvFn(c), stars: 0, bond: false, captain: false }); });
+        }
+        function arBotDeck(level = 1) {
+            const pool = arPickCatalog(() => true, 60, new Set(), () => level);   // 60 cartas al azar de otros
+            const deck = arBuildDeck(pool);
+            while (deck.length < 9) deck.push(arGuest(AR_TYPES[deck.length % 4], deck.length));
+            return deck.slice(0, 9);
+        }
+        function arTowerEnemies(floor) {
+            const used = new Set();
+            const R = (ids) => (c) => ids.includes(arRarityOf(c).id);
+            if (floor === 5) {
+                const me = getCurrentUser();
+                const bossC = [...characters].filter(c => c.ownerId !== me?.id && c.name).sort((a, b) => (Number(b.kakera) || 0) - (Number(a.kakera) || 0))[0];
+                const boss = bossC ? arCardFromChar(bossC, null, { lv: 5, stars: 3, bond: false, captain: false }) : arGuest('mistico');
+                if (bossC) used.add(bossC.id);
+                boss.maxHp = arR(boss.maxHp * 1.35); boss.hp = boss.maxHp;
+                return [boss, ...arPickCatalog(R(['legend', 'epic']), 2, used, () => 4)];
+            }
+            const cfg = { 1: [['common', 'rare'], 1], 2: [['rare', 'epic'], 2], 3: [['rare', 'epic', 'legend'], 3], 4: [['epic', 'legend'], 4] }[floor];
+            let out = [];
+            if (floor === 3) {   // Prueba de Sinergia: un trío de la misma serie
+                const bySeries = {};
+                characters.forEach(c => { const k = arSeriesKey(c.series); if (k && c.ownerId !== getCurrentUser()?.id) (bySeries[k] = bySeries[k] || []).push(c); });
+                const trio = Object.values(bySeries).filter(l => l.length >= 3).sort(() => Math.random() - .5)[0];
+                if (trio) out = trio.slice(0, 3).map(c => { used.add(c.id); return arCardFromChar(c, null, { lv: 3, bond: false, captain: false }); });
+            }
+            out.push(...arPickCatalog(R(cfg[0]), 6 - out.length, used, () => cfg[1]));
+            if (out.length < 6) out.push(...arPickCatalog(() => true, 6 - out.length, used, () => cfg[1]));
+            return out;
+        }
+        function arStart(mode, opts = {}) {
+            if (typeof opts === 'string') opts = { userId: opts };
+            const me = requireAuthenticatedUser('jugar en la Arena'); if (!me) return;
+            if (arMatch && !arMatch.over) { showToast('Ya hay un combate en curso.', 'crimson'); return; }
+            const st = arMyState();
+            const deck = arMyDeckCards(st);
+            if (!deck) { showToast('Tu mazo no está listo: complétalo en la pestaña Mazo.', 'crimson'); arView('deck'); return; }
+            const ed = arEdition();
+            const myName = (me.nickname || me.username || 'Tú').toUpperCase();
+            let B, hpMap = null, buffs = [];
+            if (mode === 'duel') {
+                const opp = users.find(u => u.id === opts.userId); const os = opp?.arenaState;
+                if (!opp || !(os?.defenseDeck || []).length) { showToast('Ese rival aún no tiene mazo de defensa.', 'crimson'); return; }
+                B = arMakeSide('B', (opp.nickname || opp.username).toUpperCase(), os.defenseDeck.map(c => ({ ...c, hp: c.maxHp })), os.defenseRelics || os.relics || [], { ai: true, avatar: opp.avatar });
+                B.userId = opp.id; B.elo = Number(os.elo) || 1000;
+            } else if (mode === 'tower') {
+                const t = st.tower;
+                if (t.lost || t.crowned) { showToast(t.crowned ? 'Ya coronaste la Torre hoy. Vuelve mañana.' : 'Caíste en la Torre hoy. Vuelve mañana.', 'crimson'); return; }
+                if (t.pick) { showToast('Antes elige tu ventaja del piso.', 'crimson'); arView('tower'); return; }
+                const foes = arTowerEnemies(t.floor);
+                const fl = AR_FLOORS[t.floor - 1];
+                B = arMakeSide('B', fl.boss ? 'JEFE DE LA TORRE' : `PISO ${t.floor}`, foes, t.floor >= 4 ? ['chispa', 'kevlar'] : [], { ai: true, target: Math.min(5, foes.length) });
+                hpMap = t.hpMap; buffs = t.buffs;
+            } else {
+                B = arMakeSide('B', 'SPARRING', arBotDeck(1), ['chispa'], { ai: true });
+            }
+            const A = arMakeSide('A', myName, deck, st.relics, { avatar: me.avatar, buffs, hpMap, target: Math.min(5, B.units.length) });
+            B.target = Math.min(B.target, 5, A.units.length);
+            if (ed.id === 'overclock') { A.energy = 4; B.energy = 4; }
+            if (A.buffs.has('energia')) A.energy = Math.max(A.energy, 4);
+            arMatch = { mode, A, B, turn: 0, log: [], over: null, waiting: null, acting: null, order: [], floor: st.tower.floor, started: Date.now() };
+            arView('board');
+            document.getElementById('ar-ticker-text').textContent = 'Arranca el combate…';
+            arRender();
+            setTimeout(() => arRunMatch().catch(err => { console.error('[ARENA]', err); showToast('Error en el combate de la Arena.', 'crimson'); arMatch = null; arRender(); }), 250);
+        }
+
+        // ---------- final y recompensas ----------
+        async function arFinish() {
+            const m = arMatch; const st = arMyState(); const me = getCurrentUser();
+            const won = m.over === 'A';
+            const lines = []; let title = won ? '¡VICTORIA!' : 'DERROTA', icon = won ? '🏆' : '💀';
+            const score = `${m.A.kos} – ${m.B.kos} KOs`;
+            let ess = 0, nextFloor = false;
+            if (m.mode === 'duel') {
+                const exp = 1 / (1 + Math.pow(10, (m.B.elo - st.elo) / 400));
+                const delta = Math.round(32 * ((won ? 1 : 0) - exp));
+                st.elo += delta; st.eloAt = Date.now();
+                const rewarded = st.duelsDay.n < AR_DUEL_REWARDED; st.duelsDay.n += 1;
+                ess = rewarded ? (won ? 45 : 15) : 0;
+                const ws = st.weeklyStats;
+                if (won) { ws.wins += 1; ws.streak += 1; ws.bestStreak = Math.max(ws.bestStreak, ws.streak); } else { ws.losses += 1; ws.streak = 0; }
+                lines.push(`${delta >= 0 ? '+' : ''}${delta} ELO (Liga ${arLeagueOf(st.elo).name})`);
+                if (!rewarded) lines.push(`Ya hiciste ${AR_DUEL_REWARDED} duelos con premio hoy`);
+                try { const opp = users.find(u => u.id === m.B.userId); if (opp) await updateDoc(getUserDocRef(opp.id), { 'arenaState.elo': Math.round((Number(opp.arenaState?.elo) || 1000) - delta), 'arenaState.eloAt': Date.now() }); } catch (e) { console.warn('[ARENA] ELO del rival:', e); }
+            } else if (m.mode === 'tower') {
+                const t = st.tower; const fl = AR_FLOORS[t.floor - 1];
+                if (won) {
+                    ess = fl.ess; if (fl.shards) { st.awakeningShards += fl.shards; lines.push(`+${fl.shards} fragmento${fl.shards > 1 ? 's' : ''} de Despertar`); }
+                    const heal = t.buffs.includes('botiquin') ? .5 : .3;
+                    m.A.units.forEach(u => { if (u.charId) t.hpMap[u.charId] = Math.min(1, Math.max(0, u.hp) / u.maxHp + heal); });
+                    if (t.floor >= 5) { t.crowned = true; title = '¡TORRE CORONADA!'; icon = '👑'; }
+                    else { t.floor += 1; t.pick = gpShuffle(AR_BUFFS.filter(b => !t.buffs.includes(b.id))).slice(0, 3).map(b => b.id); nextFloor = true; lines.push(`Sube al piso ${t.floor}: elige una ventaja`); }
+                } else { t.lost = true; lines.push('La Torre se cierra por hoy. Mañana vuelve a empezar.'); }
+            } else lines.push('Sparring: sin premios, solo para practicar.');
+            st.essence += ess;
+            if (ess) lines.unshift(`+${ess} Esencia de Arena`);
+            const headline = `${won ? 'Gana' : 'Pierde'} ${m.A.name} ante ${m.B.name} (${score})`;
+            st.weeklyStats.headlines = [headline, ...(st.weeklyStats.headlines || [])].slice(0, 5);
+            await arSave();
+            if (won) arSfx('win');
+            pushTicker(`FINAL: ${headline}.`);
+            const layer = document.getElementById('ar-vfx-layer');
+            const ov = document.createElement('div'); ov.className = 'ar-banner-overlay';
+            ov.innerHTML = `<div class="ar-banner-box">
+                <div style="font-size:48px">${icon}</div>
+                <div style="font-family:var(--ar-font-display);font-size:38px;color:var(--ar-crimson)">${title}</div>
+                <div style="font-size:13px;font-weight:800;margin:6px 0 4px">${score}${lines.length ? ' · ' + lines.map(escapeHtml).join(' · ') : ''}</div>
+                <div class="ar-kicker" style="margin-top:10px">Registro del combate</div>
+                <div class="ar-log">${m.log.slice(-14).map(l => `<div>${escapeHtml(l)}</div>`).join('')}</div>
+                <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+                    ${nextFloor ? '<button class="ar-tab-btn active" onclick="AR.closeBanner(\'tower\')">Elegir ventaja</button>' : ''}
+                    <button class="ar-tab-btn ${nextFloor ? '' : 'active'}" onclick="AR.closeBanner()">Seguir en Arena</button>
+                </div></div>`;
+            layer?.appendChild(ov);
+            if (won) spawnParticles(layer.clientWidth / 2, layer.clientHeight / 2, '#fde047', 40);
+        }
+        function arCloseBanner(go = null) {
+            document.querySelectorAll('#ar-vfx-layer .ar-banner-overlay').forEach(x => x.remove());
+            arMatch = null; arRender();
+            if (go) arView(go);
+        }
+        function arForfeit() {
+            if (!arMatch || arMatch.over) return;
+            if (!confirm('¿Rendirte? Cuenta como derrota.')) return;
+            if (arMatch.waiting) arAnswer({ kind: 'forfeit' }); else arMatch.over = 'B';
+        }
+
+        // =====================================================================
+        // DIBUJO
+        // =====================================================================
+        const arSfx = (k) => { try { if (arSoundOn) ARSound[k]?.(); } catch (e) {} };
+        function arArt(u) {
+            const tm = TYPE_META[u.type];
+            if (u.guest || !u.image) return `<span class="ar-fallback">${u.emoji || tm.icon}</span>`;
+            return `<img src="${escapeHtml(u.image)}" loading="lazy" alt="${escapeHtml(u.name)}" onerror="this.outerHTML='<span class=&quot;ar-fallback&quot;>${escapeHtml((u.name || '?')[0].toUpperCase())}</span>'">`;
+        }
+        function renderCardHTML(u, opts = {}) {
+            const tm = TYPE_META[u.type] || TYPE_META.furia;
+            const hpPct = Math.max(0, Math.min(100, Math.round((u.hp / u.maxHp) * 100)));
+            const shPct = Math.max(0, Math.min(100, Math.round(((u.shield || 0) / u.maxHp) * 100)));
+            const hpCls = hpPct <= 30 ? 'low' : (hpPct <= 60 ? 'mid' : '');
+            const cls = ['ar-card', `r-${u.rarity || 'common'}`, u.lv >= 5 ? 'lv5' : '', u.frame || '', opts.inField ? 'in-field' : '', opts.activeTurn ? 'active-turn' : '',
+                opts.taunting ? 'taunting' : '', opts.stunned ? 'stunned' : '', opts.targetable ? 'targetable' : '', opts.extra || ''].filter(Boolean).join(' ');
+            const atk = opts.live ? arR(arAtk(u)) : u.atk, def = opts.live ? arR(arDef(u)) : u.def, vel = opts.live ? arR(arVel(u)) : u.vel;
+            return `
+            <div class="${cls}" data-card-id="${escapeHtml(u.uid || u.id)}" ${opts.onclick ? `onclick="${opts.onclick}"` : ''} title="${escapeHtml(`${u.realName || u.name} · ${tm.label} · ${AR_RARITY.find(r => r.id === u.rarity)?.label}`)}">
+              <div class="ar-card-top">
+                <div class="ar-type-badge ar-type-${u.type}" title="${tm.label}">${tm.icon}</div>
+                <div class="ar-cost-gem">${u.cost || 1} PC</div>
+              </div>
+              <div class="ar-card-art" style="background:${tm.bg}">
+                <div class="ar-card-art-svg">${arArt(u)}</div>
+                <div class="ar-card-glare"></div>
+                <div class="ar-badges-strip">
+                  ${u.cap ? '<span class="ar-mini-tag cap">👑 CAP</span>' : ''}
+                  ${u.bond ? '<span class="ar-mini-tag bond">📌 +5%</span>' : ''}
+                  ${u.guest ? '<span class="ar-mini-tag guest">INVITADO</span>' : ''}
+                </div>
+              </div>
+              <div class="ar-card-body">
+                <div class="ar-card-name-row">
+                  <div class="ar-card-name">${escapeHtml(u.name)}</div>
+                  <div class="ar-card-lv">Nv.${u.lv || 1}</div>
+                </div>
+                <div class="ar-card-series">${escapeHtml(u.series || 'Colección')} ${u.stars ? `<span class="ar-card-stars">${'★'.repeat(u.stars)}</span>` : ''}</div>
+                <div class="ar-hp-wrap">
+                  <div class="ar-hp-fill ${hpCls}" style="width:${hpPct}%"></div>
+                  ${shPct > 0 ? `<div class="ar-shield-fill" style="width:${shPct}%"></div>` : ''}
+                </div>
+                <div class="ar-hp-text">
+                  <span>${Math.max(0, arR(u.hp))}/${u.maxHp}</span>
+                  ${u.shield > 0 ? `<span style="color:#d8b4fe">🛡+${arR(u.shield)}</span>` : ''}
+                </div>
+                <div class="ar-stats-mini"><span>⚔${atk}</span><span>🛡${def}</span><span>💨${vel}</span></div>
+              </div>
+            </div>`;
+        }
+        const arMini = (u) => (u.image && !u.guest ? `<img src="${escapeHtml(u.image)}" alt="" onerror="this.remove()">` : (u.emoji || TYPE_META[u.type].icon));
+        function arRenderBoard() {
+            const m = arMatch;
+            const st = arMyState();
+            const ed = arEdition();
+            document.getElementById('ar-edition-pill').textContent = `${ed.icon} ${ed.name}: ${ed.desc}`;
+            const pips = (id, n, t) => { document.getElementById(id).innerHTML = Array.from({ length: t }, (_, i) => `<span class="ar-ko-pip ${i < n ? 'lit' : ''}"></span>`).join(''); };
+            const orbs = (numId, orbsId, val) => { document.getElementById(numId).textContent = val; document.getElementById(orbsId).innerHTML = Array.from({ length: 6 }, (_, i) => `<span class="ar-energy-orb ${i < val ? 'full' : ''}"></span>`).join(''); };
+            const me = getCurrentUser();
+            // Sin combate: vista previa con tu mazo
+            let A, B;
+            if (m) { A = m.A; B = m.B; }
+            else {
+                const deck = st ? arValidate(st.deckIds, st).cards.map((c, i) => c && { ...c, uid: 'pv' + i + c.id }) : [];
+                A = { name: (me?.nickname || me?.username || 'TÚ').toUpperCase(), avatar: me?.avatar, field: deck.slice(0, 3), bench: deck.slice(3).filter(Boolean), energy: 0, kos: 0, target: 5, key: 'A' };
+                B = { name: 'RIVAL', field: [null, null, null], bench: [], energy: 0, kos: 0, target: 5, key: 'B' };
+            }
+            const av = (s, el) => { const e = document.getElementById(el); e.innerHTML = s.avatar ? `<img src="${escapeHtml(s.avatar)}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover" onerror="this.remove()">` : escapeHtml((s.name || '?')[0]); };
+            av(A, 'ar-p1-av'); av(B, 'ar-p2-av');
+            const myDiv = st ? arLeagueOf(st.elo) : AR_LEAGUE[0];
+            document.getElementById('ar-p1-name').innerHTML = `${escapeHtml(A.name)} <span class="ar-pill mod" style="font-size:9px">${myDiv.name.toUpperCase()}</span>`;
+            document.getElementById('ar-p2-name').innerHTML = m?.mode === 'duel' ? `<span class="ar-pill" style="background:#334155;font-size:9px">${arLeagueOf(m.B.elo).name.toUpperCase()}</span> ${escapeHtml(B.name)}` : escapeHtml(B.name);
+            pips('ar-p1-kos', A.kos, A.target); pips('ar-p2-kos', B.kos, B.target);
+            orbs('ar-p1-en-num', 'ar-p1-orbs', A.energy); orbs('ar-p2-en-num', 'ar-p2-orbs', B.energy);
+            document.getElementById('ar-turn-label').textContent = m ? `TURNO ${Math.max(1, m.turn)}` : 'PREPARADOS';
+            const synPill = (s, id) => {
+                const el = document.getElementById(id); if (!m) { el.innerHTML = ''; return; }
+                const lv = Math.max(0, ...arAlive(s).map(arSynLevel));
+                const saga = Object.values(s.deckSeries).some(n => n >= 4);
+                el.innerHTML = (lv === 3 ? '<span class="ar-pill" style="background:rgba(168,85,247,.3);border-color:#d8b4fe;color:#f3e8ff">Trío Protagonista</span>' : lv === 2 ? '<span class="ar-pill" style="background:rgba(168,85,247,.3);border-color:#d8b4fe;color:#f3e8ff">Dúo Canónico</span>' : '')
+                    + (saga ? ' <span class="ar-pill" style="background:rgba(234,179,8,.25);border-color:#fde047;color:#fef08a">Reserva Saga</span>' : '');
+            };
+            synPill(A, 'ar-p1-syn'); synPill(B, 'ar-p2-syn');
+            const now = m?.acting;
+            document.getElementById('ar-turn-order').innerHTML = (m ? m.order.filter(u => !u.ko) : []).map(u => `<div class="ar-to-chip ${u.side === 'A' ? 'ally' : 'enemy'} ${u === now ? 'now' : ''}" title="${escapeHtml(u.name)} (VEL ${arR(arVel(u))})" style="${u.image && !u.guest ? `background-image:url('${escapeHtml(u.image)}')` : ''}">${u.image && !u.guest ? '' : TYPE_META[u.type].icon}</div>`).join('');
+            const w = m?.waiting;
+            const laneHtml = (side, idx, label, van) => {
+                const u = side.field[idx];
+                const needFill = w?.mode === 'fill' && side.key === 'A' && w.lane === idx;
+                if (!u) return `<div class="ar-lane ${van ? 'lane-vanguard' : ''}"><span class="ar-lane-label">${label}</span><div class="ar-lane-empty ${needFill ? 'need' : ''}">${needFill ? 'Elige del banquillo quién sale aquí' : m ? 'Vacío' : side.key === 'A' ? 'Completa tu mazo' : 'Rival por elegir'}</div></div>`;
+                const syn = m ? arSynLevel(u) : 0;
+                const targetable = w?.mode === 'target' && side.key === 'B' && idx > 0 && !u.ko;
+                const onclick = targetable ? `AR.target('${escapeHtml(u.uid)}')` : '';
+                const tag = syn && side.key === 'A' && idx === 1 ? `<span class="ar-synergy-tag">🔗 ${syn === 3 ? 'Trío' : 'Dúo'} ${escapeHtml(String(u.series).slice(0, 14))} ${syn === 3 ? '+25%' : '+12%'}</span>` : '';
+                return `<div class="ar-lane ${van ? 'lane-vanguard' : ''} ${syn ? 'synergy-linked' : ''}">${tag}<span class="ar-lane-label">${label}</span>
+                    ${renderCardHTML(u, { inField: true, live: Boolean(m), activeTurn: u === now, taunting: u.wall, stunned: u.stun > 0, targetable, onclick })}</div>`;
+            };
+            document.getElementById('ar-p1-field').innerHTML = [laneHtml(A, 2, 'Retaguardia'), laneHtml(A, 1, 'Centro'), laneHtml(A, 0, 'Vanguardia', true)].join('');
+            document.getElementById('ar-p2-field').innerHTML = [laneHtml(B, 0, 'Vanguardia', true), laneHtml(B, 1, 'Centro'), laneHtml(B, 2, 'Retaguardia')].join('');
+            const benchHTML = (side, mine) => `<div class="ar-bench-title">${mine ? `Banquillo (${side.bench.filter(b => !b.ko).length})` : `Rival (${side.bench.filter(b => !b.ko).length})`}</div>` + side.bench.map((b, i) => {
+                const tm = TYPE_META[b.type]; const pct = Math.round((Math.max(0, b.hp) / b.maxHp) * 100);
+                const ready = mine && w && (w.mode === 'fill' || w.mode === 'swap') && !b.ko;
+                return `<div class="ar-bench-slot ${ready ? 'swap-ready' : ''} ${b.ko ? 'ko' : ''}" ${ready ? `onclick="AR.bench(${i})"` : ''} title="${escapeHtml(`${b.name} · ${tm.label} · ${Math.max(0, arR(b.hp))}/${b.maxHp}`)}">
+                    <div class="ar-bench-mini-av" style="background:${tm.bg}">${arMini(b)}</div>
+                    <div class="ar-bench-meta"><div class="ar-bench-name">${escapeHtml(b.name)}</div><div class="ar-bench-hp"><i style="width:${pct}%"></i></div></div></div>`;
+            }).join('');
+            document.getElementById('ar-p1-bench').innerHTML = benchHTML(A, true);
+            document.getElementById('ar-p2-bench').innerHTML = benchHTML(B, false);
+            // Barra de acciones
+            const sel = document.getElementById('ar-sel-unit'), row = document.getElementById('ar-skills-row');
+            const u = w?.unit || now;
+            if (!m) { sel.innerHTML = '<div style="font-size:12px;color:#d6d3d1">Elige combate arriba: duelo, Torre o sparring.</div>'; row.innerHTML = ''; }
+            else if (w?.mode === 'fill') { sel.innerHTML = '<div style="font-weight:900;font-size:14px">Hueco libre</div>'; row.innerHTML = `<div class="ar-wait">Ha caído tu carta de la ${AR_LANES[w.lane]}. Pulsa una del banquillo para sustituirla (gratis).</div>`; }
+            else if (!u) { sel.innerHTML = ''; row.innerHTML = '<div class="ar-wait">…</div>'; }
+            else {
+                const tm = TYPE_META[u.type], rar = AR_RARITY.find(r => r.id === u.rarity);
+                sel.innerHTML = `<div class="ar-sel-av" style="background:${tm.bg}">${arMini(u)}</div><div><div style="font-weight:900;font-size:14px">${escapeHtml(u.name)}</div>
+                    <div style="font-size:11px;color:#fde047;font-family:var(--ar-font-mono)">${tm.icon} ${tm.label} · Nv.${u.lv}</div><div style="font-size:10px;color:#a8a29e">${Math.max(0, arR(u.hp))}/${u.maxHp} HP · ${arR(arAtk(u))} ATQ</div></div>`;
+                if (!w || w.unit !== u || u.side !== 'A') { row.innerHTML = `<div class="ar-wait">Turno de ${escapeHtml(u.name)} (${escapeHtml(arMatch[u.side].name)})…</div>`; }
+                else {
+                    const side = m.A, en = side.energy, ult = arUltCost(u), sw = arSwapCost(side);
+                    const canSwap = !side.relayUsed && en >= sw && side.bench.some(b => !b.ko);
+                    const canSkill = en >= 2 && !(u.type === 'astuto' && !arAlive(m.B).length);
+                    row.innerHTML = `
+                        <button class="ar-skill-btn" onclick="AR.act('basic')"><div class="ar-skill-title"><span>Ataque Básico</span><span style="color:#4ade80">+1 ⚡</span></div><div class="ar-skill-desc">Golpe contra la Vanguardia (o quien provoque).</div></button>
+                        <button class="ar-skill-btn ${w.mode === 'target' ? 'ult-ready' : ''}" ${canSkill ? '' : 'disabled'} onclick="AR.act('skill')"><div class="ar-skill-title"><span>${tm.icon} ${tm.skill}</span><span style="color:#fde047">2 ⚡</span></div><div class="ar-skill-desc">${w.mode === 'target' ? 'Elige Centro o Retaguardia rival' : tm.desc}</div></button>
+                        <button class="ar-skill-btn ${en >= ult ? 'ult-ready' : ''}" ${en >= ult ? '' : 'disabled'} onclick="AR.act('ult')"><div class="ar-skill-title"><span>💥 ${escapeHtml(rar.ult)}</span><span style="color:#fde047">${ult} ⚡</span></div><div class="ar-skill-desc">${escapeHtml(rar.ultDesc)}</div></button>
+                        <button class="ar-skill-btn ${w.mode === 'swap' ? 'swap-active' : ''}" ${canSwap ? '' : 'disabled'} onclick="AR.act('swap')"><div class="ar-skill-title"><span>🔄 Relevo</span><span style="color:#4ade80">${sw} ⚡</span></div><div class="ar-skill-desc">${w.mode === 'swap' ? 'Elige un aliado del banquillo' : side.relayUsed ? 'Ya usado este turno' : 'Cambia por reserva en vivo.'}</div></button>`;
+                }
+            }
+            document.getElementById('ar-forfeit-btn').disabled = !m || Boolean(m.over);
+            document.getElementById('ar-match-bar').style.display = m ? '' : 'none';
+            bindHoloTilt();
+        }
+        function arRenderLobby() {
+            const box = document.getElementById('ar-lobby'); if (!box) return;
+            if (arMatch) { box.innerHTML = ''; return; }
+            const me = getCurrentUser(); const st = arMyState();
+            if (!me || !st) { box.innerHTML = '<div class="ar-panel" style="margin-bottom:14px"><h3>Entra con tu perfil</h3><p style="font-size:13px">Necesitas tu usuario de la web para montar tu mazo y combatir.</p></div>'; return; }
+            const v = arValidate(st.deckIds, st);
+            const rivals = users.filter(u => u.id !== me.id && (u.arenaState?.defenseDeck || []).length).sort((a, b) => (Number(b.arenaState.elo) || 1000) - (Number(a.arenaState.elo) || 1000));
+            const div = arLeagueOf(st.elo);
+            box.innerHTML = `<div class="ar-lobby">
+                <div class="ar-panel"><div class="ar-kicker">Elige combate</div><h3>¿CONTRA QUIÉN VAS HOY?</h3>
+                    <div class="ar-stat-row"><span class="ar-stat"><b>${st.essence}</b>Esencia</span><span class="ar-stat"><b>${st.elo}</b>ELO · ${div.icon} ${div.name}</span><span class="ar-stat"><b>${st.weeklyStats.wins}–${st.weeklyStats.losses}</b>esta semana</span><span class="ar-stat"><b>${st.awakeningShards}</b>frag. Despertar</span></div>
+                    ${v.ok ? '' : `<p class="ar-errors">Tu mazo aún no vale: ${escapeHtml(v.errors[0])} <button class="ar-btn light" style="margin-left:6px" onclick="AR.view('deck')">Ir al mazo</button></p>`}
+                    <div class="ar-mode-row">
+                        <button class="ar-mode" ${v.ok ? '' : 'disabled'} onclick="AR.start('practice')"><b>SPARRING</b><span>Contra un mazo al azar del server. Sin premios.</span></button>
+                        <button class="ar-mode dark" ${v.ok ? '' : 'disabled'} onclick="AR.view('tower')"><b>TORRE DEL HAREM</b><span>${st.tower.crowned ? 'Coronada hoy 👑' : st.tower.lost ? 'Cerrada hasta mañana' : `Piso ${st.tower.floor} de 5 hoy`}</span></button>
+                        <button class="ar-mode" onclick="AR.view('deck')"><b>MAZO</b><span>${v.ok ? `Listo · ${v.cost}/${v.budget} PC` : 'Por completar'}</span></button>
+                    </div>
+                    <p style="font-size:11px;color:var(--ar-ink-soft);margin-top:10px">${st.headlines?.length ? '' : ''}Duelos con premio hoy: ${Math.min(st.duelsDay.n, AR_DUEL_REWARDED)}/${AR_DUEL_REWARDED}. Ganas 5 KOs y ganas el combate.</p>
+                </div>
+                <div class="ar-panel"><div class="ar-kicker">Duelos asíncronos · luchas contra su mazo de defensa</div><h3>RIVALES</h3>
+                    <div class="ar-rivals">${rivals.length ? rivals.map(u => { const e = Number(u.arenaState.elo) || 1000, d = arLeagueOf(e);
+                        return `<div class="ar-rival"><img src="${gpAvatar(u)}" ${gpFallbackAttr(u)} alt=""><div><b>${escapeHtml(gpName(u))}</b><small>${d.icon} ${d.name} · ${e} ELO</small></div>
+                        <small>${u.arenaState.weeklyStats?.week === arWeek() ? `${u.arenaState.weeklyStats.wins}–${u.arenaState.weeklyStats.losses}` : '0–0'}</small>
+                        <button class="ar-btn red" ${v.ok ? '' : 'disabled'} onclick="AR.start('duel','${escapeHtml(u.id)}')">Retar</button></div>`; }).join('')
+                        : '<p style="font-size:12px;color:var(--ar-ink-soft)">Nadie ha guardado su mazo todavía. Cuando alguien lo guarde, aparecerá aquí.</p>'}</div>
+                </div></div>`;
+        }
+        function arRender() { const v = document.getElementById('view-arena'); if (!v || v.classList.contains('hidden')) return; arRenderLobby(); arRenderBoard(); }
+
+        // ---------- Mazo ----------
+        let arDraft = null, arPicked = -1, arCollType = 'all';
+        function arRenderDeck() {
+            const st = arMyState(); if (!st) return;
+            if (!arDraft) arDraft = Array.from({ length: 9 }, (_, i) => st.deckIds[i] || null);
+            const v = arValidate(arDraft, st);
+            const ed = arEdition();
+            document.getElementById('ar-tab-deck').textContent = `Mazo (9 · ${v.budget} PC)`;
+            const flexType = AR_TYPES.find(t => v.counts[t] > 2);
+            document.getElementById('ar-quotas').innerHTML = AR_TYPES.map(t => `<span class="ar-pill ${v.counts[t] >= 2 ? 'ok' : 'err'}">${TYPE_META[t].icon} ${TYPE_META[t].label} ${Math.min(2, v.counts[t])}/2</span>`).join('')
+                + `<span class="ar-pill ${flexType ? 'warn' : 'err'}">🃏 Flex ${flexType ? '1/1 (' + TYPE_META[flexType].label + ')' : '0/1'}</span>`
+                + `<span class="ar-pill ${v.mythic <= v.maxM ? 'ok' : 'err'}">Míticos ${v.mythic}/${v.maxM}</span><span class="ar-pill ${v.legend <= 2 ? 'ok' : 'err'}">Legendarios ${v.legend}/2</span>`
+                + `<span class="ar-pill ${v.guests <= 2 ? 'ok' : 'err'}">Invitados ${v.guests}/2</span>${ed.id === 'budget' || ed.id === 'nomythic' ? `<span class="ar-pill mod">${ed.icon} ${ed.name}</span>` : ''}`;
+            document.getElementById('ar-pc-label').textContent = `${v.cost} / ${v.budget} PC`;
+            document.getElementById('ar-pc-fill').style.width = `${Math.min(100, v.cost / v.budget * 100)}%`;
+            const roles = ['Vanguardia', 'Centro', 'Retaguardia', 'Banquillo', 'Banquillo', 'Banquillo', 'Banquillo', 'Banquillo', 'Banquillo'];
+            document.getElementById('ar-deck-grid').innerHTML = arDraft.map((id, i) => {
+                const c = v.cards[i];
+                if (!c) return `<div class="ar-deck-slot ${i < 3 ? 'starter' : ''} ${arPicked === i ? 'picked' : ''}" onclick="AR.slot(${i})"><span style="font-size:20px;opacity:.4">＋</span><span class="ar-slot-role">${roles[i]}</span></div>`;
+                const tm = TYPE_META[c.type]; const capOk = c.lv >= 5 && ['common', 'rare'].includes(c.rarity) && !c.guest;
+                return `<div class="ar-deck-slot filled ${i < 3 ? 'starter' : ''} ${arPicked === i ? 'picked' : ''}" onclick="AR.slot(${i})" title="${escapeHtml(c.realName || c.name)}">
+                    <button class="ar-slot-x" onclick="event.stopPropagation();AR.unslot(${i})" aria-label="Quitar">✕</button>
+                    ${capOk ? `<button class="ar-slot-cap ${st.captainId === c.id ? 'on' : ''}" onclick="event.stopPropagation();AR.captain('${escapeHtml(c.id)}')" title="Capitán: +15% stats sin subir el coste">👑</button>` : ''}
+                    ${c.image && !c.guest ? `<img class="ar-slot-img" src="${escapeHtml(c.image)}" alt="" onerror="this.remove()">` : `<span style="font-size:20px">${c.emoji || tm.icon}</span>`}
+                    <strong style="font-size:12px">${tm.icon} ${escapeHtml(c.name)}</strong>
+                    <span class="ar-slot-role">${roles[i]} · ${c.cost} PC · Nv.${c.lv}</span></div>`;
+            }).join('');
+            document.getElementById('ar-deck-errors').textContent = v.ok ? '✔ Mazo válido. Guárdalo para usarlo y para que te puedan retar.' : v.errors.join(' · ');
+            document.getElementById('ar-deck-errors').style.color = v.ok ? '#15803d' : '';
+            document.getElementById('ar-save-deck').disabled = !v.ok;
+            document.getElementById('ar-relics').innerHTML = AR_RELICS.map(r => `<div class="ar-relic-card ${st.relics.includes(r.id) ? 'on' : ''}" onclick="AR.relic('${r.id}')"><strong>${r.icon} ${r.name}</strong><div style="color:#d6d3d1;margin-top:3px">${r.desc}</div></div>`).join('');
+            // colección
+            const mine = arMyChars().map(c => arCardFromChar(c, st)).sort((a, b) => b.ka - a.ka);
+            const shown = arCollType === 'all' ? mine : arCollType === 'guest' ? [] : mine.filter(c => c.type === arCollType);
+            document.getElementById('ar-coll-filter').innerHTML = [['all', 'Todas'], ...AR_TYPES.map(t => [t, `${TYPE_META[t].icon} ${TYPE_META[t].label}`]), ['guest', '📰 Invitados']]
+                .map(([k, l]) => `<button class="${arCollType === k ? 'on' : ''}" onclick="AR.coll('${k}')">${l}</button>`).join('');
+            const guests = arCollType === 'guest' || (arCollType === 'all' && mine.length < 12) ? AR_TYPES.map((t, i) => arGuest(t, i)) : [];
+            document.getElementById('ar-coll-grid').innerHTML = [...shown, ...guests].map(c => renderCardHTML(c, { extra: arDraft.includes(c.id) ? 'in-deck' : '', onclick: `AR.add('${escapeHtml(c.id)}')` })).join('')
+                || '<p style="font-size:12px">No tienes personajes de este tipo. Puedes usar Invitados de Revista (máx. 2).</p>';
+            bindHoloTilt();
+        }
+        function arAdd(id) {
+            if (arDraft.includes(id)) { arDraft[arDraft.indexOf(id)] = null; arRenderDeck(); return; }
+            if (String(id).startsWith('guest:')) { const t = id.split(':')[1]; let k = 0; while (arDraft.includes(`guest:${t}:${k}`)) k++; id = `guest:${t}:${k}`; }
+            const i = arPicked >= 0 && !arDraft[arPicked] ? arPicked : arDraft.indexOf(null);
+            if (i < 0) { showToast('El mazo ya tiene 9 cartas: quita una primero.', 'crimson'); return; }
+            arDraft[i] = id; arPicked = -1; arRenderDeck();
+        }
+        function arSlot(i) {
+            if (arPicked < 0) { arPicked = i; arRenderDeck(); return; }
+            if (arPicked !== i) [arDraft[arPicked], arDraft[i]] = [arDraft[i], arDraft[arPicked]];
+            arPicked = -1; arRenderDeck();
+        }
+        // Arma el mejor mazo válido posible con unas cartas: el más fuerte que quepa en el presupuesto
+        function arBuildDeck(mine) {
+            const budget = arBudget(); const maxM = arEdition().id === 'nomythic' ? 0 : 1;
+            const power = (c) => c.atk * 1.4 + c.maxHp / 3 + c.def;
+            const best = (pool) => [...pool].sort((a, b) => power(b) - power(a));
+            const pick = []; let guests = 0;
+            const can = (c) => !pick.includes(c) && !(c.rarity === 'mythic' && pick.filter(x => x.rarity === 'mythic').length >= maxM) && !(c.rarity === 'legend' && pick.filter(x => x.rarity === 'legend').length >= 2);
+            for (const t of AR_TYPES) { for (const c of best(mine.filter(x => x.type === t))) { if (pick.filter(x => x.type === t).length >= 2) break; if (can(c)) pick.push(c); } while (pick.filter(x => x.type === t).length < 2 && guests < 2) { pick.push(arGuest(t, guests)); guests++; } }
+            const flex = best(mine).find(can); if (flex) pick.push(flex); else if (guests < 2) pick.push(arGuest('furia', guests++));
+            // Ajustar al presupuesto cambiando la más cara por otra más barata del mismo tipo
+            let cost = pick.reduce((a, c) => a + c.cost, 0), guard = 0;
+            while (cost > budget && guard++ < 40) {
+                const exp = [...pick].filter(c => !c.guest).sort((a, b) => b.cost - a.cost)[0]; if (!exp) break;
+                const alt = mine.filter(c => c.type === exp.type && !pick.includes(c) && c.cost < exp.cost).sort((a, b) => b.cost - a.cost)[0];
+                const idx = pick.indexOf(exp);
+                if (alt) pick[idx] = alt; else if (guests < 2) { pick[idx] = arGuest(exp.type, guests++); } else break;
+                cost = pick.reduce((a, c) => a + c.cost, 0);
+            }
+            // ¿Sobra presupuesto? Mejorar cartas por otras más fuertes del mismo tipo que quepan
+            for (let pass = 0; pass < 3; pass++) {
+                for (let i = 0; i < pick.length; i++) {
+                    const cur = pick[i];
+                    const alt = best(mine.filter(c => c.type === cur.type && !pick.includes(c) && power(c) > power(cur)))
+                        .find(c => cost - cur.cost + c.cost <= budget && !(c.rarity === 'mythic' && cur.rarity !== 'mythic' && pick.filter(x => x.rarity === 'mythic').length >= maxM) && !(c.rarity === 'legend' && cur.rarity !== 'legend' && pick.filter(x => x.rarity === 'legend').length >= 2));
+                    if (alt) { cost += alt.cost - cur.cost; pick[i] = alt; }
+                }
+            }
+            // Al campo: Bastión delante, el más fuerte en el centro
+            return [...pick].sort((a, b) => (b.type === 'bastion') - (a.type === 'bastion') || b.atk - a.atk);
+        }
+        function arAutoDeck() {
+            const st = arMyState();
+            const order = arBuildDeck(arMyChars().map(c => arCardFromChar(c, st)));
+            arDraft = Array.from({ length: 9 }, (_, i) => order[i]?.id || null);
+            arPicked = -1; arRenderDeck();
+            const v = arValidate(arDraft, st);
+            showToast(v.ok ? 'Mazo autocompletado. Revísalo y guárdalo.' : `No llega a ser válido: ${v.errors[0]}`, v.ok ? 'gold' : 'crimson');
+        }
+        async function arSaveDeck() {
+            const st = arMyState(); const v = arValidate(arDraft, st);
+            if (!v.ok) { showToast(v.errors[0], 'crimson'); return; }
+            st.deckIds = [...arDraft];
+            if (st.captainId && !arDraft.includes(st.captainId)) st.captainId = null;
+            const cards = arValidate(st.deckIds, st).cards;
+            st.defenseDeck = cards.map(c => ({ id: c.id, charId: c.charId, name: c.name, realName: c.realName || c.name, series: c.series, type: c.type, rarity: c.rarity, cost: c.cost, lv: c.lv, stars: c.stars, passive: c.passive,
+                maxHp: c.maxHp, atk: c.atk, def: c.def, vel: c.vel, image: c.image || '', guest: Boolean(c.guest), emoji: c.emoji || null, bond: Boolean(c.bond), cap: Boolean(c.cap), frame: c.frame || '' }));
+            st.defenseRelics = [...st.relics];
+            await arSave();
+            showToast('Mazo guardado. Es también tu mazo de defensa para los duelos.', 'gold');
+            arRenderDeck(); arRender();
+        }
+        async function arToggleRelic(id) {
+            const st = arMyState(); if (!st) return;
+            if (st.relics.includes(id)) st.relics = st.relics.filter(r => r !== id);
+            else { if (st.relics.length >= 3) { showToast('Solo 3 reliquias activas: quita una primero.', 'crimson'); return; } st.relics = [...st.relics, id]; }
+            if (st.relics.length === 3 && st.defenseDeck.length) st.defenseRelics = [...st.relics];
+            await arSave(); arRenderDeck();
+        }
+        async function arSetCaptain(id) {
+            const st = arMyState(); st.captainId = st.captainId === id ? null : id;
+            await arSave(); arRenderDeck();
+            showToast(st.captainId ? 'Capitán elegido: +15% stats sin subir su coste. Guarda el mazo para usarlo en defensa.' : 'Sin capitán.', 'gold');
+        }
+
+        // ---------- Cartas y mejoras ----------
+        let arSelCard = null, arGalType = 'all', arPendingPassive = null;
+        function arRenderCards() {
+            const st = arMyState(); const me = getCurrentUser(); if (!st || !me) return;
+            const mine = arMyChars().map(c => arCardFromChar(c, st)).sort((a, b) => b.lv - a.lv || b.ka - a.ka);
+            if (!arSelCard || !mine.some(c => c.id === arSelCard)) arSelCard = mine[0]?.id || null;
+            document.getElementById('ar-gal-filter').innerHTML = [['all', 'Todas'], ...AR_TYPES.map(t => [t, `${TYPE_META[t].icon} ${TYPE_META[t].label}`])].map(([k, l]) => `<button class="${arGalType === k ? 'on' : ''}" onclick="AR.gal('${k}')">${l}</button>`).join('');
+            const shown = arGalType === 'all' ? mine : mine.filter(c => c.type === arGalType);
+            document.getElementById('ar-gallery-grid').innerHTML = shown.map(c => renderCardHTML(c, { extra: c.id === arSelCard ? 'is-sel' : '', onclick: `AR.pickCard('${escapeHtml(c.id)}')` })).join('') || '<p>No tienes personajes todavía.</p>';
+            const box = document.getElementById('ar-up-box');
+            const c = mine.find(x => x.id === arSelCard);
+            const stamps = gpMyState()?.stamps || 0;
+            const frame = me.missionsState?.perks?.frame;
+            if (!c) { box.innerHTML = '<div class="ar-kicker">Mejoras</div><p>Elige una carta.</p>'; return; }
+            const up = st.upgrades[c.id] || {}; const lv = Number(up.lv) || 1, stars = Number(up.stars) || 0;
+            const nextCost = AR_UP_COST[lv];
+            const needPassive = lv === 3;
+            const rar = AR_RARITY.find(r => r.id === c.rarity);
+            box.innerHTML = `<div class="ar-kicker">Esencia: ${st.essence} · Fragmentos de Despertar: ${st.awakeningShards} · Sellos: ${stamps}</div>
+                <h2 style="margin:4px 0 10px;font-family:var(--ar-font-display);font-size:20px">MEJORAR CARTA</h2>
+                ${renderCardHTML(c)}
+                <div class="ar-up-line"><span>${TYPE_META[c.type].icon} ${TYPE_META[c.type].label} · ${rar.label}</span><b>${c.cost} PC</b></div>
+                <div class="ar-up-line"><span>Habilidad: ${TYPE_META[c.type].skill}</span><b>2 ⚡</b></div>
+                <div class="ar-up-line"><span>Definitiva: ${rar.ult}</span><b>4 ⚡</b></div>
+                <div class="ar-up-line"><span>Pasiva</span><b>${up.passive ? AR_PASSIVES.find(p => p.id === up.passive).name : lv >= 4 ? '—' : 'Al pasar a Nv.4'}</b></div>
+                <div class="ar-up-line"><span>Vínculo de Revista (fijado o con mote)</span><b>${c.bond ? '+5% HP' : 'No'}</b></div>
+                <div class="ar-up-line"><span>Marco del Gran Premio</span><b>${frame ? (c.frame ? GP_FRAMES.find(f => f.id === frame)?.name : 'Solo en tus fijados') : 'Sin marco'}</b></div>
+                ${lv < 5 ? `<div style="margin-top:12px">
+                    ${needPassive ? `<div class="ar-kicker">Elige la pasiva del Nv.4</div><div class="ar-passives">${AR_PASSIVES.map(p => `<button class="${arPendingPassive === p.id ? 'on' : ''}" onclick="AR.passive('${p.id}')"><b>${p.name}</b>${p.desc}</button>`).join('')}</div>` : ''}
+                    <div class="ar-deck-actions"><button class="ar-btn" ${st.essence >= nextCost && (!needPassive || arPendingPassive) ? '' : 'disabled'} onclick="AR.levelUp()">Nv.${lv} → ${lv + 1} · ${nextCost} Esencia</button>
+                    ${lv === 1 ? `<button class="ar-btn light" ${stamps >= AR_UP_STAMPS ? '' : 'disabled'} onclick="AR.levelUp(true)">o ${AR_UP_STAMPS} Sellos</button>` : ''}</div>
+                    <p style="font-size:11px;color:var(--ar-ink-soft);margin-top:6px">Cada nivel: +7% HP, ATQ y DEF. ${lv === 4 ? 'El Nv.5 añade borde dorado y +15% a su habilidad de tipo.' : ''}</p></div>`
+                    : '<p class="ar-kicker" style="margin-top:12px;color:#15803d">Nivel máximo ✦ borde dorado y +15% habilidad</p>'}
+                ${stars < 3 ? `<div class="ar-deck-actions"><button class="ar-btn red" ${st.awakeningShards >= stars + 1 ? '' : 'disabled'} onclick="AR.awaken()">Despertar ★${stars + 1} · ${stars + 1} frag.</button><span style="font-size:11px">+${[4, 8, 12][stars]}% ATQ y DEF</span></div>` : '<p class="ar-kicker" style="margin-top:8px">Despertar al máximo ★★★</p>'}
+                <div class="ar-deck-actions" style="border-top:1px dashed var(--ar-border);padding-top:10px"><button class="ar-btn light" ${stamps >= 10 ? '' : 'disabled'} onclick="AR.exchange()">Canjear 10 Sellos → 30 Esencia</button></div>`;
+            bindHoloTilt();
+        }
+        async function arLevelUp(withStamps = false) {
+            const st = arMyState(); const id = arSelCard; if (!st || !id) return;
+            const up = { ...(st.upgrades[id] || {}) }; const lv = Number(up.lv) || 1; if (lv >= 5) return;
+            if (lv === 3 && !arPendingPassive) { showToast('Elige primero la pasiva.', 'crimson'); return; }
+            if (withStamps) {
+                if (lv !== 1) return;
+                const gs = gpMyState(); if (!gs || gs.stamps < AR_UP_STAMPS) return;
+                gs.stamps -= AR_UP_STAMPS; await gpSave();
+            } else {
+                if (st.essence < AR_UP_COST[lv]) return;
+                st.essence -= AR_UP_COST[lv];
+            }
+            up.lv = lv + 1; if (lv === 3) up.passive = arPendingPassive;
+            st.upgrades = { ...st.upgrades, [id]: up }; arPendingPassive = null;
+            await arSave();
+            arSfx('win');
+            showToast(`¡Nv.${up.lv}! Si está en tu mazo, guárdalo otra vez para que tu defensa use la mejora.`, 'gold');
+            arRenderCards();
+        }
+        async function arAwaken() {
+            const st = arMyState(); const id = arSelCard; const up = { ...(st.upgrades[id] || {}) }; const s = Number(up.stars) || 0;
+            if (s >= 3 || st.awakeningShards < s + 1) return;
+            st.awakeningShards -= s + 1; up.stars = s + 1; st.upgrades = { ...st.upgrades, [id]: up };
+            await arSave(); arSfx('ult'); showToast(`Despertar ★${up.stars}.`, 'gold'); arRenderCards();
+        }
+        async function arExchange() {
+            const gs = gpMyState(); const st = arMyState(); if (!gs || gs.stamps < 10) return;
+            gs.stamps -= 10; st.essence += 30;
+            await gpSave(); await arSave(); showToast('+30 Esencia de Arena.', 'gold'); arRenderCards();
+        }
+
+        // ---------- Torre y liga ----------
+        function arRenderTower() {
+            const st = arMyState(); if (!st) return;
+            const t = st.tower;
+            document.getElementById('ar-tower-list').innerHTML = AR_FLOORS.map(f => {
+                const done = t.floor > f.n || (t.crowned && f.n <= 5), cur = !done && t.floor === f.n && !t.lost;
+                const cls = done ? 'done' : f.boss ? 'boss' : cur ? 'current' : t.lost && t.floor === f.n ? 'lost' : 'locked';
+                const reward = `+${f.ess} Esencia${f.shards ? ` · +${f.shards} Frag. Despertar` : ''}`;
+                const sub = done ? `Superado · ${reward}` : cur ? (t.pick ? 'Elige antes tu ventaja' : `En juego · ${reward}`) : t.lost && t.floor === f.n ? 'Caíste aquí hoy' : `Recompensa: ${reward}`;
+                return `<div class="ar-floor-node ${cls} ${cur && f.boss ? 'current' : ''}" ${cur && !t.pick ? 'onclick="AR.start(\'tower\')"' : ''}><strong>${f.boss ? '👑 ' : ''}Piso ${f.n} · ${f.name}</strong><div style="font-size:11px;color:${f.boss && !done ? '#e9d5ff' : done ? '#166534' : cur ? '#991b1b' : '#57534e'}">${sub}</div></div>`;
+            }).join('');
+            const side = document.getElementById('ar-tower-side');
+            const held = t.buffs.map(id => AR_BUFFS.find(b => b.id === id)).filter(Boolean);
+            if (t.pick) {
+                side.innerHTML = `<div class="ar-kicker">Haz clic en las cartas para voltearlas y elige una</div>
+                    <h2 style="margin:2px 0 4px;font-family:var(--ar-font-display);font-size:22px">ELIGE 1 VENTAJA TEMPORAL</h2>
+                    <p style="font-size:12px;color:var(--ar-ink-soft);margin:0 0 8px">Te dura hasta caer o coronar la Torre hoy.</p>
+                    <div class="ar-buffs-grid">${t.pick.map((id, i) => { const b = AR_BUFFS.find(x => x.id === id); return `<div class="ar-flip-card" onclick="AR.flip(this,'${b.id}')"><div class="ar-flip-inner">
+                        <div class="ar-flip-face ar-flip-back"><div style="font-size:32px">❓</div><div style="font-weight:900;font-size:12px;margin-top:6px">BENDICIÓN ${['I', 'II', 'III'][i]}</div></div>
+                        <div class="ar-flip-face ar-flip-front"><div style="font-size:28px">${b.icon}</div><strong>${b.name}</strong><div style="font-size:11px;margin-top:4px">${b.desc}</div><button class="ar-btn" style="margin-top:8px" onclick="event.stopPropagation();AR.buff('${b.id}')">Elegir</button></div></div></div>`; }).join('')}</div>`;
+            } else {
+                side.innerHTML = `<div class="ar-kicker">Torre de hoy · se reinicia cada día</div>
+                    <h2 style="margin:2px 0 6px;font-family:var(--ar-font-display);font-size:22px">${t.crowned ? '👑 TORRE CORONADA' : t.lost ? 'CAÍSTE HOY' : `PISO ${t.floor} DE 5`}</h2>
+                    <p style="font-size:12px;color:var(--ar-ink-soft)">Tus cartas llevan la vida de un piso al siguiente y curan un 30% entre pisos. El piso 5 es un Jefe Mítico Nv.5 con 2 guardias.</p>
+                    <div class="ar-buffs-held">${held.length ? held.map(b => `<span class="ar-pill ok">${b.icon} ${b.name}</span>`).join('') : '<span class="ar-pill warn">Sin ventajas todavía</span>'}</div>
+                    <div class="ar-deck-actions"><button class="ar-btn red" ${t.lost || t.crowned ? 'disabled' : ''} onclick="AR.start('tower')">${t.crowned || t.lost ? 'Vuelve mañana' : `Subir al piso ${t.floor}`}</button></div>`;
+            }
+            const div = arLeagueOf(st.elo);
+            document.getElementById('ar-league').innerHTML = AR_LEAGUE.map(l => `<div class="ar-div-badge ${l.id === div.id ? 'on' : ''}" style="${l.style}">${l.icon} ${l.name}<div style="font-size:9px;font-weight:700;opacity:.7">${l.min ? l.min + '+' : '<1050'} ELO</div></div>`).join('');
+            document.getElementById('ar-league-stats').innerHTML = `<span class="ar-stat"><b>${st.elo}</b>ELO</span><span class="ar-stat"><b>${st.weeklyStats.wins}–${st.weeklyStats.losses}</b>esta semana</span><span class="ar-stat"><b>${st.weeklyStats.bestStreak}</b>mejor racha</span>
+                ${(st.history || []).slice(0, 3).map(h => `<span class="ar-stat" title="Semana archivada">${h.div} · ${h.wins}–${h.losses}</span>`).join('')}
+                <span style="font-size:11px;color:var(--ar-ink-soft);flex-basis:100%">Cada lunes la semana se archiva y tu ELO se acerca la mitad a 1000.</span>`;
+        }
+        async function arChooseBuff(id) {
+            const st = arMyState(); if (!st.tower.pick?.includes(id)) return;
+            st.tower.buffs = [...st.tower.buffs, id]; st.tower.pick = null;
+            await arSave(); arSfx('shield'); showToast(`Ventaja: ${AR_BUFFS.find(b => b.id === id).name}.`, 'gold'); arRenderTower();
+        }
+
+        // ---------- navegación interna ----------
+        let arViewNow = 'board', arAmbientOn = false;
+        function arView(tab) {
+            arViewNow = tab;
+            document.querySelectorAll('#view-arena .ar-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+            document.querySelectorAll('#view-arena .ar-view').forEach(v => v.classList.toggle('active', v.id === `view-${tab}`));
+            if (tab === 'board') arRender();
+            if (tab === 'deck') { arDraft = null; arRenderDeck(); }
+            if (tab === 'cards') arRenderCards();
+            if (tab === 'tower') arRenderTower();
+            bindHoloTilt();
+        }
+        function arOpen() {
+            arMyState();
+            const ed = arEdition();
+            document.getElementById('ar-edition-kicker').textContent = `Edición Semanal · ${ed.name} (${ed.desc})`;
+            arView(arViewNow);
+            arStartAmbient();
+        }
+        function arOnData() {   // llega un cambio de Firestore
+            const v = document.getElementById('view-arena'); if (!v || v.classList.contains('hidden')) return;
+            if (arMatch) return;      // no repintar en mitad de un combate
+            if (arViewNow === 'board') arRender();
+            if (arViewNow === 'tower') arRenderTower();
+            if (arViewNow === 'cards') arRenderCards();
+        }
+
+        /* ---------- SFX Sintetizado (sin archivos externos) ---------- */
+        const ARSound = (() => {
+            let ctx = null, enabled = true;
+            const ensure = () => { if (!ctx && (window.AudioContext || window.webkitAudioContext)) ctx = new (window.AudioContext || window.webkitAudioContext)(); return ctx; };
+            const tone = (freq, dur, type = 'triangle', gain = 0.08, endFreq = null) => {
+                if (!enabled) return;
+                const c = ensure(); if (!c) return;
+                const o = c.createOscillator(), g = c.createGain();
+                o.type = type; o.frequency.setValueAtTime(freq, c.currentTime);
+                if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, c.currentTime + dur);
+                g.gain.setValueAtTime(gain, c.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + dur);
+                o.connect(g); g.connect(c.destination);
+                o.start(); o.stop(c.currentTime + dur);
+            };
+            return {
+                toggle: () => { enabled = !enabled; return enabled; },
+                hit:    () => { tone(220, .14, 'sawtooth', .09, 55); },
+                crit:   () => { tone(520, .09, 'square', .08, 120); setTimeout(() => tone(880, .18, 'triangle', .07, 160), 60); },
+                shield: () => { tone(440, .22, 'sine', .07, 660); },
+                swap:   () => { tone(300, .12, 'triangle', .06, 520); },
+                ko:     () => { tone(180, .35, 'sawtooth', .1, 40); },
+                ult:    () => { tone(240, .25, 'sawtooth', .07, 740); setTimeout(() => tone(660, .4, 'triangle', .09, 220), 180); },
+                win:    () => { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, .22, 'triangle', .08), i * 90)); }
+            };
+        })();
+
+        /* ---------- Helpers VFX (del diseño) ---------- */
+        function getCardCenter(cardId) {
+            const frameEl = document.getElementById('ar-arena-frame');
+            const frame = frameEl ? frameEl.getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 };
+            const el = document.querySelector(`#ar-arena-frame [data-card-id="${CSS.escape(String(cardId))}"]`);
+            if (!el) return { x: frame.width / 2, y: frame.height / 2, el: null };
+            const r = el.getBoundingClientRect();
+            return { x: r.left - frame.left + r.width / 2, y: r.top - frame.top + r.height / 2, el };
+        }
+        function screenShake(heavy = false) {
+            const f = document.getElementById('ar-arena-frame'); if (!f) return;
+            f.classList.remove('shake-sm', 'shake-lg'); void f.offsetWidth; f.classList.add(heavy ? 'shake-lg' : 'shake-sm');
+        }
+        function spawnParticles(x, y, color = '#fde047', count = 18) {
+            const layer = document.getElementById('ar-vfx-layer'); if (!layer) return;
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('span'); p.className = 'ar-particle';
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - .5) * .4, dist = 38 + Math.random() * 88, size = 4 + Math.random() * 7;
+                p.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size}px;background:${color};box-shadow:0 0 8px ${color};--dx:${Math.cos(angle) * dist}px;--dy:${Math.sin(angle) * dist}px;--dur:${.48 + Math.random() * .35}s`;
+                layer.appendChild(p); setTimeout(() => p.remove(), 900);
+            }
+        }
+        function spawnFloating(x, y, text, kind = 'dmg', subTag = null, subBg = '#b91c1c') {
+            const layer = document.getElementById('ar-vfx-layer'); if (!layer) return;
+            const d = document.createElement('div'); d.className = `ar-float-num ${kind}`; d.style.left = `${x}px`; d.style.top = `${y}px`; d.textContent = text;
+            layer.appendChild(d); setTimeout(() => d.remove(), 1200);
+            if (subTag) { const t = document.createElement('div'); t.className = 'ar-float-tag'; t.style.cssText = `left:${x}px;top:${y - 30}px;background:${subBg};color:#fff`; t.textContent = subTag; layer.appendChild(t); setTimeout(() => t.remove(), 1150); }
+        }
+        function spawnSlash(x, y, color = '#ef4444') {
+            const layer = document.getElementById('ar-vfx-layer'); if (!layer) return;
+            const s = document.createElement('div'); s.className = 'ar-vfx-slash'; s.style.left = `${x}px`; s.style.top = `${y}px`;
+            s.innerHTML = `<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M8,92 Q50,42 94,8 Q58,52 14,96 Z" fill="${color}" style="filter:drop-shadow(0 0 10px ${color})"/><path d="M22,78 Q52,44 82,18" stroke="#fff" stroke-width="3" fill="none"/></svg>`;
+            layer.appendChild(s); setTimeout(() => s.remove(), 420);
+        }
+        function spawnAstral(x, y) { const layer = document.getElementById('ar-vfx-layer'); if (!layer) return; const el = document.createElement('div'); el.className = 'ar-vfx-astral'; el.style.left = `${x}px`; el.style.top = `${y}px`; layer.appendChild(el); setTimeout(() => el.remove(), 700); }
+        function spawnWall(x, y) { const layer = document.getElementById('ar-vfx-layer'); if (!layer) return; const el = document.createElement('div'); el.className = 'ar-vfx-wall'; el.style.left = `${x}px`; el.style.top = `${y}px`; layer.appendChild(el); setTimeout(() => el.remove(), 600); }
+        function spawnCutin(emoji, kicker, title) {
+            const layer = document.getElementById('ar-vfx-layer'); if (!layer) return;
+            const el = document.createElement('div'); el.className = 'ar-cutin';
+            el.innerHTML = `<div class="ar-cutin-band"><div class="ar-cutin-emoji">${emoji}</div><div><div class="ar-cutin-sub">${escapeHtml(kicker)}</div><div class="ar-cutin-title">${escapeHtml(title)}</div></div></div>`;
+            layer.appendChild(el); setTimeout(() => el.remove(), 1400);
+        }
+        function pushTicker(msg) { const el = document.getElementById('ar-ticker-text'); if (!el) return; el.textContent = `📰 ${msg}   ✦   ${el.textContent.slice(0, 140)}`; }
+        function bindHoloTilt() {
+            document.querySelectorAll('#view-arena .ar-card').forEach((card) => {
+                if (card.dataset.tiltBound) return;
+                card.dataset.tiltBound = '1';
+                card.addEventListener('mousemove', (e) => {
+                    const r = card.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+                    card.style.setProperty('--gx', `${px * 100}%`); card.style.setProperty('--gy', `${py * 100}%`);
+                    if (!card.classList.contains('anim-lunge-r') && !card.classList.contains('anim-lunge-l') && !card.classList.contains('anim-hit')) card.style.transform = `perspective(700px) rotateX(${(py - .5) * -14}deg) rotateY(${(px - .5) * 14}deg) translateY(-4px)`;
+                });
+                card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+            });
+        }
+        /* ---------- Partículas ambientales (solo mientras se ve la Arena) ---------- */
+        function arStartAmbient() {
+            if (arAmbientOn) return;
+            const canvas = document.getElementById('ar-ambient-canvas'); if (!canvas) return;
+            arAmbientOn = true;
+            const ctx = canvas.getContext('2d');
+            const dots = Array.from({ length: 28 }, () => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.2, vy: 0.0004 + Math.random() * 0.001, alpha: 0.18 + Math.random() * 0.35 }));
+            const tick = () => {
+                const v = document.getElementById('view-arena');
+                if (!v || v.classList.contains('hidden')) { arAmbientOn = false; return; }
+                const W = canvas.width = canvas.offsetWidth || 900, H = canvas.height = canvas.offsetHeight || 420;
+                ctx.clearRect(0, 0, W, H);
+                dots.forEach((d) => { d.y -= d.vy; if (d.y < -0.05) { d.y = 1.05; d.x = Math.random(); } ctx.beginPath(); ctx.arc(d.x * W, d.y * H, d.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(253,224,71,${d.alpha})`; ctx.fill(); });
+                requestAnimationFrame(tick);
+            };
+            tick();
+        }
+
+        window.AR = {
+            view: arView, start: arStart, forfeit: arForfeit, closeBanner: arCloseBanner,
+            speed: () => { arSpeed = arSpeed === 1 ? 2 : 1; document.getElementById('ar-speed-btn').textContent = `⏩ Velocidad x${arSpeed}`; },
+            sound: (btn) => { arSoundOn = ARSound.toggle(); btn.textContent = arSoundOn ? '🔊 SFX ON' : '🔇 SFX OFF'; },
+            act: (kind) => {
+                const w = arMatch?.waiting; if (!w || w.mode === 'fill') return;
+                const u = w.unit, side = arMatch.A;
+                if (kind === 'basic') return arAnswer({ kind: 'basic' });
+                if (kind === 'skill') {
+                    if (side.energy < 2) return;
+                    if (u.type === 'astuto') { const back = arAlive(arMatch.B).filter(x => arMatch.B.field.indexOf(x) > 0); if (!back.length) return arAnswer({ kind: 'skill' }); w.mode = w.mode === 'target' ? 'act' : 'target'; return arRender(); }
+                    return arAnswer({ kind: 'skill' });
+                }
+                if (kind === 'ult') { if (side.energy >= arUltCost(u)) arAnswer({ kind: 'ult' }); return; }
+                if (kind === 'swap') { w.mode = w.mode === 'swap' ? 'act' : 'swap'; arRender(); }
+            },
+            target: (uid) => { const w = arMatch?.waiting; if (!w || w.mode !== 'target') return; const t = arMatch.B.field.find(x => x && x.uid === uid); if (t) arAnswer({ kind: 'skill', target: t }); },
+            bench: (i) => { const w = arMatch?.waiting; if (!w) return; if (w.mode === 'fill') arAnswer({ kind: 'fill', benchIdx: i }); else if (w.mode === 'swap') arAnswer({ kind: 'swap', benchIdx: i }); },
+            slot: arSlot, unslot: (i) => { arDraft[i] = null; arPicked = -1; arRenderDeck(); }, add: arAdd, autoDeck: arAutoDeck, saveDeck: arSaveDeck,
+            clearDeck: () => { arDraft = Array(9).fill(null); arPicked = -1; arRenderDeck(); }, relic: arToggleRelic, captain: arSetCaptain,
+            coll: (k) => { arCollType = k; arRenderDeck(); }, gal: (k) => { arGalType = k; arRenderCards(); },
+            pickCard: (id) => { arSelCard = id; arPendingPassive = null; arRenderCards(); }, passive: (id) => { arPendingPassive = id; arRenderCards(); },
+            levelUp: arLevelUp, awaken: arAwaken, exchange: arExchange,
+            flip: (el) => el.classList.toggle('flipped'), buff: arChooseBuff
+        };
+
         window.GP = {
             tab: gpSetTab, play: gpPlay, claim: gpClaimAuto, turbo: gpTurbo, extra: gpPlayExtra,
-            chest: gpOpenChest, spin: gpSpin, buy: gpBuy, neutral: gpNeutralTitle, close: gpCloseModal
+            chest: gpOpenChest, spin: gpSpin, buy: gpBuy, neutral: gpNeutralTitle, close: gpCloseModal, exit: gpRequestClose
         };
 
         let activeModalCharId = null;
@@ -5053,6 +7628,7 @@
             if (activeTab === 'gachapon') renderGachaponView();
             else { const nb = document.getElementById('gacha-nav-badge'); if (nb) nb.textContent = String(calculateIncrementalGachaProgress().availableTokens); }
             renderGranPremio();
+            arOnData();
             refreshIcons();
         }
 
@@ -8519,7 +11095,7 @@
             activeTab = tab;
             if (tab === 'trades') subscribeHistory();
             if (tab === 'wishlist') subscribeCharInfo();
-            ['catalog', 'trades', 'wishlist', 'ranking', 'shop', 'gachapon', 'granpremio'].forEach(t => {
+            ['catalog', 'trades', 'wishlist', 'ranking', 'shop', 'gachapon', 'granpremio', 'arena'].forEach(t => {
                 const viewEl = document.getElementById(`view-${t}`);
                 const btnEl = document.getElementById(`tab-btn-${t}`);
                 if (t === tab) {
@@ -8536,6 +11112,10 @@
             if (tab === 'shop') renderShopView();
             if (tab === 'gachapon') renderGachaponView();
             if (tab === 'granpremio') gpOpenView();
+            document.getElementById('main-col')?.classList.toggle('lg:col-span-12', tab === 'arena');
+            document.getElementById('main-col')?.classList.toggle('lg:col-span-9', tab !== 'arena');
+            document.getElementById('main-sidebar')?.classList.toggle('hidden', tab === 'arena');
+            if (tab === 'arena') arOpen();
             refreshIcons();
         }
 
