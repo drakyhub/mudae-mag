@@ -3838,13 +3838,13 @@
             { id: 11, title: 'Racha de fuego', kind: 'hl', streak: 7, desc: '¿Más o menos kakera? 7 seguidos.' },
             { id: 12, title: 'Fotofinish', kind: 'zoom', wins: 1, hints: 1, blur: 24, time: 30, desc: 'Zoom difícil: 1 personaje muy borroso, 1 pista como mucho y 30 segundos.' },
             { id: 13, title: 'Cerrajero', kind: 'auto', check: 'locksmith', desc: 'Saca 1 llave o 50 ouroesferas esta semana. Atajo: 3 chinchetas puestas y 5 likes.' },
-            { id: 14, title: 'Memoria total', kind: 'memory', pairs: 8, mode: 'mix', time: 120, mistakes: 6, desc: 'Memory de 8 parejas en 2 minutos, con 6 fallos como mucho.' },
+            { id: 14, title: 'Memoria total', kind: 'memory', pairs: 8, mode: 'mix', time: 150, mistakes: 12, desc: 'Memory de 8 parejas en 2 minutos y medio, con 12 fallos como mucho.' },
             { id: 15, title: 'Puerta · Vuelta 3', kind: 'auto', check: 'g3', meta: true, desc: 'Elige un camino: juega !oh 5 días, tira 20 veces en 5 días distintos, haz 180 tiradas o reclama por 2.500 ka.' },
             { id: 16, title: 'Calentamiento de Arena', kind: 'auto', check: 'arenaWin', arena: { ess: 20 }, desc: 'Gana un combate en la Arena (sparring, duelo o Torre). Premio: +20 Esencia de Arena.' },
             { id: 17, title: '¿Quién gana el choque?', kind: 'clash', streak: 5, arena: { ess: 15 }, desc: 'Minijuego de tipos: dos cartas se atacan, ¿cuál hace más daño? Racha de 5. Premio: +15 Esencia.' },
             { id: 18, title: 'Subida a la Torre', kind: 'auto', check: 'tower', arena: { shards: 1 }, desc: 'Supera un piso de la Torre del Harem o gana un duelo esta semana. Premio: +1 fragmento de Despertar.' },
             { id: 19, title: 'Zoom nocturno', kind: 'zoom', wins: 2, hints: 2, blur: 14, night: true, arena: { ess: 20 }, desc: 'Zoom con la foto en negativo: 2 aciertos con 2 pistas como mucho. Premio: +20 Esencia.' },
-            { id: 20, title: 'Gran final', kind: 'tri', meta: true, gate: 'g4', desc: 'Abre la puerta (!dk 6 veces, un minijuego superado en 6 días, 250 tiradas o 18 claims) y gana el triatlón: racha de 3, un Zoom y un Memory de 8.' }
+            { id: 20, title: 'Gran final', kind: 'tri', meta: true, gate: 'g4', desc: 'Abre la puerta (!dk 6 veces, un minijuego superado en 6 días, 250 tiradas o 18 claims) y gana el triatlón: racha de 3, un Zoom y un Memory de 8 con 10 fallos como mucho.' }
         ];
         const GP_EXTRAS = [
             { id: 'x-hl', title: 'Racha legendaria', desc: '10 seguidos en ¿Más o menos kakera?', run: (done) => gpHL({ streak: 10, onWin: done }) },
@@ -4834,7 +4834,7 @@
         // 4) Gran final: las tres pruebas seguidas; un fallo y vuelta a empezar (tras enfriar)
         function gpTriathlon(onWin) {
             const fail = () => gpFailCooldown('tri');
-            const step3 = () => gpMemory({ pairs: 8, mode: 'mix', time: 120, mistakes: 4, kicker: 'Gran final · 3 de 3', onWin, onFail: fail });
+            const step3 = () => gpMemory({ pairs: 8, mode: 'mix', time: 150, mistakes: 10, kicker: 'Gran final · 3 de 3', onWin, onFail: fail });
             const step2 = () => gpZoom({ wins: 1, hints: 4, blur: 16, kicker: 'Gran final · 2 de 3', onWin: () => gpResultStep('Zoom superado', 'Última prueba: Memory de 8 parejas.', step3), onFail: fail });
             gpHL({ streak: 3, kicker: 'Gran final · 1 de 3', onWin: () => gpResultStep('Racha superada', 'Ahora, un Zoom.', step2), onFail: fail });
         }
