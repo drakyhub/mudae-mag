@@ -710,6 +710,256 @@
         @media (prefers-reduced-motion: reduce) { .wb-bar i { animation: none; } }
         /* En los temas claros la portada sigue siendo oscura: forzamos el texto claro */
         html body[data-skin] .week-board .wb-name, html body[data-skin] .week-board .wb-num, html body[data-skin] .week-board .wb-roll-name, html body[data-skin] .week-board .wb-rolls-total b { color: #fff !important; }
+
+        /* =====================================================================
+           GRAN PREMIO MUDAE — circuito nocturno. Lo memorable es el tablero:
+           una pista con bordillos, 15 paradas y las fichas de todos moviéndose.
+           Todo lo demás, callado: asfalto, oro de la revista y rojo de bordillo.
+           ===================================================================== */
+        #view-granpremio, #gp-modal { --gp-asph: #121216; --gp-asph2: #1a1a20; --gp-asph3: #23232b; --gp-lane: #2b2b34; --gp-rule: rgba(255,255,255,.09);
+            --gp-ink: #f4f1ea; --gp-mute: rgba(244,241,234,.6); --gp-faint: rgba(244,241,234,.38); --gp-gold: #E6C86E; --gp-gold2: #fff1b0; --gp-red: #E23B4E; --gp-green: #3ddc84;
+            --gp-l1: #6cc3ff; --gp-l2: #E6C86E; --gp-l3: #ff5a6e; }
+        #view-granpremio { color: var(--gp-ink); }
+        #view-granpremio .gp-panel { background: var(--gp-asph); border: 1px solid var(--gp-rule); border-radius: 22px; }
+        #view-granpremio .gp-serif { font-family: "Playfair Display", Georgia, serif; }
+        #view-granpremio .gp-mono { font-family: "Space Mono", ui-monospace, monospace; }
+        #view-granpremio button:focus-visible, #gp-modal button:focus-visible, #gp-modal input:focus-visible { outline: 2px solid var(--gp-gold, #E6C86E); outline-offset: 2px; }
+
+        /* Cabecera */
+        .gp-hero { position: relative; overflow: hidden; padding: 26px 28px 22px;
+            background: radial-gradient(90% 140% at 0% 0%, rgba(226,59,78,.20), transparent 60%), radial-gradient(70% 120% at 100% 0%, rgba(108,195,255,.12), transparent 55%), var(--gp-asph); }
+        .gp-hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 8px;
+            background: repeating-conic-gradient(#f4f1ea 0 25%, #121216 0 50%) 0 0 / 16px 16px; opacity: .9; }
+        .gp-title { font: 900 clamp(34px, 5vw, 58px)/.95 "Playfair Display", Georgia, serif; letter-spacing: -.02em; }
+        .gp-title em { font-style: italic; color: var(--gp-gold); }
+        .gp-sub { color: var(--gp-mute); font-size: 13px; max-width: 46ch; margin-top: 8px; }
+        .gp-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .gp-chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; background: var(--gp-asph2); border: 1px solid var(--gp-rule); font: 700 12px/1 "Space Mono", monospace; color: var(--gp-ink); white-space: nowrap; }
+        .gp-chip small { font: 400 11px/1 Inter, sans-serif; color: var(--gp-mute); }
+        .gp-chip.is-hot { border-color: rgba(230,200,110,.55); box-shadow: 0 0 0 3px rgba(230,200,110,.10); }
+        .gp-chip.is-rebufo { background: linear-gradient(90deg, #3a0d16, #5b1420); border-color: rgba(255,90,110,.6); }
+        .gp-ico { width: 16px; height: 16px; flex: none; }
+        .gp-streak { display: inline-flex; gap: 3px; }
+        .gp-streak i { width: 8px; height: 8px; border-radius: 2px; background: rgba(255,255,255,.16); }
+        .gp-streak i.on { background: var(--gp-gold); box-shadow: 0 0 6px rgba(230,200,110,.6); }
+
+        /* Tablero */
+        .gp-board { position: relative; padding: 16px 16px 10px; background:
+            radial-gradient(60% 80% at 50% 50%, rgba(255,255,255,.035), transparent 70%),
+            repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 40px),
+            repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 40px), #0d0d10; }
+        .gp-board-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 6px 10px; }
+        .gp-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11px; color: var(--gp-mute); }
+        .gp-legend span { display: inline-flex; align-items: center; gap: 6px; }
+        .gp-legend i { width: 10px; height: 10px; border-radius: 99px; border: 2px solid currentColor; }
+        .gp-scroll { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: #3a3a44 transparent; }
+        .gp-track-wrap { position: relative; min-width: 820px; aspect-ratio: 1000 / 470; }
+        .gp-track-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+        .gp-stop-label { font: 600 11px Inter, sans-serif; fill: rgba(244,241,234,.72); }
+        .gp-stop-num { font: 700 11px "Space Mono", monospace; }
+        .gp-stop.is-current .gp-ring { animation: gpPulse 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+        @keyframes gpPulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
+        .gp-tokens { position: absolute; inset: 0; pointer-events: none; }
+        .gp-tok { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 999px; pointer-events: auto;
+            box-shadow: 0 0 0 2px var(--c, #fff), 0 6px 14px rgba(0,0,0,.55); background: #2a2a32 center / cover no-repeat; transition: transform .2s; }
+        .gp-tok img { width: 100%; height: 100%; border-radius: 999px; object-fit: cover; display: block; }
+        .gp-tok:hover { transform: scale(1.15); z-index: 9; }
+        .gp-tok.is-me { width: 40px; height: 40px; margin: -20px 0 0 -20px; z-index: 8; box-shadow: 0 0 0 3px var(--gp-gold), 0 0 22px rgba(230,200,110,.55), 0 8px 18px rgba(0,0,0,.6); }
+        .gp-tok.is-me::after { content: "Tú"; position: absolute; left: 50%; top: -17px; transform: translateX(-50%); padding: 1px 6px; border-radius: 99px;
+            background: var(--gp-gold); color: #1b1405; font: 700 9px/1.4 "Space Mono", monospace; }
+        .gp-tok.more { display: grid; place-items: center; font: 700 10px "Space Mono", monospace; color: var(--gp-ink); box-shadow: 0 0 0 2px rgba(255,255,255,.3); }
+        .gp-tok .gp-tok-flag { position: absolute; right: -6px; bottom: -4px; font-size: 13px; }
+
+        /* Parada actual (foco) */
+        .gp-focus { position: relative; overflow: hidden; padding: 22px; }
+        .gp-focus::after { content: ""; position: absolute; right: -40px; top: -40px; width: 180px; height: 180px; border-radius: 999px;
+            background: radial-gradient(circle, var(--lap, #E6C86E) 0%, transparent 70%); opacity: .16; pointer-events: none; }
+        .gp-kicker { font: 700 11px "Space Mono", monospace; color: var(--lap, var(--gp-gold)); letter-spacing: .02em; }
+        .gp-focus h3 { font: 900 30px/1.05 "Playfair Display", Georgia, serif; margin: 6px 0 8px; }
+        .gp-focus p { color: var(--gp-mute); font-size: 14px; max-width: 52ch; }
+        .gp-req { display: grid; gap: 9px; margin: 16px 0 4px; }
+        .gp-req-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; font-size: 12.5px; }
+        .gp-req-row b { font: 700 12px "Space Mono", monospace; color: var(--gp-ink); }
+        .gp-req-row.ok b { color: var(--gp-green); }
+        .gp-req-bar { grid-column: 1 / -1; height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+        .gp-req-bar i { display: block; height: 100%; width: var(--w, 0%); border-radius: 99px; background: linear-gradient(90deg, #8a6a16, var(--gp-gold)); }
+        .gp-req-row.ok .gp-req-bar i { background: linear-gradient(90deg, #178a50, var(--gp-green)); }
+        .gp-or { font: 700 10px "Space Mono", monospace; color: var(--gp-faint); text-align: center; letter-spacing: .1em; }
+        .gp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font: 800 13px Inter, sans-serif; transition: transform .12s, filter .12s, background .2s; cursor: pointer; }
+        .gp-btn:active { transform: translateY(1px) scale(.99); }
+        .gp-btn-go { background: var(--gp-red); color: #fff; box-shadow: 0 10px 24px rgba(226,59,78,.35); }
+        .gp-btn-go:hover { filter: brightness(1.08); }
+        .gp-btn-gold { background: linear-gradient(180deg, #f3d98a, #d6ad3e); color: #1b1405; box-shadow: 0 10px 24px rgba(214,173,62,.28); }
+        .gp-btn-ghost { background: var(--gp-asph3); color: var(--gp-ink); border: 1px solid var(--gp-rule); }
+        .gp-btn[disabled] { opacity: .45; cursor: not-allowed; box-shadow: none; filter: none; }
+
+        /* Vueltas (lista compacta) */
+        .gp-laps { display: grid; gap: 10px; }
+        .gp-lap { display: grid; grid-template-columns: 92px repeat(5, minmax(0, 1fr)); gap: 6px; align-items: stretch; }
+        .gp-lap-name { display: flex; flex-direction: column; justify-content: center; font: 800 12px Inter, sans-serif; color: var(--lap); }
+        .gp-lap-name small { font: 400 10.5px Inter, sans-serif; color: var(--gp-faint); }
+        .gp-node { position: relative; padding: 9px 9px 8px; border-radius: 12px; background: var(--gp-asph2); border: 1px solid var(--gp-rule); min-width: 0; text-align: left; }
+        .gp-node b { display: block; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .gp-node span { display: block; font: 400 10px "Space Mono", monospace; color: var(--gp-faint); margin-top: 2px; }
+        .gp-node.done { background: color-mix(in srgb, var(--lap) 14%, var(--gp-asph2)); border-color: color-mix(in srgb, var(--lap) 40%, transparent); }
+        .gp-node.done span { color: var(--lap); }
+        .gp-node.cur { border-color: var(--gp-red); box-shadow: 0 0 0 3px rgba(226,59,78,.18); }
+        .gp-node.cur span { color: #ff8c99; }
+        .gp-node.meta::after { content: ""; position: absolute; right: 6px; top: 6px; width: 14px; height: 10px; border-radius: 2px;
+            background: repeating-conic-gradient(#f4f1ea 0 25%, #121216 0 50%) 0 0 / 5px 5px; opacity: .85; }
+
+        /* Clasificación */
+        .gp-stand { padding: 18px; }
+        .gp-stand h4, .gp-h4 { font: 800 italic 18px "Playfair Display", Georgia, serif; }
+        .gp-rank { display: grid; gap: 8px; margin-top: 12px; }
+        .gp-rank-row { display: grid; grid-template-columns: 24px 30px minmax(0, 1fr) auto; gap: 9px; align-items: center; padding: 7px 8px; border-radius: 12px; }
+        .gp-rank-row.is-me { background: rgba(230,200,110,.08); box-shadow: inset 0 0 0 1px rgba(230,200,110,.28); }
+        .gp-pos { width: 22px; height: 22px; border-radius: 99px; display: grid; place-items: center; font: 700 10px "Space Mono", monospace; background: rgba(255,255,255,.08); color: var(--gp-ink); }
+        .gp-rank-row:nth-child(1) .gp-pos { background: linear-gradient(135deg, #fff1b0, #e8b923 55%, #a87b0a); color: #1b1405; }
+        .gp-rank-row:nth-child(2) .gp-pos { background: linear-gradient(135deg, #f8fafc, #c7cfd8 55%, #6b7280); color: #1f2937; }
+        .gp-rank-row:nth-child(3) .gp-pos { background: linear-gradient(135deg, #f3c79a, #c98a4b 55%, #7a4a22); color: #2a1606; }
+        .gp-av { width: 30px; height: 30px; border-radius: 99px; object-fit: cover; box-shadow: 0 0 0 2px var(--c, rgba(255,255,255,.25)); background: #2a2a32; }
+        .gp-rname { min-width: 0; }
+        .gp-rname b { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .gp-segs { display: grid; grid-template-columns: repeat(15, 1fr); gap: 2px; margin-top: 5px; }
+        .gp-segs i { height: 4px; border-radius: 2px; background: rgba(255,255,255,.09); }
+        .gp-segs i.l1 { background: var(--gp-l1); } .gp-segs i.l2 { background: var(--gp-l2); } .gp-segs i.l3 { background: var(--gp-l3); }
+        .gp-rmeta { font: 700 11px "Space Mono", monospace; color: var(--gp-mute); text-align: right; white-space: nowrap; }
+        .gp-title-badge { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 99px; font: 700 9.5px/1.5 Inter, sans-serif; vertical-align: 1px;
+            background: linear-gradient(90deg, #a87b0a, #e8b923); color: #1b1405; }
+        .gp-title-badge.tease { background: linear-gradient(90deg, #5b1420, #E23B4E); color: #fff; }
+        .gp-prizes { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--gp-rule); display: grid; gap: 6px; font-size: 11.5px; color: var(--gp-mute); }
+        .gp-prizes b { color: var(--gp-ink); }
+
+        /* Pestañas internas */
+        .gp-tabs { display: inline-flex; max-width: 100%; overflow-x: auto; scrollbar-width: none; gap: 4px; padding: 4px; border-radius: 999px; background: var(--gp-asph); border: 1px solid var(--gp-rule); }
+        .gp-tab { white-space: nowrap; flex: none; padding: 8px 16px; border-radius: 999px; font: 700 12.5px Inter, sans-serif; color: var(--gp-mute); position: relative; }
+        .gp-tab.on { background: var(--gp-ink); color: #121216; }
+        .gp-tab .gp-dot { position: absolute; right: 6px; top: 5px; width: 7px; height: 7px; border-radius: 99px; background: var(--gp-red); }
+
+        /* Cofres */
+        .gp-chests { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        .gp-chest { padding: 18px; display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden; }
+        .gp-chest svg.gp-chest-art { width: 74px; height: 62px; }
+        .gp-chest.ready { border-color: rgba(230,200,110,.5); box-shadow: 0 0 0 4px rgba(230,200,110,.08); }
+        .gp-chest.ready svg.gp-chest-art { animation: gpWiggle 2.4s ease-in-out infinite; }
+        @keyframes gpWiggle { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-6deg); } 90% { transform: rotate(5deg); } 95% { transform: rotate(-3deg); } }
+        .gp-chest ul { font-size: 12px; color: var(--gp-mute); display: grid; gap: 3px; }
+        .gp-chest ul b { color: var(--gp-ink); }
+
+        /* Ruleta */
+        .gp-wheel-box { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 26px; align-items: center; padding: 22px; }
+        .gp-wheel-wrap { position: relative; width: 100%; max-width: 300px; aspect-ratio: 1; margin: 0 auto; }
+        .gp-wheel-wrap svg.gp-wheel { width: 100%; height: 100%; transition: transform 4.2s cubic-bezier(.12,.82,.18,1); filter: drop-shadow(0 14px 30px rgba(0,0,0,.5)); }
+        .gp-wheel-pin { position: absolute; left: 50%; top: -6px; transform: translateX(-50%); width: 26px; height: 34px; z-index: 2; filter: drop-shadow(0 3px 4px rgba(0,0,0,.5)); }
+        .gp-odds { display: grid; gap: 6px; font-size: 12.5px; }
+        .gp-odds div { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding-bottom: 6px; border-bottom: 1px solid var(--gp-rule); }
+        .gp-odds i { width: 12px; height: 12px; border-radius: 3px; }
+        .gp-odds span:last-child { font: 700 12px "Space Mono", monospace; color: var(--gp-mute); }
+
+        /* Tienda */
+        .gp-shop { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        .gp-item { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+        .gp-item h5 { font: 800 15px Inter, sans-serif; }
+        .gp-item p { font-size: 12px; color: var(--gp-mute); flex: 1; }
+        .gp-price { display: inline-flex; align-items: center; gap: 5px; font: 700 13px "Space Mono", monospace; color: var(--gp-gold); }
+        .gp-select { width: 100%; background: var(--gp-asph3); border: 1px solid var(--gp-rule); border-radius: 10px; padding: 7px 9px; font-size: 12px; color: var(--gp-ink); }
+
+        /* Modal de minijuegos */
+        #gp-modal { position: fixed; inset: 0; z-index: 70; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(5,5,8,.78); backdrop-filter: blur(6px); }
+        #gp-modal.open { display: flex; }
+        .gp-mbox { width: min(640px, 100%); max-height: 92vh; overflow-y: auto; border-radius: 24px; background: #141418; color: #f4f1ea; border: 1px solid rgba(255,255,255,.1);
+            box-shadow: 0 30px 80px rgba(0,0,0,.6); animation: gpIn .28s cubic-bezier(.2,.8,.2,1); }
+        @keyframes gpIn { from { transform: translateY(14px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+        .gp-mhead { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 20px 22px 0; }
+        .gp-mhead p { font: 700 11px "Space Mono", monospace; color: #E6C86E; }
+        .gp-mhead h3 { font: 900 26px/1.1 "Playfair Display", Georgia, serif; margin-top: 4px; }
+        .gp-mclose { width: 34px; height: 34px; border-radius: 99px; background: #23232b; color: #f4f1ea; font-size: 16px; flex: none; }
+        .gp-mbody { padding: 16px 22px 22px; }
+        .gp-pips { display: flex; gap: 5px; margin: 2px 0 14px; }
+        .gp-pips i { flex: 1; height: 6px; border-radius: 99px; background: rgba(255,255,255,.1); transition: background .3s; }
+        .gp-pips i.on { background: linear-gradient(90deg, #d6ad3e, #fff1b0); box-shadow: 0 0 8px rgba(230,200,110,.5); }
+        .gp-timer { height: 4px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; margin-bottom: 12px; }
+        .gp-timer i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #E23B4E, #ff8c99); transform-origin: left; }
+        .gp-hl { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch; }
+        .gp-hl-card { border-radius: 16px; overflow: hidden; background: #1d1d23; border: 1px solid rgba(255,255,255,.08); }
+        .gp-hl-card .ph { aspect-ratio: 3 / 4; background: #0d0d10 center / cover no-repeat; position: relative; }
+        .gp-hl-card .ph::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+        .gp-hl-card .ka { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 1; font: 900 28px/1 "Playfair Display", Georgia, serif; color: #fff; font-variant-numeric: tabular-nums; }
+        .gp-hl-card .ka small { font: 700 12px "Space Mono", monospace; color: #E6C86E; }
+        .gp-hl-card .ka.q { color: #E6C86E; }
+        .gp-hl-card .meta { padding: 10px 12px 12px; }
+        .gp-hl-card .meta b { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .gp-hl-card .meta span { display: block; font-size: 11px; color: rgba(244,241,234,.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .gp-hl-vs { align-self: center; font: 900 italic 22px "Playfair Display", Georgia, serif; color: rgba(244,241,234,.4); }
+        .gp-hl-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+        .gp-hl-card.win { box-shadow: 0 0 0 2px #3ddc84; } .gp-hl-card.lose { box-shadow: 0 0 0 2px #E23B4E; }
+        .gp-zoom-frame { position: relative; height: 290px; border-radius: 16px; overflow: hidden; background: #0d0d10; border: 1px solid rgba(255,255,255,.08); }
+        .gp-zoom-frame img { width: 100%; height: 100%; object-fit: cover; transition: filter .45s, transform .45s; }
+        .gp-hints { display: grid; gap: 6px; margin: 12px 0; }
+        .gp-hint { display: flex; gap: 8px; align-items: center; padding: 7px 10px; border-radius: 10px; background: rgba(230,200,110,.08); border: 1px solid rgba(230,200,110,.22); font-size: 12.5px; }
+        .gp-hint b { font: 700 11px "Space Mono", monospace; color: #E6C86E; }
+        .gp-input { flex: 1; min-width: 0; padding: 11px 14px; border-radius: 12px; background: #23232b; border: 1px solid rgba(255,255,255,.12); color: #f4f1ea; font-size: 14px; }
+        .gp-mem { display: grid; gap: 8px; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); }
+        .gp-mbox.wide { width: min(940px, 100%); }
+        @media (max-width: 640px) { .gp-mem { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+        .gp-card { position: relative; aspect-ratio: 3 / 4; perspective: 700px; cursor: pointer; }
+        .gp-card .in { position: absolute; inset: 0; transition: transform .38s cubic-bezier(.2,.8,.2,1); transform-style: preserve-3d; }
+        .gp-card.up .in, .gp-card.ok .in { transform: rotateY(180deg); }
+        .gp-card .f, .gp-card .b { position: absolute; inset: 0; border-radius: 12px; backface-visibility: hidden; overflow: hidden; }
+        .gp-card .b { background: repeating-conic-gradient(#1d1d23 0 25%, #2a2a33 0 50%) 0 0 / 18px 18px; border: 1px solid rgba(255,255,255,.12); display: grid; place-items: center; }
+        .gp-card .b::after { content: "GP"; font: 900 italic 18px "Playfair Display", Georgia, serif; color: #E6C86E; background: #121216; padding: 4px 9px; border-radius: 8px; }
+        .gp-card .f { transform: rotateY(180deg); background: #1d1d23; border: 1px solid rgba(255,255,255,.12); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6px; gap: 4px; }
+        .gp-card .f img { width: 100%; height: 72%; object-fit: cover; border-radius: 8px; }
+        .gp-card .f b { font-size: 10.5px; line-height: 1.15; max-height: 2.3em; overflow: hidden; }
+        .gp-card .f .lbl { font: 700 9px "Space Mono", monospace; color: #E6C86E; }
+        .gp-card .f .who { font: 800 13px/1.15 Inter, sans-serif; word-break: break-word; }
+        .gp-card .f .who-av { width: 46px; height: 46px; border-radius: 99px; object-fit: cover; }
+        .gp-card.ok .f { border-color: #3ddc84; box-shadow: inset 0 0 0 2px rgba(61,220,132,.5); }
+        .gp-card.bad .f { border-color: #E23B4E; }
+        .gp-result { text-align: center; padding: 10px 0 4px; }
+        .gp-result .big { font: 900 44px/1 "Playfair Display", Georgia, serif; }
+        .gp-result p { color: rgba(244,241,234,.62); font-size: 14px; margin: 10px auto 18px; max-width: 40ch; }
+        .gp-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 80; overflow: hidden; }
+        .gp-confetti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: gpFall linear forwards; }
+        @keyframes gpFall { to { transform: translateY(110vh) rotate(720deg); } }
+
+        /* Premios cosméticos que se ven en el resto de la web */
+        .char-mote.mote-gold { background: linear-gradient(90deg, #b8860b, #f5d76e, #b8860b); -webkit-background-clip: text; background-clip: text; color: transparent !important; font-weight: 800; }
+        .magazine-card.gp-frame-holo { box-shadow: 0 0 0 3px transparent, 0 0 16px rgba(168,85,247,.35); background-image: linear-gradient(var(--sk-surface, #fff), var(--sk-surface, #fff)), linear-gradient(135deg, #06b6d4, #a855f7, #ec4899, #facc15); background-origin: border-box; background-clip: padding-box, border-box; border: 3px solid transparent !important; }
+        .magazine-card.gp-frame-fire { border: 3px solid #f97316 !important; box-shadow: 0 0 16px rgba(239,68,68,.5); }
+        .magazine-card.gp-frame-neon { border: 3px solid #22d3ee !important; box-shadow: 0 0 16px rgba(34,211,238,.55); }
+
+        @media (max-width: 900px) {
+            .gp-chests, .gp-shop { grid-template-columns: 1fr 1fr; }
+            .gp-wheel-box { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .gp-hero { padding: 22px 18px 18px; }
+            .gp-chests, .gp-shop { grid-template-columns: 1fr; }
+            .gp-lap { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+            .gp-lap-name { grid-column: 1 / -1; flex-direction: row; gap: 8px; align-items: baseline; }
+            .gp-node b { font-size: 10.5px; }
+            .gp-hl { grid-template-columns: 1fr 1fr; } .gp-hl-vs { display: none; }
+            .gp-zoom-frame { height: 230px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .gp-stop.is-current .gp-ring, .gp-chest.ready svg.gp-chest-art { animation: none; }
+        }
+
+        /* Fondos exclusivos del Gran Premio (no salen en la máquina) */
+        [data-skin="gp-checkered"] { --sk-bg: #101014; --sk-surface: #18181e; --sk-surface-2: #141419; --sk-ink: #f4f1ea; --sk-muted: #a8a49a; --sk-line: #2c2c35; --sk-accent: #E23B4E; --sk-on-accent: #fff; --sk-deep: #08080a;
+            --sk-pattern: linear-gradient(180deg, rgba(226,59,78,.10), transparent 40%), repeating-conic-gradient(rgba(255,255,255,.045) 0 25%, transparent 0 50%); --sk-size: auto, 56px 56px; }
+        html body[data-skin="gp-checkered"] { color-scheme: dark; }
+        [data-skin="gp-paddock-gold"] { --sk-bg: #17120a; --sk-surface: #211a0e; --sk-surface-2: #1c160c; --sk-ink: #fbf1d6; --sk-muted: #cdb27a; --sk-line: #4a3a18; --sk-accent: #E6C86E; --sk-on-accent: #1b1405; --sk-deep: #0d0a05;
+            --sk-pattern: radial-gradient(120% 60% at 50% 0%, rgba(230,200,110,.20), transparent 60%), repeating-linear-gradient(135deg, rgba(230,200,110,.06) 0 2px, transparent 2px 22px); --sk-size: auto, auto; }
+        html body[data-skin="gp-paddock-gold"] { color-scheme: dark; }
+        [data-skin="gp-pitstop"] { --sk-bg: #0b1020; --sk-surface: #121a30; --sk-surface-2: #0f1628; --sk-ink: #e8eeff; --sk-muted: #93a3c8; --sk-line: #22304f; --sk-accent: #6cc3ff; --sk-on-accent: #04101f; --sk-deep: #060914;
+            --sk-pattern: radial-gradient(60% 40% at 15% 0%, rgba(108,195,255,.22), transparent 70%), radial-gradient(50% 35% at 85% 0%, rgba(255,90,110,.16), transparent 70%), repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 64px); --sk-size: auto, auto, auto; }
+        html body[data-skin="gp-pitstop"] { color-scheme: dark; }
+        [data-skin="gp-legend"] { --sk-bg: #0e0b14; --sk-surface: #171222; --sk-surface-2: #130f1c; --sk-ink: #f6efff; --sk-muted: #b7a6d6; --sk-line: #2f2445; --sk-accent: #f5d76e; --sk-on-accent: #1b1405; --sk-deep: #07050b;
+            --sk-pattern: conic-gradient(from 200deg at 50% -10%, rgba(245,215,110,.18), rgba(168,85,247,.16), rgba(108,195,255,.12), rgba(245,215,110,.18)), repeating-conic-gradient(rgba(255,255,255,.035) 0 25%, transparent 0 50%); --sk-size: auto, 40px 40px; }
+        html body[data-skin="gp-legend"] { color-scheme: dark; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-gold selection:text-white">
@@ -878,6 +1128,10 @@
                     <button onclick="switchTab('gachapon')" id="tab-btn-gachapon" class="tab-nav-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-neutral-600 hover:text-ink transition flex items-center gap-1.5">
                         Gachapón
                         <span id="gacha-nav-badge" class="bg-gold text-ink text-[10px] font-mono px-1.5 rounded-full">0</span>
+                    </button>
+                    <button onclick="switchTab('granpremio')" id="tab-btn-granpremio" class="tab-nav-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-neutral-600 hover:text-ink transition flex items-center gap-1.5">
+                        Gran Premio
+                        <span id="gp-nav-badge" class="hidden bg-crimson text-white text-[10px] font-mono px-1.5 rounded-full">0</span>
                     </button>
                 </nav>
 
@@ -1203,6 +1457,63 @@
                     </div>
                 </div>
 
+                <!-- VISTA: GRAN PREMIO MUDAE (carrera semanal con minijuegos) -->
+                <div id="view-granpremio" class="hidden space-y-5">
+                    <section class="gp-panel gp-hero">
+                        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
+                            <div>
+                                <p class="gp-mono text-[11px]" style="color:var(--gp-gold)" id="gp-week-label">Semana en curso</p>
+                                <h2 class="gp-title mt-2">Gran Premio <em>Mudae</em></h2>
+                                <p class="gp-sub">Tres vueltas, quince paradas. Cada meta abre un cofre para quien llegue, no solo para el primero. Se reinicia el lunes a las 00:00.</p>
+                            </div>
+                            <div class="gp-chips" id="gp-chips"></div>
+                        </div>
+                    </section>
+
+                    <section class="gp-panel gp-board" aria-label="Tablero de la carrera">
+                        <div class="gp-board-head">
+                            <div class="gp-legend">
+                                <span style="color:var(--gp-l1)"><i></i><span style="color:var(--gp-mute)">Vuelta 1 · Calentamiento</span></span>
+                                <span style="color:var(--gp-l2)"><i></i><span style="color:var(--gp-mute)">Vuelta 2 · Ritmo de carrera</span></span>
+                                <span style="color:var(--gp-l3)"><i></i><span style="color:var(--gp-mute)">Vuelta 3 · Bandera a cuadros</span></span>
+                            </div>
+                            <span class="gp-mono text-[11px]" style="color:var(--gp-mute)" id="gp-board-note"></span>
+                        </div>
+                        <div class="gp-scroll" id="gp-scroll">
+                            <div class="gp-track-wrap" id="gp-track-wrap">
+                                <svg id="gp-track-svg" viewBox="0 0 1000 470" role="img" aria-label="Circuito con 15 paradas"></svg>
+                                <div class="gp-tokens" id="gp-tokens"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="gp-tabs" role="tablist">
+                            <button class="gp-tab on" id="gp-tab-race" onclick="GP.tab('race')" role="tab">Carrera</button>
+                            <button class="gp-tab" id="gp-tab-boxes" onclick="GP.tab('boxes')" role="tab">Cofres y ruleta</button>
+                            <button class="gp-tab" id="gp-tab-shop" onclick="GP.tab('shop')" role="tab">Tienda de sellos</button>
+                        </div>
+                        <span class="text-[11px] text-neutral-500">Los datos de Discord (tiradas, claims, !dk, llaves y esferas) los cuenta el bot solo.</span>
+                    </div>
+
+                    <div id="gp-pane-race" class="grid grid-cols-1 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-5">
+                        <div class="space-y-5 min-w-0">
+                            <section class="gp-panel gp-focus" id="gp-focus"></section>
+                            <section class="gp-panel" style="padding:18px">
+                                <div class="flex items-baseline justify-between gap-3 mb-3">
+                                    <h4 class="gp-h4">Las quince paradas</h4>
+                                    <span class="text-[11px]" style="color:var(--gp-faint)">Se hacen en orden. El Turbo salta una que no sea meta.</span>
+                                </div>
+                                <div class="gp-laps" id="gp-laps"></div>
+                            </section>
+                        </div>
+                        <section class="gp-panel gp-stand" id="gp-standings"></section>
+                    </div>
+
+                    <div id="gp-pane-boxes" class="hidden space-y-5"></div>
+                    <div id="gp-pane-shop" class="hidden space-y-5"></div>
+                </div>
+
                 <!-- VISTA 6: GACHAPÓN INCREMENTAL DE FONDOS Y ESTILOS DE PÁGINA -->
                 <div id="view-gachapon" class="hidden space-y-6">
                     <div class="bg-white rounded-2xl border border-neutral-200 p-6 space-y-6">
@@ -1322,6 +1633,7 @@
                                     <p id="gacha-result-desc" class="text-xs text-neutral-300">Usa 1 ficha para obtener un fondo de anime/videojuego o fragmentos (4 repetidos = 1 ficha gratis).</p>
                                 </div>
 
+                                <p id="gacha-vouchers" class="hidden text-[11px] text-center font-bold text-gold"></p>
                                 <button id="gacha-pull-btn" onclick="pullStyleGachapon()" class="w-full py-3 rounded-full bg-gold hover:bg-goldLight disabled:opacity-40 text-ink font-black text-xs uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2">
                                     <i data-lucide="sparkles" class="w-4 h-4"></i>
                                     <span>Tirar Gachapón (1 Ficha)</span>
@@ -2105,6 +2417,913 @@
         let tradeOffers = [];
         let selectedOwnerFilter = 'ALL';
         let activeTab = 'catalog';
+
+        // =====================================================================
+        // GRAN PREMIO MUDAE — carrera semanal (3 vueltas × 5 paradas)
+        //  · Todo el progreso vive en mudae_users/{id}.missionsState (0 lecturas extra:
+        //    la web ya escucha a todos los usuarios en directo).
+        //  · Las paradas "de Discord" usan lo que ya cuenta el bot: rollsWeek, claims
+        //    (claimedBy/claimedAt), dkReadyAt/dailyReadyAt, keysWeek y spWeek.
+        //  · Sellos de Pista = moneda propia; nunca toca la kakera de Mudae.
+        // =====================================================================
+        const GP_DAY = 86400000;
+        const GP_COOLDOWN = 15 * 60000;          // tras fallar un minijuego (el Rebufo lo quita)
+        const GP_DK_CD = 20 * 3600000;           // el bot guarda dkReadyAt/dailyReadyAt = uso + 20 h
+        const GP_LAPS = [
+            { n: 1, name: 'Calentamiento', color: '#6cc3ff', cls: 'l1' },
+            { n: 2, name: 'Ritmo de carrera', color: '#E6C86E', cls: 'l2' },
+            { n: 3, name: 'Bandera a cuadros', color: '#ff5a6e', cls: 'l3' }
+        ];
+        // kind: hl (¿más o menos kakera?) · zoom (adivina el personaje) · memory · auto (datos) · tri (triatlón)
+        const GP_NODES = [
+            { id: 1,  title: 'Semáforo verde', kind: 'hl', streak: 3, desc: '¿Más o menos kakera? Acierta 3 seguidos qué personaje del server vale más.' },
+            { id: 2,  title: 'Boxes', kind: 'auto', check: 'boxes', desc: 'Haz 10 tiradas esta semana en Discord, o reclama 1 personaje.' },
+            { id: 3,  title: 'Ojo clínico', kind: 'zoom', wins: 2, hints: 4, blur: 16, desc: 'Adivina 2 personajes del server a partir de su foto borrosa. Tienes hasta 4 pistas.' },
+            { id: 4,  title: 'Revista social', kind: 'auto', check: 'social', desc: 'Dale like a 3 fichas de otros y pon un mote o deja un comentario en la web.' },
+            { id: 5,  title: 'Meta · Vuelta 1', kind: 'memory', meta: true, pairs: 4, mode: 'owner', time: 60, mistakes: 8, desc: 'Memory: empareja 4 personajes con su dueño en 60 s, con 8 fallos como mucho.' },
+            { id: 6,  title: 'Doble curva', kind: 'hl', streak: 5, desc: '¿Más o menos kakera? Ahora 5 seguidos.' },
+            { id: 7,  title: 'Combustible', kind: 'auto', check: 'fuel', desc: 'Usa !dk o !daily esta semana y llega a 30 tiradas. Atajo: 1 tirada en el Gachapón.' },
+            { id: 8,  title: 'Retrato oculto', kind: 'zoom', wins: 3, hints: 4, lowHint: 2, blur: 16, desc: 'Adivina 3 personajes, y al menos uno usando 2 pistas o menos.' },
+            { id: 9,  title: 'Paddock', kind: 'auto', check: 'paddock', desc: 'Mueve la Vitrina: pon un personaje, muestra interés, ofrece uno a alguien o manda una oferta.' },
+            { id: 10, title: 'Meta · Vuelta 2', kind: 'memory', meta: true, pairs: 6, mode: 'mix', time: 90, mistakes: 10, desc: 'Memory: 6 parejas mezclando personaje ↔ dueño y personaje ↔ serie, en 90 s.' },
+            { id: 11, title: 'Racha de fuego', kind: 'hl', streak: 7, desc: '¿Más o menos kakera? 7 seguidos.' },
+            { id: 12, title: 'Coleccionista', kind: 'auto', check: 'collector', desc: 'Llega a 50 tiradas esta semana, o reclama personajes por 600 ka en total.' },
+            { id: 13, title: 'Fotofinish', kind: 'zoom', wins: 1, hints: 1, blur: 24, time: 30, desc: 'Zoom difícil: 1 personaje muy borroso, 1 pista como mucho y 30 segundos.' },
+            { id: 14, title: 'Cerrajero', kind: 'auto', check: 'locksmith', desc: 'Saca 1 llave o 50 ouroesferas esta semana. Atajo: 3 chinchetas puestas y 5 likes.' },
+            { id: 15, title: 'Gran final', kind: 'tri', meta: true, desc: 'Triatlón seguido: racha de 3 en ¿Más o menos?, 1 Zoom y un Memory de 8 parejas con 4 fallos como mucho.' }
+        ];
+        const GP_EXTRAS = [
+            { id: 'x-hl', title: 'Racha legendaria', desc: '10 seguidos en ¿Más o menos kakera?', run: (done) => gpHL({ streak: 10, onWin: done }) },
+            { id: 'x-zoom', title: 'Vista de halcón', desc: '3 personajes seguidos sin pedir pistas.', run: (done) => gpZoom({ wins: 3, hints: 0, blur: 16, onWin: done }) },
+            { id: 'x-mem', title: 'Memoria turbo', desc: 'Memory de 8 parejas en menos de 45 s.', run: (done) => gpMemory({ pairs: 8, mode: 'mix', time: 45, mistakes: 99, onWin: done }) }
+        ];
+        const GP_CHESTS = [
+            { lap: 1, items: [['+2', 'fragmentos de gachapón'], ['+30', 'sellos'], ['+1', 'giro de ruleta']] },
+            { lap: 2, items: [['+1', 'ficha bonus de gachapón'], ['+50', 'sellos'], ['+1', 'giro de ruleta']] },
+            { lap: 3, items: [['1', 'Cápsula Épica+ (sin Raros)'], ['+100', 'sellos'], ['+1', 'giro'], ['+1', 'semana de racha Finisher']] }
+        ];
+        // Suman exactamente 100
+        const GP_WHEEL = [
+            { id: 'shard', label: '+1 fragmento', w: 40, color: '#3a3a46' },
+            { id: 'stamps', label: '+15 sellos', w: 22, color: '#8a6a16' },
+            { id: 'antiDup', label: 'Vale anti-repetido', w: 15, color: '#1f5f8b' },
+            { id: 'token', label: '+1 ficha bonus', w: 10, color: '#9b2335' },
+            { id: 'turbo', label: 'Turbo de pista', w: 7, color: '#1d7a4c' },
+            { id: 'goldMote', label: 'Motes dorados 7 días', w: 4, color: '#c79a2a' },
+            { id: 'mythic', label: 'Cápsula Mítica', w: 2, color: '#6b2fa0' }
+        ];
+        const GP_SHOP = [
+            { id: 'shard', cost: 35, title: '+1 fragmento', sub: '4 fragmentos son 1 ficha del Gachapón. Máximo 4 por semana.', max: 4 },
+            { id: 'antiDup', cost: 90, title: 'Vale anti-repetido', sub: 'Tu próxima tirada del Gachapón da un fondo que no tengas. 1 por semana.', max: 1 },
+            { id: 'pin', cost: 120, title: 'Chincheta extra', sub: '+1 hueco para fijar personajes durante 7 días (hasta 8).' },
+            { id: 'frame', cost: 150, title: 'Marco para tus fijados', sub: 'Para siempre. Se ve en tus personajes con chincheta.' },
+            { id: 'tease', cost: 180, title: 'Título de vacile', sub: 'Pónselo a un amigo 3 días. Puede cambiarlo por uno neutro cuando quiera.' },
+            { id: 'skin', cost: 220, title: 'Fondo exclusivo', sub: 'Fondos que no salen en la máquina del Gachapón.' }
+        ];
+        const GP_FRAMES = [{ id: 'holo', name: 'Holográfico' }, { id: 'fire', name: 'Fuego' }, { id: 'neon', name: 'Neón' }];
+        const GP_TEASES = ['Sin Gasolina', 'Piloto de Escoba', 'Trompo en Curva', 'Último en Boxes'];
+        const GP_NEUTRAL = ['Piloto MUDAE', 'Coleccionista', 'Corredor'];
+        const GP_SKINS = ['gp-checkered', 'gp-paddock-gold', 'gp-pitstop'];   // 'gp-legend': 4 semanas Finisher
+
+        let gpTab = 'race';
+        let gpSaveTimer = null;
+        let gpTimers = [];
+        let gpWheelTurn = 0;
+        let gpSpinning = false;
+        let gpTrack = null;            // { path, total, stopL[] }
+        const gpShownPos = new Map();  // userId → progreso dibujado (para animar las fichas)
+
+        // ---------- utilidades ----------
+        const gpNorm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]+/gi, ' ').trim().toLowerCase();
+        const gpLapOf = (nodeId) => GP_LAPS[Math.min(2, Math.floor((nodeId - 1) / 5))];
+        const gpWeekOf = (obj, ws, key = 'count') => (obj && obj.weekStart === ws ? Number(obj[key]) || 0 : 0);
+        const gpName = (u) => (u ? (u.nickname || u.username || '¿?') : '¿?');
+        const gpRand = (arr) => arr[Math.floor(Math.random() * arr.length)];
+        const gpShuffle = (arr) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+        const gpAvatar = (u) => escapeHtml(u?.avatar || generateEditorialPlaceholder(u?.username || '?'));
+        const gpFallbackAttr = (u) => `onerror="this.onerror=null;this.src='${generateEditorialPlaceholder(u?.username || '?')}'"`;
+        const GP_STAMP_SVG = '<svg class="gp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v2a1.5 1.5 0 0 0 0 3v2a1.5 1.5 0 0 0 0 3v2a1.5 1.5 0 0 0 0 3v3H5v-3a1.5 1.5 0 0 0 0-3v-2a1.5 1.5 0 0 0 0-3V8a1.5 1.5 0 0 0 0-3z" fill="#E6C86E"/><path d="M9 9.5h6M9 12.5h6M9 15.5h4" stroke="#1b1405" stroke-width="1.6" stroke-linecap="round"/></svg>';
+        const GP_ICONS = {
+            hl: '<path d="M8 4v14M4.5 7.5 8 4l3.5 3.5M16 20V6M12.5 16.5 16 20l3.5-3.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+            zoom: '<circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+            memory: '<rect x="3.5" y="5" width="8" height="12" rx="1.6" stroke="currentColor" stroke-width="2" fill="none" transform="rotate(-8 7.5 11)"/><rect x="12.5" y="6" width="8" height="12" rx="1.6" stroke="currentColor" stroke-width="2" fill="none" transform="rotate(8 16.5 12)"/>',
+            auto: '<path d="M4 16a8 8 0 1 1 16 0" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="m12 16 4-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16" r="1.8" fill="currentColor"/>',
+            tri: '<path d="M7 4h10v4a5 5 0 0 1-10 0zM5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3M12 13v4M8 20h8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+        };
+
+        // ---------- estado ----------
+        function gpBlank(ws, prev) {
+            const keepWeek = prev && prev.weekStart && prev.weekStart !== ws;
+            // ¿encadena semanas terminando la carrera? (si se salta una, la racha vuelve a 0)
+            let streak = Number(prev?.finishStreak) || 0;
+            if (prev?.lastFinishedWeek && ws - prev.lastFinishedWeek > 8 * GP_DAY) streak = 0;
+            return {
+                weekStart: ws, progress: 0, finishedAt: null, bestHL: 0, extraDone: 0,
+                stamps: Number(prev?.stamps) || 0, spins: Number(prev?.spins) || 0, turbos: Number(prev?.turbos) || 0,
+                finishStreak: streak, lastFinishedWeek: prev?.lastFinishedWeek || 0,
+                social: { liked: [], motes: 0, comments: 0, vitrina: 0, gacha: 0 },
+                cooldowns: { hl: 0, zoom: 0, memory: 0 },
+                chests: [], shopWeek: { shard: 0, antiDup: 0 },
+                perks: { pinsUntil: 0, pinsBonus: 0, goldMoteUntil: 0, frames: [], frame: null, title: null, ...(prev?.perks || {}) },
+                prevWeek: keepWeek ? { weekStart: prev.weekStart, progress: Number(prev.progress) || 0, finishedAt: prev.finishedAt || null, bestHL: Number(prev.bestHL) || 0 } : (prev?.prevWeek || null),
+                podiumFor: prev?.podiumFor || 0
+            };
+        }
+        // Estado normalizado de cualquier usuario (sin escribir nada)
+        function gpStateOf(u, ws = getWeekStart()) {
+            const raw = u?.missionsState;
+            if (!raw || raw.weekStart !== ws) return gpBlank(ws, raw);
+            const b = gpBlank(ws, null);
+            return { ...b, ...raw, social: { ...b.social, ...(raw.social || {}) }, cooldowns: { ...b.cooldowns, ...(raw.cooldowns || {}) },
+                shopWeek: { ...b.shopWeek, ...(raw.shopWeek || {}) }, perks: { ...b.perks, ...(raw.perks || {}) }, chests: raw.chests || [] };
+        }
+        function gpMe() { return getCurrentUser(); }
+        // Mi estado vive aquí (la copia del servidor puede llegar con retraso). Manda la versión más alta;
+        // el título lo pueden poner otros (vacile), así que ese campo se toma siempre del servidor.
+        let gpLocal = null;
+        function gpMyState() {
+            const me = gpMe(); if (!me) return null;
+            const ws = getWeekStart();
+            const srv = me.missionsState;
+            if (!gpLocal || gpLocal.uid !== me.id || gpLocal.st.weekStart !== ws || (srv && srv !== gpLocal.st && srv.weekStart === ws && (Number(srv.rev) || 0) > (Number(gpLocal.st.rev) || 0))) {
+                gpLocal = { uid: me.id, st: gpStateOf(me, ws) };
+            } else if (srv && srv !== gpLocal.st && srv.perks && 'title' in srv.perks) {
+                gpLocal.st.perks.title = srv.perks.title;
+            }
+            me.missionsState = gpLocal.st;
+            return gpLocal.st;
+        }
+        async function gpSave(now = true) {
+            const me = gpMe(); if (!me) return;
+            if (gpSaveTimer) { clearTimeout(gpSaveTimer); gpSaveTimer = null; }
+            const write = async () => {
+                const st = gpMyState(); st.rev = (Number(st.rev) || 0) + 1;
+                try { await updateDoc(getUserDocRef(me.id), { missionsState: st }); } catch (e) { console.error('[GP] No se pudo guardar:', e); showToast('No se pudo guardar tu progreso del Gran Premio.', 'crimson'); }
+            };
+            if (now) return write();
+            gpSaveTimer = setTimeout(write, 1500);
+        }
+
+        // Eventos de la web que cuentan para las paradas sociales (los llama el resto del código)
+        function gpRecord(type, id = null) {
+            const me = gpMe(); if (!me) return;
+            const st = gpMyState();
+            if (type === 'like') { if (!id || st.social.liked.includes(id)) return; st.social.liked = [...st.social.liked, id].slice(-60); }
+            else if (type === 'mote') st.social.motes += 1;
+            else if (type === 'comment') st.social.comments += 1;
+            else if (type === 'vitrina') st.social.vitrina += 1;
+            else if (type === 'gacha') st.social.gacha += 1;
+            else return;
+            gpSave(false);
+            gpRefreshBadge();
+        }
+
+        // ---------- datos de cada parada automática ----------
+        function gpData(u) {
+            const ws = getWeekStart();
+            const st = gpStateOf(u, ws);
+            const myClaims = characters.filter(c => Number(c.claimedAt) >= ws && (c.claimedBy || c.ownerId) === u.id);
+            const usedDk = (Number(u.dkReadyAt) || 0) - GP_DK_CD >= ws || (Number(u.dailyReadyAt) || 0) - GP_DK_CD >= ws;
+            return {
+                rolls: gpWeekOf(u.rollsWeek, ws), claims: myClaims.length, claimKa: myClaims.reduce((a, c) => a + (Number(c.kakera) || 0), 0),
+                keys: gpWeekOf(u.keysWeek, ws), spheres: gpWeekOf(u.spWeek, ws, 'gained'), usedDk,
+                pins: getPinnedIds(u).length, likes: st.social.liked.length, motes: st.social.motes, comments: st.social.comments,
+                vitrina: st.social.vitrina, gacha: st.social.gacha
+            };
+        }
+        // Devuelve grupos de requisitos: basta con cumplir un grupo entero
+        function gpReqs(check, u) {
+            const d = gpData(u);
+            const r = (label, have, need) => ({ label, have: Math.min(have, need), need, ok: have >= need });
+            const yes = (label, ok) => ({ label, have: ok ? 1 : 0, need: 1, ok, bool: true });
+            switch (check) {
+                case 'boxes': return [[r('Tiradas esta semana', d.rolls, 10)], [r('Personajes reclamados', d.claims, 1)]];
+                case 'social': return [[r('Likes a fichas de otros', d.likes, 3), r('Motes o comentarios', d.motes + d.comments, 1)]];
+                case 'fuel': return [[yes('!dk o !daily esta semana', d.usedDk), r('Tiradas esta semana', d.rolls, 30)], [r('Tiradas en el Gachapón', d.gacha, 1)]];
+                case 'paddock': return [[r('Acciones en la Vitrina', d.vitrina, 1)]];
+                case 'collector': return [[r('Tiradas esta semana', d.rolls, 50)], [r('Kakera en tus claims', d.claimKa, 600)]];
+                case 'locksmith': return [[r('Llaves sacadas', d.keys, 1)], [r('Ouroesferas ganadas', d.spheres, 50)], [r('Chinchetas puestas', d.pins, 3), r('Likes a fichas de otros', d.likes, 5)]];
+                default: return [];
+            }
+        }
+        const gpAutoOk = (check, u) => gpReqs(check, u).some(g => g.every(x => x.ok));
+
+        // ---------- carrera ----------
+        function gpCurrentNode(st) { return st.progress >= 15 ? null : GP_NODES[st.progress]; }
+        function gpLeader(ws = getWeekStart()) { return Math.max(0, ...users.map(u => gpStateOf(u, ws).progress)); }
+        function gpRebufo(u) {
+            const day = new Date().getDay();
+            if (![5, 6, 0].includes(day)) return false;        // viernes, sábado y domingo
+            return gpLeader() - gpStateOf(u).progress >= 5;    // una vuelta entera o más por detrás
+        }
+        function gpRanking(ws = getWeekStart()) {
+            return users.map(u => {
+                const raw = u.missionsState;
+                let s = null;
+                if (raw?.weekStart === ws) s = raw; else if (raw?.prevWeek?.weekStart === ws) s = raw.prevWeek;
+                return { u, progress: Number(s?.progress) || 0, finishedAt: s?.finishedAt || null, bestHL: Number(s?.bestHL) || 0 };
+            }).sort((a, b) => (b.progress - a.progress) || ((a.finishedAt || 9e15) - (b.finishedAt || 9e15)) || (b.bestHL - a.bestHL) || gpName(a.u).localeCompare(gpName(b.u)));
+        }
+
+        async function gpAdvance(via = 'game') {
+            const me = gpMe(); const st = gpMyState();
+            if (!me || st.progress >= 15) return;
+            const node = GP_NODES[st.progress];
+            st.progress += 1;
+            st.zoomLow = false;
+            let msg = `Parada ${node.id} superada: ${node.title}.`;
+            if (node.meta) {
+                st.spins += 1;
+                msg = `¡Vuelta ${gpLapOf(node.id).n} completada! Tienes un cofre y un giro de ruleta esperando.`;
+                if (st.progress === 15) {
+                    st.finishedAt = Date.now();
+                    const ws = getWeekStart();
+                    if (st.lastFinishedWeek !== ws) {
+                        const chained = st.lastFinishedWeek && ws - st.lastFinishedWeek <= 8 * GP_DAY;
+                        st.finishStreak = chained ? st.finishStreak + 1 : 1;
+                        st.lastFinishedWeek = ws;
+                    }
+                    msg = '🏁 ¡Has cruzado la meta del Gran Premio! Abre tu último cofre.';
+                    if (st.finishStreak >= 4) await gpGrantGacha({ skin: 'gp-legend' }, '¡4 semanas terminando la carrera! Fondo «Leyenda del Circuito» desbloqueado.');
+                    gpConfetti();
+                }
+            }
+            if (via === 'turbo') msg = `⚡ Turbo: te saltas «${node.title}».`;
+            await gpSave();
+            showToast(msg, 'gold');
+            gpCloseModal();
+            renderGranPremio();
+        }
+        async function gpClaimAuto() {
+            const me = gpMe(); const st = gpMyState(); const node = gpCurrentNode(st);
+            if (!node || node.kind !== 'auto' || !gpAutoOk(node.check, me)) return;
+            await gpAdvance();
+        }
+        async function gpTurbo() {
+            const st = gpMyState(); const node = gpCurrentNode(st);
+            if (!node || node.meta || st.turbos <= 0) return;
+            st.turbos -= 1;
+            await gpAdvance('turbo');
+        }
+        function gpCooldownLeft(kind) {
+            const me = gpMe(); const st = gpMyState();
+            if (!me || gpRebufo(me)) return 0;
+            const key = kind === 'tri' ? 'memory' : kind;
+            return Math.max(0, (st.cooldowns[key] || 0) - Date.now());
+        }
+        async function gpFailCooldown(kind) {
+            const me = gpMe(); if (!me || gpRebufo(me)) return;
+            const st = gpMyState();
+            st.cooldowns[kind === 'tri' ? 'memory' : kind] = Date.now() + GP_COOLDOWN;
+            await gpSave();
+            renderGranPremio();
+        }
+        function gpPlay() {
+            const me = requireAuthenticatedUser('jugar el Gran Premio'); if (!me) return;
+            const st = gpMyState(); const node = gpCurrentNode(st);
+            if (!node) return;
+            if (gpCooldownLeft(node.kind) > 0) { showToast('Espera a que se enfríe el motor para volver a intentarlo.', 'crimson'); return; }
+            const reb = gpRebufo(me);
+            const win = () => gpAdvance();
+            const kicker = `Parada ${node.id} · ${node.title}`;
+            if (node.kind === 'hl') gpHL({ streak: Math.max(1, node.streak - (reb ? 1 : 0)), kicker, onWin: win, onFail: () => gpFailCooldown('hl') });
+            else if (node.kind === 'zoom') gpZoom({ ...node, kicker, onWin: win, onFail: () => gpFailCooldown('zoom') });
+            else if (node.kind === 'memory') gpMemory({ ...node, kicker, onWin: win, onFail: () => gpFailCooldown('memory') });
+            else if (node.kind === 'tri') gpTriathlon(win);
+        }
+        function gpPlayExtra(id) {
+            const st = gpMyState(); if (!st || st.progress < 15 || st.extraDone >= 2) return;
+            const ex = GP_EXTRAS.find(e => e.id === id); if (!ex) return;
+            ex.run(async () => {
+                const s = gpMyState(); if (s.extraDone >= 2) return;
+                s.extraDone += 1; s.stamps += 10;
+                await gpGrantGacha({ shards: 1 });
+                await gpSave();
+                gpResult('🎉', 'Reto superado', '+10 sellos y +1 fragmento de gachapón.', true);
+                renderGranPremio();
+            });
+        }
+
+        // ---------- recompensas que van al Gachapón ----------
+        async function gpGrantGacha(delta, toast = '') {
+            const st = loadGachaStateRaw();
+            if (delta.shards) st.shards = (st.shards || 0) + delta.shards;
+            if (delta.bonusTokens) st.bonusTokens = (st.bonusTokens || 0) + delta.bonusTokens;
+            if (delta.voucher) st.vouchers = { ...(st.vouchers || {}), [delta.voucher]: ((st.vouchers || {})[delta.voucher] || 0) + 1 };
+            if (delta.skin && !st.unlocked.includes(delta.skin)) st.unlocked = [...st.unlocked, delta.skin];
+            await saveGachaState(st);
+            const nb = document.getElementById('gacha-nav-badge'); if (nb) nb.textContent = String(calculateIncrementalGachaProgress().availableTokens);
+            if (toast) showToast(toast, 'gold');
+        }
+        async function gpOpenChest(lap) {
+            const st = gpMyState(); const key = 'lap' + lap;
+            if (st.progress < lap * 5 || st.chests.includes(key)) return;
+            st.chests = [...st.chests, key];
+            if (lap === 1) { st.stamps += 30; await gpGrantGacha({ shards: 2 }); }
+            if (lap === 2) { st.stamps += 50; await gpGrantGacha({ bonusTokens: 1 }); }
+            if (lap === 3) { st.stamps += 100; await gpGrantGacha({ voucher: 'epicPlus' }); }
+            await gpSave();
+            gpResult('🎁', `Cofre de la vuelta ${lap}`, GP_CHESTS[lap - 1].items.map(i => `${i[0]} ${i[1]}`).join(' · '), true);
+            renderGranPremio();
+        }
+        async function gpSpin() {
+            if (gpSpinning) return;
+            const st = gpMyState(); if (!st || st.spins <= 0) return;
+            gpSpinning = true;
+            st.spins -= 1;
+            document.querySelectorAll('#gp-pane-boxes .gp-wheel-box .gp-btn').forEach(b => { b.disabled = true; b.textContent = 'Girando…'; });
+            let r = Math.random() * 100, prize = GP_WHEEL[0], start = 0, at = 0;
+            for (const p of GP_WHEEL) { if (r < p.w) { prize = p; at = start; break; } r -= p.w; start += p.w; }
+            if (prize === GP_WHEEL[0]) at = 0;
+            // Ángulo central del premio (en grados desde arriba, sentido horario) + vueltas acumuladas
+            const mid = (at + prize.w / 2) * 3.6 + (Math.random() - .5) * prize.w * 2.4;
+            gpWheelTurn += 360 * 6 + ((360 - mid) - (gpWheelTurn % 360) + 360) % 360;
+            const wheel = document.getElementById('gp-wheel');
+            if (wheel) wheel.style.transform = `rotate(${gpWheelTurn}deg)`;
+            await gpSave();
+            setTimeout(async () => {
+                const s = gpMyState();
+                if (prize.id === 'shard') await gpGrantGacha({ shards: 1 });
+                if (prize.id === 'stamps') s.stamps += 15;
+                if (prize.id === 'antiDup') await gpGrantGacha({ voucher: 'antiDup' });
+                if (prize.id === 'token') await gpGrantGacha({ bonusTokens: 1 });
+                if (prize.id === 'turbo') s.turbos += 1;
+                if (prize.id === 'goldMote') s.perks.goldMoteUntil = Math.max(Date.now(), s.perks.goldMoteUntil || 0) + 7 * GP_DAY;
+                if (prize.id === 'mythic') await gpGrantGacha({ voucher: 'mythicPlus' });
+                await gpSave();
+                gpSpinning = false;
+                gpResult(prize.w <= 4 ? '🌟' : '🎡', prize.label, prize.w <= 4 ? '¡Premio gordo! Solo sale un ' + prize.w + '% de las veces.' : 'Ya está en tu cuenta.', prize.w <= 7);
+                renderGranPremio();
+                if (prize.id === 'goldMote') { renderCatalog(); }
+            }, 4300);
+        }
+        async function gpBuy(id) {
+            const me = gpMe(); const st = gpMyState(); const item = GP_SHOP.find(i => i.id === id);
+            if (!me || !item || st.stamps < item.cost) return;
+            if (item.max && (st.shopWeek[id] || 0) >= item.max) return;
+            let done = item.title;
+            if (id === 'shard') { st.shopWeek.shard += 1; await gpGrantGacha({ shards: 1 }); }
+            else if (id === 'antiDup') { st.shopWeek.antiDup += 1; await gpGrantGacha({ voucher: 'antiDup' }); }
+            else if (id === 'pin') {
+                const active = st.perks.pinsUntil > Date.now();
+                if (active && st.perks.pinsBonus >= 2) { showToast('Ya tienes el máximo de 8 chinchetas.', 'crimson'); return; }
+                st.perks.pinsBonus = (active ? st.perks.pinsBonus : 0) + 1;
+                st.perks.pinsUntil = Date.now() + 7 * GP_DAY;
+                done = `Chincheta extra: ahora puedes fijar ${6 + st.perks.pinsBonus} durante 7 días`;
+            } else if (id === 'frame') {
+                const f = document.getElementById('gp-buy-frame')?.value || 'holo';
+                if (st.perks.frames.includes(f)) { st.perks.frame = f; await gpSave(); showToast('Ya tenías ese marco: ahora lo llevas puesto.', 'gold'); renderGranPremio(); renderCatalog(); return; }
+                st.perks.frames = [...st.perks.frames, f]; st.perks.frame = f;
+                done = `Marco ${GP_FRAMES.find(x => x.id === f)?.name} para tus fijados`;
+            } else if (id === 'tease') {
+                const target = users.find(u => u.id === document.getElementById('gp-buy-target')?.value);
+                const text = document.getElementById('gp-buy-tease')?.value || GP_TEASES[0];
+                if (!target || target.id === me.id) return;
+                try { await updateDoc(getUserDocRef(target.id), { 'missionsState.perks.title': { text, until: Date.now() + 3 * GP_DAY, from: me.id, tease: true } }); }
+                catch (e) { showToast('No se pudo poner el título (¿aún no ha entrado al Gran Premio?).', 'crimson'); return; }
+                done = `«${text}» para ${gpName(target)} durante 3 días`;
+            } else if (id === 'skin') {
+                const sk = document.getElementById('gp-buy-skin')?.value;
+                if (!GP_SKINS.includes(sk) || loadGachaStateRaw().unlocked.includes(sk)) { showToast('Ya tienes ese fondo.', 'crimson'); return; }
+                await gpGrantGacha({ skin: sk });
+                done = `Fondo «${GACHA_SKINS.find(s => s.id === sk)?.name}». Póntelo desde el Gachapón`;
+            }
+            st.stamps -= item.cost;
+            await gpSave();
+            showToast(`Canjeado: ${done}.`, 'gold');
+            renderGranPremio();
+            if (id === 'frame') renderCatalog();
+        }
+        async function gpNeutralTitle() {
+            const st = gpMyState(); if (!st.perks.title) return;
+            st.perks.title = { text: gpRand(GP_NEUTRAL), until: st.perks.title.until, neutral: true };
+            await gpSave();
+            renderGranPremio();
+        }
+        // Podio de la semana pasada: cada uno cobra el suyo una vez (sin depender del bot)
+        async function gpCheckPodium() {
+            const me = gpMe(); if (!me) return;
+            const st = gpMyState();
+            const lastWs = getWeekStart(new Date(getWeekStart() - GP_DAY));
+            if (st.podiumFor === lastWs) return;
+            const ranked = gpRanking(lastWs).filter(r => r.progress > 0);
+            if (!ranked.length) return;
+            const pos = ranked.findIndex(r => r.u.id === me.id);
+            const bestHL = Math.max(...ranked.map(r => r.bestHL));
+            const isKing = bestHL > 0 && ranked.find(r => r.bestHL === bestHL)?.u.id === me.id && pos > 2;
+            st.podiumFor = lastWs;
+            if (pos < 0 || (pos > 2 && !isKing)) { await gpSave(); return; }
+            const titleUntil = getWeekStart() + 7 * GP_DAY;
+            let text = '';
+            if (pos === 0) { st.stamps += 60; await gpGrantGacha({ bonusTokens: 1 }); st.perks.title = { text: 'Campeón GP', until: titleUntil }; text = '+1 ficha bonus, +60 sellos y el título «Campeón GP» esta semana.'; }
+            else if (pos === 1) { st.stamps += 35; await gpGrantGacha({ shards: 2 }); st.perks.title = { text: 'Podio GP', until: titleUntil }; text = '+2 fragmentos, +35 sellos y el título «Podio GP».'; }
+            else if (pos === 2) { st.stamps += 20; await gpGrantGacha({ shards: 1 }); st.perks.title = { text: 'Podio GP', until: titleUntil }; text = '+1 fragmento, +20 sellos y el título «Podio GP».'; }
+            else { st.stamps += 25; st.perks.title = { text: 'Rey del Minijuego', until: titleUntil }; text = `Tu racha de ${bestHL} fue la mejor: +25 sellos y el título «Rey del Minijuego».`; }
+            await gpSave();
+            gpResult(pos === 0 ? '🏆' : pos <= 2 ? '🥈' : '👑', pos <= 2 ? `Quedaste ${pos + 1}.º la semana pasada` : 'Rey del Minijuego', text, true);
+        }
+        // Lo que se ve en el resto de la web
+        function gpGoldMote(ownerId) { const u = users.find(x => x.id === ownerId); return (u?.missionsState?.perks?.goldMoteUntil || 0) > Date.now(); }
+        function gpFrameClass(u) { const f = u?.missionsState?.perks?.frame; return f ? `gp-frame-${f}` : ''; }
+        function gpMaxPins(u) { const p = u?.missionsState?.perks; return 6 + ((p?.pinsUntil || 0) > Date.now() ? Math.min(2, Number(p.pinsBonus) || 1) : 0); }
+        function gpTitleOf(u) { const t = u?.missionsState?.perks?.title; return t && t.until > Date.now() ? t : null; }
+        function gpTitleHtml(u) { const t = gpTitleOf(u); return t ? `<span class="gp-title-badge ${t.tease && !t.neutral ? 'tease' : ''}" title="${t.tease ? 'Título de vacile' : 'Título del Gran Premio'}">${escapeHtml(t.text)}</span>` : ''; }
+
+        // ---------- cuenta de cosas por reclamar (botón de la cabecera) ----------
+        function gpPending(u) {
+            if (!u) return 0;
+            const st = gpStateOf(u);
+            let n = st.spins || 0;
+            for (const l of [1, 2, 3]) if (st.progress >= l * 5 && !st.chests.includes('lap' + l)) n++;
+            const node = gpCurrentNode(st);
+            if (node?.kind === 'auto' && gpAutoOk(node.check, u)) n++;
+            return n;
+        }
+        function gpRefreshBadge() {
+            const b = document.getElementById('gp-nav-badge'); if (!b) return;
+            const n = gpPending(gpMe());
+            b.textContent = String(n);
+            b.classList.toggle('hidden', n <= 0);
+        }
+
+        // =====================================================================
+        // DIBUJO
+        // =====================================================================
+        const GP_PATH = 'M 40 85 H 880 A 75 75 0 0 1 880 235 H 120 A 75 75 0 0 0 120 385 H 965';
+        const GP_STOP_XY = [[175, 85], [335, 85], [495, 85], [655, 85], [815, 85], [790, 235], [630, 235], [470, 235], [310, 235], [165, 235], [230, 385], [390, 385], [550, 385], [710, 385], [890, 385]];
+        function gpBuildTrack(st, me) {
+            const svg = document.getElementById('gp-track-svg'); if (!svg) return;
+            const prog = st.progress;
+            const stops = GP_NODES.map((n, i) => {
+                const [x, y] = GP_STOP_XY[i]; const lap = gpLapOf(n.id);
+                const done = prog > i, cur = prog === i;
+                const r = n.meta ? 24 : 19;
+                const fill = done ? lap.color : '#17171c';
+                const ink = done ? '#121216' : (cur ? '#fff' : lap.color);
+                const checker = n.meta ? `<circle r="${r + 6}" fill="url(#gp-check)" opacity=".9"/>` : '';
+                return `<g class="gp-stop ${cur ? 'is-current' : ''}" transform="translate(${x} ${y})">
+                    ${cur ? `<circle class="gp-ring" r="${r + 4}" fill="none" stroke="#E23B4E" stroke-width="3"/>` : ''}
+                    ${checker}
+                    <circle r="${r}" fill="${fill}" stroke="${cur ? '#E23B4E' : lap.color}" stroke-width="${cur ? 3.5 : 2.5}"/>
+                    <g transform="translate(-9 -9) scale(.75)" color="${ink}">${GP_ICONS[n.kind]}</g>
+                    <circle cx="${r - 3}" cy="${-r + 3}" r="8.5" fill="#0d0d10" stroke="${lap.color}" stroke-width="1.5"/>
+                    <text class="gp-stop-num" x="${r - 3}" y="${-r + 6.8}" text-anchor="middle" fill="${lap.color}">${n.id}</text>
+                    <text class="gp-stop-label" y="${r + 19}" text-anchor="middle">${escapeHtml(n.title)}</text>
+                </g>`;
+            }).join('');
+            svg.innerHTML = `
+                <defs>
+                    <pattern id="gp-check" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f4f1ea"/><rect width="4" height="4" fill="#121216"/><rect x="4" y="4" width="4" height="4" fill="#121216"/></pattern>
+                    <filter id="gp-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                </defs>
+                <path d="${GP_PATH}" fill="none" stroke="#f4f1ea" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="${GP_PATH}" fill="none" stroke="#E23B4E" stroke-width="56" stroke-dasharray="18 18" stroke-linecap="butt"/>
+                <path id="gp-asphalt" d="${GP_PATH}" fill="none" stroke="#25252d" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="${GP_PATH}" fill="none" stroke="rgba(244,241,234,.28)" stroke-width="2" stroke-dasharray="12 14"/>
+                <path id="gp-lit" d="${GP_PATH}" fill="none" stroke="#E6C86E" stroke-width="5" stroke-linecap="round" filter="url(#gp-glow)" opacity=".95"/>
+                <g transform="translate(52 62)"><rect width="22" height="46" fill="url(#gp-check)"/><text x="11" y="-8" text-anchor="middle" class="gp-stop-num" fill="#f4f1ea">SALIDA</text></g>
+                <g transform="translate(945 352)"><rect width="10" height="66" fill="#f4f1ea"/><rect x="10" width="34" height="24" fill="url(#gp-check)"/><text x="22" y="86" text-anchor="middle" class="gp-stop-num" fill="#E6C86E">META</text></g>
+                ${stops}`;
+            // Longitudes de cada parada sobre la pista (una vez)
+            const path = document.getElementById('gp-asphalt');
+            if (!gpTrack && path?.getTotalLength) {
+                const total = path.getTotalLength();
+                const near = ([x, y]) => { let best = 0, bd = 1e9; for (let L = 0; L <= total; L += 3) { const p = path.getPointAtLength(L); const dd = (p.x - x) ** 2 + (p.y - y) ** 2; if (dd < bd) { bd = dd; best = L; } } return best; };
+                gpTrack = { total, stopL: [near([63, 85]), ...GP_STOP_XY.map(near)] };
+            }
+            const lit = document.getElementById('gp-lit');
+            if (lit && gpTrack) { const L = gpTrack.stopL[prog]; lit.setAttribute('stroke-dasharray', `${L} ${gpTrack.total + 50}`); }
+        }
+        function gpPoint(L) { const p = document.getElementById('gp-asphalt')?.getPointAtLength(L); return p ? { x: p.x, y: p.y } : { x: 0, y: 0 }; }
+        function gpTokens(me) {
+            const layer = document.getElementById('gp-tokens'); if (!layer || !gpTrack) return;
+            const ws = getWeekStart();
+            const racers = users.filter(u => u.id === me?.id || gpStateOf(u, ws).progress > 0 || gpWeekOf(u.rollsWeek, ws) > 0);
+            const byPos = new Map();
+            for (const u of racers) { const p = gpStateOf(u, ws).progress; if (!byPos.has(p)) byPos.set(p, []); byPos.get(p).push(u); }
+            const html = [];
+            const anims = [];
+            for (const [p, list] of byPos) {
+                const shown = list.sort((a, b) => (a.id === me?.id) - (b.id === me?.id)).slice(-(p === 0 ? 6 : 5));
+                const extra = list.length - shown.length;
+                shown.forEach((u, i) => {
+                    const n = shown.length + (extra > 0 ? 1 : 0);
+                    const dx = (i - (n - 1) / 2) * 24;
+                    const isMe = u.id === me?.id;
+                    const from = gpShownPos.has(u.id) ? gpShownPos.get(u.id) : p;
+                    gpShownPos.set(u.id, p);
+                    const start = gpPoint(gpTrack.stopL[from]);
+                    html.push(`<div class="gp-tok ${isMe ? 'is-me' : ''}" data-u="${escapeHtml(u.id)}" data-dx="${dx}" style="--c:${escapeHtml(u.color || '#C69738')};left:${(start.x + dx) / 10}%;top:${(start.y - 44) / 4.7}%" title="${escapeHtml(gpName(u))} · parada ${p}/15">
+                        <img src="${gpAvatar(u)}" ${gpFallbackAttr(u)} alt="">${p >= 15 ? '<span class="gp-tok-flag">🏁</span>' : ''}</div>`);
+                    if (from !== p) anims.push({ id: u.id, from, to: p, dx });
+                });
+                if (extra > 0) { const pt = gpPoint(gpTrack.stopL[p]); const dx = ((shown.length) - shown.length / 2) * 24; html.push(`<div class="gp-tok more" style="left:${(pt.x + dx) / 10}%;top:${(pt.y - 44) / 4.7}%">+${extra}</div>`); }
+            }
+            layer.innerHTML = html.join('');
+            // El único movimiento orquestado: las fichas que avanzan recorren la pista
+            const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+            for (const a of anims) {
+                const el = layer.querySelector(`[data-u="${CSS.escape(a.id)}"]`); if (!el) continue;
+                const L0 = gpTrack.stopL[a.from], L1 = gpTrack.stopL[a.to];
+                const put = (L) => { const q = gpPoint(L); el.style.left = `${(q.x + a.dx) / 10}%`; el.style.top = `${(q.y - 44) / 4.7}%`; };
+                if (calm) { put(L1); continue; }
+                const dur = Math.min(2600, 700 + Math.abs(a.to - a.from) * 320), t0 = performance.now();
+                const step = (t) => { const k = Math.min(1, (t - t0) / dur); const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; put(L0 + (L1 - L0) * e); if (k < 1) requestAnimationFrame(step); };
+                requestAnimationFrame(step);
+            }
+        }
+        function gpChips(st, me) {
+            const box = document.getElementById('gp-chips'); if (!box) return;
+            const left = getWeekStart() + 7 * GP_DAY - Date.now();
+            const d = Math.floor(left / GP_DAY), h = Math.floor((left % GP_DAY) / 3600000), m = Math.floor((left % 3600000) / 60000);
+            const fin = Array.from({ length: 4 }, (_, i) => `<i class="${i < Math.min(4, st.finishStreak) ? 'on' : ''}"></i>`).join('');
+            box.innerHTML = `
+                <span class="gp-chip" title="Tiempo hasta el reinicio del lunes">⏱ ${d}d ${h}h ${m}m <small>para el cierre</small></span>
+                <span class="gp-chip ${st.stamps ? 'is-hot' : ''}" title="Sellos de Pista: se gastan en la Tienda">${GP_STAMP_SVG}${st.stamps} <small>sellos</small></span>
+                <span class="gp-chip ${st.spins ? 'is-hot' : ''}" title="Giros de ruleta pendientes">🎡 ${st.spins} <small>giros</small></span>
+                <span class="gp-chip" title="Turbo: salta una parada que no sea meta">⚡ ${st.turbos} <small>turbos</small></span>
+                <span class="gp-chip" title="Semanas seguidas terminando la carrera. A las 4: fondo secreto">Finisher <span class="gp-streak">${fin}</span></span>
+                ${me && gpRebufo(me) ? '<span class="gp-chip is-rebufo" title="Vas una vuelta o más por detrás: sin esperas al fallar y rachas 1 más cortas">💨 Rebufo activo</span>' : ''}`;
+        }
+        function gpReqHtml(groups) {
+            return groups.map((g, gi) => `${gi ? '<div class="gp-or">O BIEN</div>' : ''}${g.map(x => `
+                <div class="gp-req-row ${x.ok ? 'ok' : ''}"><span>${escapeHtml(x.label)}</span><b>${x.bool ? (x.ok ? 'Hecho' : 'Pendiente') : `${x.have.toLocaleString('es-ES')} / ${x.need.toLocaleString('es-ES')}`}</b>
+                <span class="gp-req-bar"><i style="--w:${Math.round(x.have / x.need * 100)}%"></i></span></div>`).join('')}`).join('');
+        }
+        function gpFocus(st, me) {
+            const box = document.getElementById('gp-focus'); if (!box) return;
+            if (!me) { box.innerHTML = `<p class="gp-kicker">Sin piloto</p><h3>Entra con tu perfil para correr</h3><p>Necesitas tu usuario de la web para guardar tu progreso y cobrar los cofres.</p><div class="mt-4"><button class="gp-btn gp-btn-go" onclick="openAuthModal('login')">Entrar</button></div>`; return; }
+            const node = gpCurrentNode(st);
+            if (!node) {
+                const left = Math.max(0, 2 - st.extraDone);
+                box.style.setProperty('--lap', '#E6C86E');
+                box.innerHTML = `<p class="gp-kicker">Carrera terminada${st.finishedAt ? ' · ' + new Date(st.finishedAt).toLocaleString('es-ES', { weekday: 'long', hour: '2-digit', minute: '2-digit' }) : ''}</p>
+                    <h3>Vuelta de honor</h3><p>Ya has cruzado la meta. Te quedan ${left} de 2 retos extra esta semana: cada uno da +10 sellos y +1 fragmento.</p>
+                    <div class="grid sm:grid-cols-3 gap-2.5 mt-4">${GP_EXTRAS.map(x => `<div class="gp-node" style="padding:12px"><b>${escapeHtml(x.title)}</b><span style="white-space:normal">${escapeHtml(x.desc)}</span>
+                    <button class="gp-btn gp-btn-ghost mt-3 w-full" style="padding:8px 12px" ${left ? '' : 'disabled'} onclick="GP.extra('${x.id}')">Jugar</button></div>`).join('')}</div>`;
+                return;
+            }
+            const lap = gpLapOf(node.id);
+            box.style.setProperty('--lap', lap.color);
+            const cd = gpCooldownLeft(node.kind);
+            const reb = gpRebufo(me);
+            let action = '';
+            if (node.kind === 'auto') {
+                const ok = gpAutoOk(node.check, me);
+                action = `<div class="gp-req">${gpReqHtml(gpReqs(node.check, me))}</div>
+                    <div class="flex flex-wrap gap-2 mt-4"><button class="gp-btn ${ok ? 'gp-btn-gold' : 'gp-btn-ghost'}" ${ok ? '' : 'disabled'} onclick="GP.claim()">${ok ? 'Avanzar a la siguiente parada' : 'Aún no está'}</button>${!node.meta && st.turbos ? `<button class="gp-btn gp-btn-ghost" onclick="GP.turbo()">⚡ Usar turbo (${st.turbos})</button>` : ''}</div>`;
+            } else {
+                const mins = Math.ceil(cd / 60000);
+                const label = node.kind === 'tri' ? 'Empezar el triatlón' : 'Jugar';
+                const extra = node.kind === 'hl' && reb ? ` <small style="opacity:.8">(con Rebufo: ${node.streak - 1})</small>` : '';
+                action = `<div class="flex flex-wrap gap-2 mt-5"><button class="gp-btn gp-btn-go" ${cd ? 'disabled' : ''} onclick="GP.play()">${cd ? `Motor enfriándose · ${mins} min` : label + extra}</button>${!node.meta && st.turbos ? `<button class="gp-btn gp-btn-ghost" onclick="GP.turbo()">⚡ Usar turbo (${st.turbos})</button>` : ''}</div>
+                    ${cd ? '<p class="mt-3" style="font-size:12px">Al fallar, el motor tarda 15 minutos en enfriarse. El Rebufo (desde el viernes, si vas una vuelta por detrás) lo quita.</p>' : ''}`;
+            }
+            box.innerHTML = `<p class="gp-kicker">Vuelta ${lap.n} · ${lap.name} · parada ${node.id} de 15${node.meta ? ' · META' : ''}</p>
+                <h3>${escapeHtml(node.title)}</h3><p>${escapeHtml(node.desc)}</p>${action}`;
+        }
+        function gpLapsList(st) {
+            const box = document.getElementById('gp-laps'); if (!box) return;
+            box.innerHTML = GP_LAPS.map(l => `<div class="gp-lap" style="--lap:${l.color}"><div class="gp-lap-name">Vuelta ${l.n}<small>${l.name}</small></div>
+                ${GP_NODES.slice((l.n - 1) * 5, l.n * 5).map(n => { const i = n.id - 1; const cls = st.progress > i ? 'done' : st.progress === i ? 'cur' : '';
+                    return `<div class="gp-node ${cls} ${n.meta ? 'meta' : ''}" title="${escapeHtml(n.desc)}"><b>${n.id}. ${escapeHtml(n.title)}</b><span>${cls === 'done' ? 'Superada' : cls === 'cur' ? 'Ahora' : ({ hl: '¿Más o menos?', zoom: 'Zoom', memory: 'Memory', auto: 'Discord y web', tri: 'Triatlón' })[n.kind]}</span></div>`; }).join('')}</div>`).join('');
+        }
+        function gpStandings(me) {
+            const box = document.getElementById('gp-standings'); if (!box) return;
+            const ws = getWeekStart();
+            const ranked = gpRanking(ws).filter(r => r.progress > 0 || r.u.id === me?.id);
+            const kingHL = Math.max(0, ...ranked.map(r => r.bestHL));
+            box.innerHTML = `<div class="flex items-baseline justify-between"><h4>Clasificación</h4><span class="gp-mono text-[11px]" style="color:var(--gp-faint)">en directo</span></div>
+                <div class="gp-rank">${ranked.length ? ranked.map((r, i) => {
+                    const segs = Array.from({ length: 15 }, (_, k) => `<i class="${k < r.progress ? GP_LAPS[Math.floor(k / 5)].cls : ''}"></i>`).join('');
+                    const where = r.progress >= 15 ? '🏁 Meta' : `V${Math.floor(r.progress / 5) + 1} · P${r.progress % 5 + 1}`;
+                    return `<div class="gp-rank-row ${r.u.id === me?.id ? 'is-me' : ''}"><span class="gp-pos">${i + 1}</span>
+                        <img class="gp-av" style="--c:${escapeHtml(r.u.color || '#C69738')}" src="${gpAvatar(r.u)}" ${gpFallbackAttr(r.u)} alt="">
+                        <span class="gp-rname"><b>${escapeHtml(gpName(r.u))}${gpTitleHtml(r.u)}</b><span class="gp-segs">${segs}</span></span>
+                        <span class="gp-rmeta">${where}${r.bestHL ? `<br><span style="color:${r.bestHL === kingHL ? 'var(--gp-gold)' : 'inherit'}">racha ${r.bestHL}</span>` : ''}</span></div>`;
+                }).join('') : '<p style="color:var(--gp-mute);font-size:13px">Nadie ha salido aún. La primera parada está a una racha de 3.</p>'}</div>
+                <div class="gp-prizes"><span>🥇 <b>1.º</b> · +1 ficha, +60 sellos y título «Campeón GP»</span><span>🥈 <b>2.º</b> · +2 fragmentos y +35 sellos</span><span>🥉 <b>3.º</b> · +1 fragmento y +20 sellos</span><span>👑 <b>Mejor racha</b> fuera del podio · +25 sellos</span>
+                <span style="color:var(--gp-faint)">Desempata quien llegó antes. Los premios se cobran al entrar el lunes.</span></div>
+                ${me && gpTitleOf(me)?.tease && !gpTitleOf(me).neutral ? `<div class="gp-prizes"><span>Te han puesto «${escapeHtml(gpTitleOf(me).text)}».</span><button class="gp-btn gp-btn-ghost" style="padding:7px 12px" onclick="GP.neutral()">Cambiarlo por uno neutro</button></div>` : ''}`;
+        }
+        function gpChestSvg(open) {
+            return `<svg class="gp-chest-art" viewBox="0 0 74 62" aria-hidden="true">
+                <rect x="6" y="${open ? 26 : 24}" width="62" height="34" rx="5" fill="#6b3e1f" stroke="#E6C86E" stroke-width="2.5"/>
+                <rect x="6" y="${open ? 26 : 24}" width="62" height="9" fill="#8a5428"/>
+                ${open ? '<path d="M8 24 L14 4 H60 L66 24 Z" fill="#8a5428" stroke="#E6C86E" stroke-width="2.5" transform="rotate(-14 37 24)"/><circle cx="37" cy="30" r="10" fill="#fff1b0" opacity=".55"/>'
+                    : '<path d="M6 24 Q37 0 68 24 Z" fill="#8a5428" stroke="#E6C86E" stroke-width="2.5"/>'}
+                <rect x="31" y="${open ? 33 : 30}" width="12" height="14" rx="2" fill="#E6C86E"/><circle cx="37" cy="${open ? 39 : 36}" r="2" fill="#6b3e1f"/></svg>`;
+        }
+        function gpWheelSvg() {
+            let a0 = 0;
+            const R = 140, C = 150;
+            const pt = (deg, r) => { const rad = (deg - 90) * Math.PI / 180; return [C + r * Math.cos(rad), C + r * Math.sin(rad)]; };
+            const slices = GP_WHEEL.map(p => {
+                const a1 = a0 + p.w * 3.6; const [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R);
+                const mid = (a0 + a1) / 2; const [tx, ty] = pt(mid, R * .63);
+                const big = p.w * 3.6 > 180 ? 1 : 0;
+                const s = `<path d="M${C} ${C} L${x0} ${y0} A${R} ${R} 0 ${big} 1 ${x1} ${y1} Z" fill="${p.color}" stroke="#121216" stroke-width="2"/>
+                    <text x="${tx}" y="${ty}" transform="rotate(${mid > 180 ? mid + 90 : mid - 90} ${tx} ${ty})" text-anchor="middle" dominant-baseline="middle" fill="#f4f1ea" font-family="Inter,sans-serif" font-weight="800" font-size="${p.w < 5 ? 8.5 : 11}">${escapeHtml(p.w < 5 ? p.label.split(' ')[0] + ' ' + (p.label.split(' ')[1] || '') : p.label)}</text>`;
+                a0 = a1; return s;
+            }).join('');
+            const bolts = Array.from({ length: 24 }, (_, i) => { const [x, y] = pt(i * 15, R + 4); return `<circle cx="${x}" cy="${y}" r="2.6" fill="${i % 2 ? '#E6C86E' : '#f4f1ea'}"/>`; }).join('');
+            return `<svg class="gp-wheel" id="gp-wheel" viewBox="0 0 300 300" style="transform:rotate(${gpWheelTurn}deg)">
+                <circle cx="150" cy="150" r="148" fill="#0d0d10" stroke="#E6C86E" stroke-width="3"/>${slices}${bolts}
+                <circle cx="150" cy="150" r="26" fill="#121216" stroke="#E6C86E" stroke-width="3"/><text x="150" y="151" text-anchor="middle" dominant-baseline="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-weight="900" font-size="18" fill="#E6C86E">GP</text></svg>`;
+        }
+        function gpBoxes(st) {
+            const box = document.getElementById('gp-pane-boxes'); if (!box || gpSpinning) return;
+            box.innerHTML = `<div class="gp-chests">${GP_CHESTS.map(c => {
+                    const ready = st.progress >= c.lap * 5, got = st.chests.includes('lap' + c.lap);
+                    return `<section class="gp-panel gp-chest ${ready && !got ? 'ready' : ''}" style="--lap:${GP_LAPS[c.lap - 1].color}">
+                        <div class="flex items-center justify-between gap-3">${gpChestSvg(got)}<span class="gp-kicker">Vuelta ${c.lap}</span></div>
+                        <h4 class="gp-h4">Cofre de la vuelta ${c.lap}</h4>
+                        <ul>${c.items.map(i => `<li><b>${i[0]}</b> ${i[1]}</li>`).join('')}</ul>
+                        <button class="gp-btn ${ready && !got ? 'gp-btn-gold' : 'gp-btn-ghost'}" ${ready && !got ? '' : 'disabled'} onclick="GP.chest(${c.lap})">${got ? 'Abierto' : ready ? 'Abrir cofre' : `Llega a la parada ${c.lap * 5}`}</button></section>`;
+                }).join('')}</div>
+                <section class="gp-panel gp-wheel-box">
+                    <div class="gp-wheel-wrap"><svg class="gp-wheel-pin" viewBox="0 0 26 34"><path d="M13 34 L2 8 A11 11 0 1 1 24 8 Z" fill="#E23B4E" stroke="#f4f1ea" stroke-width="2"/></svg>${gpWheelSvg()}</div>
+                    <div><h4 class="gp-h4">Ruleta del Paddock</h4>
+                        <p style="color:var(--gp-mute);font-size:13px;margin:6px 0 14px">Cada meta de vuelta te da un giro. Lo que sale va directo a tu cuenta o al Gachapón.</p>
+                        <div class="gp-odds">${GP_WHEEL.map(p => `<div><i style="background:${p.color}"></i><span>${escapeHtml(p.label)}</span><span>${p.w}%</span></div>`).join('')}</div>
+                        <button class="gp-btn gp-btn-go mt-5" ${st.spins ? '' : 'disabled'} onclick="GP.spin()">🎡 Girar${st.spins ? ` (${st.spins})` : ''}</button></div>
+                </section>`;
+        }
+        function gpShopPane(st, me) {
+            const box = document.getElementById('gp-pane-shop'); if (!box) return;
+            const others = users.filter(u => u.id !== me?.id);
+            const g = loadGachaStateRaw();
+            const skins = GP_SKINS.map(id => GACHA_SKINS.find(s => s.id === id)).filter(Boolean);
+            box.innerHTML = `<div class="flex items-center gap-3"><span class="gp-chip is-hot">${GP_STAMP_SVG}${st.stamps} <small>sellos para gastar</small></span>
+                <span style="color:var(--gp-faint);font-size:12px">Se ganan en los cofres, la ruleta, el podio y la vuelta de honor.</span></div>
+                <div class="gp-shop">${GP_SHOP.map(it => {
+                    const used = st.shopWeek[it.id] || 0, maxed = it.max && used >= it.max, can = me && !maxed && st.stamps >= it.cost;
+                    let extra = '';
+                    if (it.id === 'frame') extra = `<select class="gp-select" id="gp-buy-frame">${GP_FRAMES.map(f => `<option value="${f.id}">${f.name}${st.perks.frames.includes(f.id) ? ' (ya lo tienes)' : ''}</option>`).join('')}</select>`;
+                    if (it.id === 'tease') extra = `<select class="gp-select" id="gp-buy-target">${others.map(u => `<option value="${escapeHtml(u.id)}">${escapeHtml(gpName(u))}</option>`).join('')}</select><select class="gp-select" id="gp-buy-tease">${GP_TEASES.map(t => `<option>${t}</option>`).join('')}</select>`;
+                    if (it.id === 'skin') extra = `<select class="gp-select" id="gp-buy-skin">${skins.map(s => `<option value="${s.id}" ${g.unlocked.includes(s.id) ? 'disabled' : ''}>${escapeHtml(s.name)}${g.unlocked.includes(s.id) ? ' (ya lo tienes)' : ''}</option>`).join('')}</select>`;
+                    if (it.id === 'pin' && st.perks.pinsUntil > Date.now()) extra = `<span class="gp-mono" style="font-size:11px;color:var(--gp-green)">Activo: ${6 + st.perks.pinsBonus} chinchetas hasta el ${new Date(st.perks.pinsUntil).toLocaleDateString('es-ES')}</span>`;
+                    return `<section class="gp-panel gp-item"><div class="flex items-start justify-between gap-2"><h5>${it.title}</h5><span class="gp-price">${GP_STAMP_SVG}${it.cost}</span></div>
+                        <p>${it.sub}${it.max ? ` <span class="gp-mono">(${used}/${it.max} esta semana)</span>` : ''}</p>${extra}
+                        <button class="gp-btn ${can ? 'gp-btn-gold' : 'gp-btn-ghost'}" ${can ? '' : 'disabled'} onclick="GP.buy('${it.id}')">${maxed ? 'Límite de la semana' : st.stamps < it.cost ? `Te faltan ${it.cost - st.stamps}` : 'Canjear'}</button></section>`;
+                }).join('')}</div>`;
+        }
+        function renderGranPremio() {
+            const view = document.getElementById('view-granpremio');
+            gpRefreshBadge();
+            if (!view || view.classList.contains('hidden')) return;
+            const me = gpMe();
+            const st = me ? gpMyState() : gpBlank(getWeekStart(), null);
+            const ws = getWeekStart();
+            const fmt = (t) => new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+            document.getElementById('gp-week-label').textContent = `Semana del ${fmt(ws)} al ${fmt(ws + 6 * GP_DAY)}`;
+            const leader = gpRanking(ws)[0];
+            document.getElementById('gp-board-note').textContent = leader && leader.progress ? `En cabeza: ${gpName(leader.u)} · ${leader.progress}/15` : 'Todos en la parrilla de salida';
+            gpBuildTrack(st, me);
+            gpTokens(me);
+            gpChips(st, me);
+            gpFocus(st, me);
+            gpLapsList(st);
+            gpStandings(me);
+            gpBoxes(st);
+            gpShopPane(st, me);
+            const dot = (id, on) => { const b = document.getElementById(id); if (!b) return; b.querySelector('.gp-dot')?.remove(); if (on) b.insertAdjacentHTML('beforeend', '<span class="gp-dot"></span>'); };
+            dot('gp-tab-boxes', st.spins > 0 || [1, 2, 3].some(l => st.progress >= l * 5 && !st.chests.includes('lap' + l)));
+            // En móvil, que el tablero arranque donde está tu ficha
+            const sc = document.getElementById('gp-scroll');
+            if (sc && sc.scrollWidth > sc.clientWidth && !sc.dataset.done && gpTrack) { sc.dataset.done = '1'; sc.scrollLeft = Math.max(0, gpPoint(gpTrack.stopL[st.progress]).x / 1000 * sc.scrollWidth - sc.clientWidth / 2); }
+        }
+        function gpSetTab(t) {
+            gpTab = t;
+            for (const k of ['race', 'boxes', 'shop']) {
+                document.getElementById('gp-pane-' + k)?.classList.toggle('hidden', k !== t);
+                document.getElementById('gp-tab-' + k)?.classList.toggle('on', k === t);
+            }
+        }
+        function gpOpenView() { renderGranPremio(); gpCheckPodium().then(() => renderGranPremio()).catch(() => {}); }
+
+        // =====================================================================
+        // MODAL Y MINIJUEGOS
+        // =====================================================================
+        function gpClearTimers() { gpTimers.forEach(t => { clearTimeout(t); clearInterval(t); }); gpTimers = []; }
+        function gpModal(kicker, title, body, wide = false) {
+            gpClearTimers();
+            let m = document.getElementById('gp-modal');
+            if (!m) {
+                m = document.createElement('div'); m.id = 'gp-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+                m.innerHTML = '<div class="gp-mbox"><div class="gp-mhead"><div><p id="gp-m-kicker"></p><h3 id="gp-m-title"></h3></div><button class="gp-mclose" aria-label="Cerrar" onclick="GP.close()">✕</button></div><div class="gp-mbody" id="gp-m-body"></div></div>';
+                m.addEventListener('click', (e) => { if (e.target === m) gpCloseModal(); });
+                document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.classList.contains('open')) gpCloseModal(); });
+                document.body.appendChild(m);
+            }
+            document.getElementById('gp-m-kicker').textContent = kicker;
+            document.getElementById('gp-m-title').textContent = title;
+            document.getElementById('gp-m-body').innerHTML = body;
+            m.querySelector('.gp-mbox').classList.toggle('wide', wide);
+            m.classList.add('open');
+        }
+        function gpCloseModal() {
+            gpClearTimers();
+            if (gpActive?.onAbort) { const f = gpActive.onAbort; gpActive = null; f(); }
+            gpActive = null;
+            document.getElementById('gp-modal')?.classList.remove('open');
+        }
+        let gpActive = null; // partida en curso: cerrar a mitad cuenta como fallo (si no, se podría repetir sin esperar)
+        function gpResult(icon, title, text, party = false) {
+            gpActive = null;
+            gpModal('Gran Premio', title, `<div class="gp-result"><div class="big">${icon}</div><p>${escapeHtml(text)}</p><button class="gp-btn gp-btn-gold" onclick="GP.close()">Seguir</button></div>`);
+            if (party) gpConfetti();
+        }
+        function gpFail(title, text, onFail) {
+            gpActive = null;
+            gpModal('Fuera de pista', title, `<div class="gp-result"><div class="big">💥</div><p>${escapeHtml(text)}</p><button class="gp-btn gp-btn-ghost" onclick="GP.close()">Cerrar</button></div>`);
+            if (onFail) onFail();
+        }
+        function gpConfetti() {
+            if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+            const box = document.createElement('div'); box.className = 'gp-confetti';
+            const cols = ['#E6C86E', '#E23B4E', '#f4f1ea', '#6cc3ff', '#3ddc84'];
+            box.innerHTML = Array.from({ length: 70 }, () => `<i style="left:${Math.random() * 100}%;background:${gpRand(cols)};animation-duration:${1.6 + Math.random() * 1.6}s;animation-delay:${Math.random() * .4}s"></i>`).join('');
+            document.body.appendChild(box);
+            setTimeout(() => box.remove(), 3600);
+        }
+        function gpPool() {
+            return characters.filter(c => c && c.name && typeof c.image === 'string' && /^https?:\/\//.test(c.image) && Number(c.kakera) > 0);
+        }
+        const gpPips = (n, on) => `<div class="gp-pips">${Array.from({ length: n }, (_, i) => `<i class="${i < on ? 'on' : ''}"></i>`).join('')}</div>`;
+        function gpTimerBar(sec, onEnd, total = sec) {
+            const bar = document.querySelector('#gp-m-body .gp-timer i'); if (!bar) return;
+            if (sec <= 0) { onEnd(); return; }
+            bar.style.transform = `scaleX(${Math.min(1, sec / total)})`;
+            bar.style.transition = `transform ${sec}s linear`;
+            requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transform = 'scaleX(0)'; }));
+            gpTimers.push(setTimeout(onEnd, sec * 1000));
+        }
+
+        // 1) ¿Más o menos kakera?
+        function gpHL(cfg) {
+            const pool = gpPool();
+            if (new Set(pool.map(c => Number(c.kakera))).size < 3) return gpResult('🫥', 'Faltan personajes', 'Hacen falta más personajes con imagen y valor en el catálogo para este minijuego.');
+            let streak = 0;
+            const used = new Set();
+            const pick = (other) => { for (let t = 0; t < 120; t++) { const c = gpRand(pool); if (used.has(c.id) || (other && (c.id === other.id || Number(c.kakera) === Number(other.kakera)))) continue; return c; } return gpRand(pool.filter(c => !other || Number(c.kakera) !== Number(other.kakera))); };
+            let left = pick(null); used.add(left.id);
+            let right = pick(left); used.add(right.id);
+            const ownerOf = (c) => gpName(users.find(u => u.id === c.ownerId));
+            const card = (c, show) => `<div class="gp-hl-card" data-id="${escapeHtml(c.id)}"><div class="ph" style="background-image:url('${escapeHtml(c.image)}')"><div class="ka ${show ? '' : 'q'}">${show ? `${Number(c.kakera).toLocaleString('es-ES')}<small> ka</small>` : '?'}</div></div>
+                <div class="meta"><b>${escapeHtml(c.nickname || c.name)}</b><span>${escapeHtml(c.series || '')} · de ${escapeHtml(ownerOf(c))}</span></div></div>`;
+            const saveBest = () => { const st = gpMyState(); if (st && streak > (st.bestHL || 0)) { st.bestHL = streak; gpSave(false); } };
+            gpActive = { onAbort: () => { saveBest(); if (cfg.onFail) cfg.onFail(); } };
+            const draw = () => {
+                gpModal(cfg.kicker || '¿Más o menos kakera?', `Racha ${streak} de ${cfg.streak}`, `${gpPips(cfg.streak, streak)}
+                    <div class="gp-hl">${card(left, true)}<span class="gp-hl-vs">vs</span>${card(right, false)}</div>
+                    <p style="text-align:center;color:rgba(244,241,234,.6);font-size:13px;margin-top:12px">¿${escapeHtml(right.nickname || right.name)} vale más o menos kakera que ${escapeHtml(left.nickname || left.name)}?</p>
+                    <div class="gp-hl-btns"><button class="gp-btn gp-btn-gold" id="gp-hl-up">▲ Vale más</button><button class="gp-btn gp-btn-ghost" id="gp-hl-down">▼ Vale menos</button></div>`);
+                gpActive = { onAbort: () => { saveBest(); if (cfg.onFail) cfg.onFail(); } };
+                const guess = (up) => {
+                    const ok = up ? Number(right.kakera) > Number(left.kakera) : Number(right.kakera) < Number(left.kakera);
+                    document.getElementById('gp-hl-up').disabled = document.getElementById('gp-hl-down').disabled = true;
+                    const cards = document.querySelectorAll('#gp-m-body .gp-hl-card');
+                    const kaEl = cards[1]?.querySelector('.ka');
+                    const target = Number(right.kakera), t0 = performance.now();
+                    const tick = (t) => { const k = Math.min(1, (t - t0) / 600); if (kaEl) { kaEl.classList.remove('q'); kaEl.innerHTML = `${Math.round(target * k).toLocaleString('es-ES')}<small> ka</small>`; } if (k < 1) requestAnimationFrame(tick); };
+                    requestAnimationFrame(tick);
+                    cards[1]?.classList.add(ok ? 'win' : 'lose');
+                    gpTimers.push(setTimeout(() => {
+                        if (!ok) { saveBest(); return gpFail(`Te quedaste en ${streak}`, `${right.nickname || right.name} vale ${target.toLocaleString('es-ES')} ka. El motor tarda 15 minutos en enfriarse.`, cfg.onFail); }
+                        streak++;
+                        if (streak >= cfg.streak) { saveBest(); gpActive = null; return cfg.onWin(); }
+                        left = right; right = pick(left); used.add(right.id); draw();
+                    }, 1000));
+                };
+                document.getElementById('gp-hl-up').onclick = () => guess(true);
+                document.getElementById('gp-hl-down').onclick = () => guess(false);
+            };
+            draw();
+        }
+
+        // 2) Adivina el personaje (foto borrosa y ampliada; las pistas la van aclarando)
+        function gpZoom(cfg) {
+            const pool = gpPool();
+            if (pool.length < 4) return gpResult('🫥', 'Faltan personajes', 'Hacen falta más personajes con imagen en el catálogo.');
+            const maxHints = cfg.hints ?? 4;
+            let wins = 0, lowMet = !cfg.lowHint;
+            const seen = new Set();
+            const names = [...new Set(characters.map(c => c.name).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+            gpActive = { onAbort: () => cfg.onFail && cfg.onFail() };
+            const round = () => {
+                let target; for (let t = 0; t < 80; t++) { target = gpRand(pool); if (!seen.has(target.id)) break; } seen.add(target.id);
+                let hints = 0;
+                const deadline = cfg.time ? Date.now() + cfg.time * 1000 : 0;
+                const owner = users.find(u => u.id === target.ownerId);
+                const all = [`Serie: ${target.series || 'desconocida'}`, `Dueño: ${gpName(owner)}`, `Vale ${Number(target.kakera).toLocaleString('es-ES')} ka`, `Empieza por «${target.name[0].toUpperCase()}» y tiene ${target.name.replace(/\s*\(.*\)/, '').length} letras`];
+                const ox = 25 + Math.random() * 50, oy = 15 + Math.random() * 40;
+                const accept = new Set([gpNorm(target.name), gpNorm(target.nickname)].filter(Boolean));
+                const draw = (keepVal = '') => {
+                    const blur = Math.max(0, (cfg.blur || 16) - hints * 4.5), scale = Math.max(1.05, 2.6 - hints * .4);
+                    gpModal(cfg.kicker || 'Adivina el personaje', `Acierto ${wins + 1} de ${cfg.wins}`, `${gpPips(cfg.wins, wins)}
+                        ${cfg.time ? '<div class="gp-timer"><i></i></div>' : ''}
+                        <div class="gp-zoom-frame"><img src="${escapeHtml(target.image)}" alt="Personaje misterioso" style="filter:blur(${blur}px) saturate(1.1);transform:scale(${scale});transform-origin:${ox}% ${oy}%"></div>
+                        <div class="gp-hints">${all.slice(0, hints).map((h, i) => `<div class="gp-hint"><b>Pista ${i + 1}</b>${escapeHtml(h)}</div>`).join('')}</div>
+                        <form class="flex gap-2" id="gp-z-form" autocomplete="off"><input class="gp-input" id="gp-z-in" list="gp-z-names" placeholder="Escribe el nombre del personaje" value="${escapeHtml(keepVal)}"><datalist id="gp-z-names">${names.map(n => `<option value="${escapeHtml(n)}">`).join('')}</datalist>
+                        <button class="gp-btn gp-btn-gold" type="submit">Probar</button></form>
+                        ${hints < Math.min(4, maxHints) ? `<button class="gp-btn gp-btn-ghost w-full mt-2" id="gp-z-hint" type="button">Pedir pista (${hints} de ${Math.min(4, maxHints)})</button>` : `<p style="font-size:11.5px;color:rgba(244,241,234,.45);margin-top:8px">${maxHints === 0 ? 'Este reto es sin pistas.' : 'No quedan pistas.'}</p>`}`);
+                    gpActive = { onAbort: () => cfg.onFail && cfg.onFail() };
+                    const inp = document.getElementById('gp-z-in'); inp?.focus();
+                    if (cfg.time) gpTimerBar((deadline - Date.now()) / 1000, () => gpFail('Se acabó el tiempo', `Era ${target.name}.`, cfg.onFail), cfg.time);
+                    document.getElementById('gp-z-hint')?.addEventListener('click', () => { hints++; draw(inp.value); });
+                    document.getElementById('gp-z-form').onsubmit = (e) => {
+                        e.preventDefault();
+                        const v = gpNorm(inp.value); if (!v) return;
+                        if (!accept.has(v)) return gpFail('No era ese', `Era ${target.name}${target.series ? ` (${target.series})` : ''}.`, cfg.onFail);
+                        if (cfg.lowHint && hints <= cfg.lowHint) lowMet = true;
+                        wins++;
+                        if (wins >= cfg.wins) {
+                            if (!lowMet) return gpFail('Casi', `Acertaste los ${cfg.wins}, pero hacía falta uno con ${cfg.lowHint} pistas o menos.`, cfg.onFail);
+                            gpActive = null; return cfg.onWin();
+                        }
+                        round();
+                    };
+                };
+                draw();
+            };
+            round();
+        }
+
+        // 3) Memory del harem: personaje ↔ dueño o ↔ serie, sin parejas repetidas
+        function gpMemory(cfg) {
+            const pool = gpShuffle(gpPool());
+            const byOwner = new Map(), bySeries = new Map();
+            for (const c of pool) {
+                if (c.ownerId && !byOwner.has(c.ownerId) && users.some(u => u.id === c.ownerId)) byOwner.set(c.ownerId, c);
+                const s = String(c.series || '').trim();
+                if (s && s !== 'Colección Mudae' && !bySeries.has(s)) bySeries.set(s, c);
+            }
+            const ownerPairs = [...byOwner.entries()].map(([uid, c]) => ({ c, kind: 'owner', key: 'o:' + uid, u: users.find(u => u.id === uid) }));
+            const seriesPairs = [...bySeries.entries()].map(([s, c]) => ({ c, kind: 'series', key: 's:' + s, s }));
+            const chosen = []; const usedChars = new Set();
+            const take = (list, n) => { for (const p of list) { if (chosen.length >= cfg.pairs || n <= 0) break; if (usedChars.has(p.c.id)) continue; chosen.push(p); usedChars.add(p.c.id); n--; } };
+            if (cfg.mode === 'owner') { take(ownerPairs, cfg.pairs); take(seriesPairs, cfg.pairs); }
+            else { take(ownerPairs, Math.ceil(cfg.pairs / 2)); take(seriesPairs, cfg.pairs); take(ownerPairs, cfg.pairs); }
+            if (chosen.length < cfg.pairs) return gpResult('🫥', 'Faltan personajes', `Hacen falta ${cfg.pairs} parejas distintas (dueños o series) con imagen.`);
+            const cards = gpShuffle(chosen.flatMap((p, i) => [
+                { pair: i, html: `<img src="${escapeHtml(p.c.image)}" alt=""><b>${escapeHtml(p.c.nickname || p.c.name)}</b>` },
+                { pair: i, html: p.kind === 'owner'
+                    ? `<span class="lbl">Dueño</span><img class="who-av" src="${gpAvatar(p.u)}" ${gpFallbackAttr(p.u)} alt=""><span class="who">${escapeHtml(gpName(p.u))}</span>`
+                    : `<span class="lbl">Serie</span><span class="who">${escapeHtml(p.s)}</span>` }
+            ]));
+            const cols = cards.length <= 8 ? 4 : cards.length <= 12 ? 6 : 8;
+            let open = [], matched = new Set(), mistakes = 0, lock = false, ended = false;
+            gpModal(cfg.kicker || 'Memory del harem', `${cfg.pairs} parejas`, `
+                <div class="flex justify-between gp-mono" style="font-size:12px;color:rgba(244,241,234,.65);margin-bottom:8px"><span id="gp-m-left">${cfg.pairs} por encontrar</span><span id="gp-m-err">Fallos 0 de ${cfg.mistakes >= 99 ? '∞' : cfg.mistakes}</span></div>
+                <div class="gp-timer"><i></i></div>
+                <div class="gp-mem" id="gp-mem" style="--cols:${cols}">${cards.map((c, i) => `<button class="gp-card" data-i="${i}" aria-label="Carta ${i + 1}"><span class="in"><span class="b"></span><span class="f">${c.html}</span></span></button>`).join('')}</div>`, cols > 4);
+            gpActive = { onAbort: () => { ended = true; cfg.onFail && cfg.onFail(); } };
+            const end = (fn) => { if (ended) return; ended = true; fn(); };
+            gpTimerBar(cfg.time || 60, () => end(() => gpFail('Se acabó el tiempo', `Encontraste ${matched.size} de ${cfg.pairs} parejas.`, cfg.onFail)));
+            const grid = document.getElementById('gp-mem');
+            grid.addEventListener('click', (e) => {
+                const el = e.target.closest('.gp-card'); if (!el || lock || ended) return;
+                const i = Number(el.dataset.i);
+                if (open.includes(i) || matched.has(cards[i].pair)) return;
+                el.classList.add('up'); open.push(i);
+                if (open.length < 2) return;
+                const [a, b] = open; const ea = grid.children[a], eb = grid.children[b];
+                if (cards[a].pair === cards[b].pair) {
+                    matched.add(cards[a].pair); ea.classList.add('ok'); eb.classList.add('ok'); open = [];
+                    document.getElementById('gp-m-left').textContent = cfg.pairs - matched.size ? `${cfg.pairs - matched.size} por encontrar` : '¡Todas!';
+                    if (matched.size === cfg.pairs) end(() => { gpActive = null; gpTimers.push(setTimeout(() => cfg.onWin(), 450)); });
+                } else {
+                    mistakes++; lock = true; ea.classList.add('bad'); eb.classList.add('bad');
+                    document.getElementById('gp-m-err').textContent = `Fallos ${mistakes} de ${cfg.mistakes >= 99 ? '∞' : cfg.mistakes}`;
+                    gpTimers.push(setTimeout(() => {
+                        ea.classList.remove('up', 'bad'); eb.classList.remove('up', 'bad'); open = []; lock = false;
+                        if (mistakes > cfg.mistakes) end(() => gpFail('Demasiados fallos', `Te pasaste de ${cfg.mistakes} fallos.`, cfg.onFail));
+                    }, 750));
+                }
+            });
+        }
+
+        // 4) Gran final: las tres pruebas seguidas; un fallo y vuelta a empezar (tras enfriar)
+        function gpTriathlon(onWin) {
+            const fail = () => gpFailCooldown('tri');
+            const step3 = () => gpMemory({ pairs: 8, mode: 'mix', time: 120, mistakes: 4, kicker: 'Gran final · 3 de 3', onWin, onFail: fail });
+            const step2 = () => gpZoom({ wins: 1, hints: 4, blur: 16, kicker: 'Gran final · 2 de 3', onWin: () => gpResultStep('Zoom superado', 'Última prueba: Memory de 8 parejas.', step3), onFail: fail });
+            gpHL({ streak: 3, kicker: 'Gran final · 1 de 3', onWin: () => gpResultStep('Racha superada', 'Ahora, un Zoom.', step2), onFail: fail });
+        }
+        function gpResultStep(title, text, next) {
+            gpModal('Gran final', title, `<div class="gp-result"><div class="big">✅</div><p>${escapeHtml(text)}</p><button class="gp-btn gp-btn-go" id="gp-next">Siguiente prueba</button></div>`);
+            gpActive = { onAbort: () => gpFailCooldown('tri') };
+            document.getElementById('gp-next').onclick = () => { gpActive = null; next(); };
+        }
+
+        setInterval(() => { if (!document.getElementById('gp-modal')?.classList.contains('open')) renderGranPremio(); }, 30000);
+
+        window.GP = {
+            tab: gpSetTab, play: gpPlay, claim: gpClaimAuto, turbo: gpTurbo, extra: gpPlayExtra,
+            chest: gpOpenChest, spin: gpSpin, buy: gpBuy, neutral: gpNeutralTitle, close: gpCloseModal
+        };
+
         let activeModalCharId = null;
         let parsedDiscordCharacters = [];
         let isAutoDeduplicating = false;
@@ -2545,6 +3764,10 @@
         // =====================================================================
         const GACHA_SKINS = [
             { id: 'default', name: 'Papel Editorial Clásico', franchise: 'Clásico', rarity: 'Gratis', free: true, bodyClass: '', previewBg: 'linear-gradient(135deg, #F7F5F0, #E7E2D6)', desc: 'El diseño original de revista impresa de MUDAE MAG (gratis).' },
+            { id: 'gp-checkered', name: 'Bandera a Cuadros', franchise: 'Gran Premio', rarity: 'Exclusivo', exclusive: true, bodyClass: '', previewBg: 'repeating-conic-gradient(#f4f1ea 0 25%, #121216 0 50%) 0 0 / 22px 22px', desc: 'Exclusivo del Gran Premio: se canjea en la Tienda de sellos.' },
+            { id: 'gp-paddock-gold', name: 'Paddock de Oro', franchise: 'Gran Premio', rarity: 'Exclusivo', exclusive: true, bodyClass: '', previewBg: 'linear-gradient(135deg, #17120a, #8a6a16, #E6C86E)', desc: 'Exclusivo del Gran Premio: se canjea en la Tienda de sellos.' },
+            { id: 'gp-pitstop', name: 'Noche de Pit-Stop', franchise: 'Gran Premio', rarity: 'Exclusivo', exclusive: true, bodyClass: '', previewBg: 'linear-gradient(135deg, #0b1020, #1f5f8b, #ff5a6e)', desc: 'Exclusivo del Gran Premio: se canjea en la Tienda de sellos.' },
+            { id: 'gp-legend', name: 'Leyenda del Circuito', franchise: 'Gran Premio', rarity: 'Exclusivo', exclusive: true, bodyClass: '', previewBg: 'linear-gradient(135deg, #0e0b14, #6b2fa0, #f5d76e)', desc: 'Secreto: termina el Gran Premio 4 semanas seguidas.' },
             { id: 'obsidian-free', name: 'Obsidiana Pura (Negro)', franchise: 'Clásico', rarity: 'Gratis', free: true, bodyClass: 'skin-obsidian-free', previewBg: 'linear-gradient(135deg, #050507, #18181B)', desc: 'Fondo negro profundo gratuito para lectura nocturna sin gastar fichas.' },
             { id: 'fate-ubw', name: 'Fate • Unlimited Blade Works', franchise: 'Fate', rarity: 'Mítico', bodyClass: 'skin-fate-ubw', previewBg: 'linear-gradient(135deg, #16090C, #DC2626, #F97316)', desc: 'Colina de espadas carmesí y atardecer de Archer EMIYA.' },
             { id: 'fate-chaldea', name: 'Fate/Grand Order • Chaldea', franchise: 'Fate', rarity: 'Legendario', bodyClass: 'skin-fate-chaldea', previewBg: 'linear-gradient(135deg, #071324, #0284C7, #38BDF8)', desc: 'Observatorio astral de Chaldea y invocación de Servants.' },
@@ -2795,7 +4018,9 @@
                     unlocked: Array.isArray(me.gachaState.unlocked) && me.gachaState.unlocked.length ? me.gachaState.unlocked : ['default'],
                     equipped: me.gachaState.equipped || 'default',
                     pullsDone: Number(me.gachaState.pullsDone) || 0,
-                    shards: Number(me.gachaState.shards) || 0
+                    shards: Number(me.gachaState.shards) || 0,
+                    bonusTokens: Number(me.gachaState.bonusTokens) || 0,
+                    vouchers: { ...(me.gachaState.vouchers || {}) }
                 };
             }
             try {
@@ -2807,12 +4032,14 @@
                             unlocked: Array.isArray(parsed.unlocked) && parsed.unlocked.length ? parsed.unlocked : ['default'],
                             equipped: parsed.equipped || 'default',
                             pullsDone: Number(parsed.pullsDone) || 0,
-                            shards: Number(parsed.shards) || 0
+                            shards: Number(parsed.shards) || 0,
+                            bonusTokens: Number(parsed.bonusTokens) || 0,
+                            vouchers: { ...(parsed.vouchers || {}) }
                         };
                     }
                 }
             } catch (e) {}
-            return { unlocked: ['default'], equipped: 'default', pullsDone: 0, shards: 0 };
+            return { unlocked: ['default'], equipped: 'default', pullsDone: 0, shards: 0, bonusTokens: 0, vouchers: {} };
         }
 
         async function saveGachaState(state) {
@@ -2822,7 +4049,7 @@
             } catch (e) {}
             const me = getCurrentUser();
             if (me) {
-                me.gachaState = { unlocked: state.unlocked.filter(id => !FREE_SKIN_IDS.includes(id)), equipped: state.equipped, pullsDone: state.pullsDone, shards: state.shards };
+                me.gachaState = { unlocked: state.unlocked.filter(id => !FREE_SKIN_IDS.includes(id)), equipped: state.equipped, pullsDone: state.pullsDone, shards: state.shards, bonusTokens: Number(state.bonusTokens) || 0, vouchers: state.vouchers || {} };
                 state = me.gachaState;
                 try {
                     await updateDoc(getUserDocRef(me.id), { gachaState: state });
@@ -2840,7 +4067,7 @@
             const fromClaims = Math.floor(claimsCount / ROLLS_PER_GACHA_TICKET);
             const fromKakera = Math.floor(totalKakera / KAKERA_PER_GACHA_TICKET);
             const fromShards = Math.floor((state.shards || 0) / 4);
-            const earned = fromClaims + fromKakera + fromShards;
+            const earned = fromClaims + fromKakera + fromShards + (Number(state.bonusTokens) || 0); // + fichas bonus del Gran Premio
             const availableTokens = me ? Math.max(0, earned - (state.pullsDone || 0)) : 0;
             const intoClaims = claimsCount % ROLLS_PER_GACHA_TICKET;
             const intoKakera = totalKakera % KAKERA_PER_GACHA_TICKET;
@@ -2891,11 +4118,14 @@
             showToast(`Fondo "${skin?.name || 'Clásico'}" equipado en toda la web.`, 'gold');
         }
 
-        function rollWeightedGachaSkin(state) {
-            const locked = GACHA_SKINS.filter(s => !s.free && !state.unlocked.includes(s.id));
-            const pool = (locked.length > 0 && Math.random() < 0.68)
-                ? locked
-                : GACHA_SKINS.filter(s => !s.free);
+        // mode (vales del Gran Premio): antiDup = solo fondos que no tienes · epicPlus = sin Raros · mythicPlus = Legendario o Mítico
+        function rollWeightedGachaSkin(state, mode = null) {
+            const machine = GACHA_SKINS.filter(s => !s.free && !s.exclusive);
+            let locked = machine.filter(s => !state.unlocked.includes(s.id));
+            let pool = mode === 'antiDup' && locked.length ? locked
+                : (locked.length > 0 && Math.random() < 0.68) ? locked : machine;
+            if (mode === 'epicPlus') { const p = pool.filter(s => s.rarity !== 'Raro'); pool = p.length ? p : machine.filter(s => s.rarity !== 'Raro'); }
+            if (mode === 'mythicPlus') { const p = pool.filter(s => ['Legendario', 'Mítico'].includes(s.rarity)); pool = p.length ? p : machine.filter(s => ['Legendario', 'Mítico'].includes(s.rarity)); }
 
             const weights = { 'Raro': 45, 'Épico': 32, 'Legendario': 17, 'Mítico': 6 };
             const weightedPool = pool.map(s => ({ skin: s, w: weights[s.rarity] || 25 }));
@@ -2920,7 +4150,12 @@
             const prevEquipped = state.equipped;
             state.pullsDone += 1;
 
-            const wonSkin = rollWeightedGachaSkin(state);
+            // Si tienes vales del Gran Premio, se usa el mejor en esta tirada
+            const vouchers = { ...(state.vouchers || {}) };
+            const mode = ['mythicPlus', 'epicPlus', 'antiDup'].find(k => (vouchers[k] || 0) > 0) || null;
+            if (mode) { vouchers[mode] -= 1; state.vouchers = vouchers; }
+            const wonSkin = rollWeightedGachaSkin(state, mode);
+            gpRecord('gacha');
             let isDuplicate = false;
 
             if (state.unlocked.includes(wonSkin.id)) {
@@ -3050,6 +4285,14 @@
             const unlockedCounterEl = document.getElementById('gacha-unlocked-counter');
             const rankTitleEl = document.getElementById('gacha-rank-title');
             const pullBtn = document.getElementById('gacha-pull-btn');
+            const vEl = document.getElementById('gacha-vouchers');
+            if (vEl) {
+                const v = prog.state.vouchers || {};
+                const names = { mythicPlus: 'Cápsula Mítica', epicPlus: 'Cápsula Épica+', antiDup: 'Vale anti-repetido' };
+                const list = Object.keys(names).filter(k => (v[k] || 0) > 0).map(k => `${names[k]}${v[k] > 1 ? ' ×' + v[k] : ''}`);
+                vEl.classList.toggle('hidden', !list.length);
+                vEl.textContent = list.length ? `🎟 Vales del Gran Premio: ${list.join(' · ')} (se usa el mejor en tu próxima tirada)` : '';
+            }
             const skinsGrid = document.getElementById('gacha-skins-grid');
             const franchiseSel = document.getElementById('gacha-franchise-filter');
             const franchiseFilter = franchiseSel?.value || 'ALL';
@@ -3809,6 +5052,7 @@
             if (activeTab === 'shop') renderShopView();
             if (activeTab === 'gachapon') renderGachaponView();
             else { const nb = document.getElementById('gacha-nav-badge'); if (nb) nb.textContent = String(calculateIncrementalGachaProgress().availableTokens); }
+            renderGranPremio();
             refreshIcons();
         }
 
@@ -4126,14 +5370,14 @@
         const MOTE_MAX = 32;
         const charTitle = (c) => (c && c.nickname ? c.nickname : c?.name) || '';
         const charTitleHtml = (c) => c && c.nickname
-            ? `<span class="char-mote" title="Mote de ${escapeHtml(c.name)}">${escapeHtml(c.nickname)}</span>`
+            ? `<span class="char-mote ${gpGoldMote(c.ownerId) ? 'mote-gold' : ''}" title="Mote de ${escapeHtml(c.name)}">${escapeHtml(c.nickname)}</span>`
             : escapeHtml(c?.name || '');
 
         // ---- Chinchetas: el orden se guarda en el usuario (pinnedCharIds, máx. 6) ----
         const MAX_PINS = 6;
         function getPinnedIds(user) {
             if (!user || !Array.isArray(user.pinnedCharIds)) return [];
-            return user.pinnedCharIds.filter(id => characters.some(c => c.id === id && c.ownerId === user.id)).slice(0, MAX_PINS);
+            return user.pinnedCharIds.filter(id => characters.some(c => c.id === id && c.ownerId === user.id)).slice(0, gpMaxPins(user));
         }
         // Las fichas se deslizan a su nuevo sitio (técnica FLIP)
         function animateCatalogReorder(change) {
@@ -4158,9 +5402,9 @@
             const current = getPinnedIds(me);
             const wasPinned = current.includes(charId);
             const btnBefore = document.querySelector(`[data-pin="${CSS.escape(charId)}"]`);
-            if (!wasPinned && current.length >= MAX_PINS) {
+            if (!wasPinned && current.length >= gpMaxPins(me)) {
                 btnBefore?.classList.remove('pin-shake'); void btnBefore?.offsetWidth; btnBefore?.classList.add('pin-shake');
-                showToast(`Ya tienes ${MAX_PINS} fijados. Quita una chincheta primero.`, 'crimson');
+                showToast(`Ya tienes ${gpMaxPins(me)} fijados. Quita una chincheta primero.`, 'crimson');
                 return;
             }
             const next = wasPinned ? current.filter(id => id !== charId) : [...current, charId];
@@ -4178,7 +5422,7 @@
                 btnBefore.classList.add('pin-lift');
                 setTimeout(apply, 300);
             } else apply();
-            showToast(wasPinned ? `${char.name} ya no está fijado.` : `📌 ${char.name} fijado arriba (${next.length}/${MAX_PINS}).`, 'gold');
+            showToast(wasPinned ? `${char.name} ya no está fijado.` : `📌 ${char.name} fijado arriba (${next.length}/${gpMaxPins(me)}).`, 'gold');
             try {
                 await updateDoc(getUserDocRef(me.id), { pinnedCharIds: next });
             } catch (err) {
@@ -4278,7 +5522,7 @@
                 const imgSrc = char.image || fallback;
 
                 return `
-                    <article data-char="${escapeHtml(char.id)}" onclick="openCharacterModal('${escapeHtml(char.id)}')" class="magazine-card bg-white rounded-xl border border-neutral-200 overflow-hidden cursor-pointer flex flex-col shadow-sm ${pinned ? 'is-pinned-card' : ''}">
+                    <article data-char="${escapeHtml(char.id)}" onclick="openCharacterModal('${escapeHtml(char.id)}')" class="magazine-card bg-white rounded-xl border border-neutral-200 overflow-hidden cursor-pointer flex flex-col shadow-sm ${pinned ? 'is-pinned-card ' + gpFrameClass(owner) : ''}">
                         <div class="relative aspect-[3/4] bg-neutral-900 overflow-hidden">
                             ${pinHtml}
                             <img src="${escapeHtml(imgSrc)}" onerror="this.onerror=null;this.src='${fallback}'" alt="${escapeHtml(char.name)}" class="card-zoom-img w-full h-full object-cover">
@@ -5189,7 +6433,7 @@
             if (!char) return;
             const likes = new Set(char.likes || []);
             if (likes.has(currentUser.id)) likes.delete(currentUser.id);
-            else likes.add(currentUser.id);
+            else { likes.add(currentUser.id); if (char.ownerId !== currentUser.id) gpRecord('like', char.id); }
 
             const updatedLikes = Array.from(likes);
             char.likes = updatedLikes;
@@ -5270,6 +6514,7 @@
                 if (noteEl) noteEl.value = '';
                 renderShowoffBox(char);
                 showToast(`Se lo has ofrecido a ${displayNamePlain(target)}. Te avisaremos si le interesa.`, 'gold');
+                gpRecord('vitrina');
             } catch (err) {
                 console.error('Error ofreciendo personaje:', err);
                 showToast('No se pudo enviar. Vuelve a intentarlo.', 'crimson');
@@ -5318,6 +6563,7 @@
             showToast(next ? `Ahora ${char.name} se llama «${next}» en tu colección.` : `${char.name} vuelve a su nombre.`, 'gold');
             try {
                 await updateDoc(getCharDocRef(char.id), { nickname: next, updatedAt: Date.now() });
+                if (next) gpRecord('mote');
             } catch (err) {
                 console.error('Error guardando mote:', err);
                 char.nickname = prev; renderMoteHeader(char); renderCatalog();
@@ -5340,6 +6586,7 @@
             renderSidebar();
             renderTradesView();
             showToast(next ? `${char.name} está en tu vitrina.` : `${char.name} ya no está en la vitrina.`, 'gold');
+            if (next) gpRecord('vitrina');
             await updateDoc(getCharDocRef(char.id), { tradeable: next, openToOffers: next, updatedAt: Date.now() }).catch(console.error);
         }
 
@@ -5362,6 +6609,7 @@
             charDetails.set(char.id, { ...(charDetails.get(char.id) || {}), comments: char.comments });
             input.value = '';
             renderModalComments(char);
+            gpRecord('comment');
 
             await updateDoc(getCharDocRef(char.id), { comments: char.comments, updatedAt: Date.now() }).catch(console.error);
         }
@@ -5510,6 +6758,7 @@
             closeModal('character-detail-modal');
             renderTradesView();
             showToast('¡Oferta de intercambio enviada!', 'gold');
+            gpRecord('vitrina');
 
             try {
                 await setDoc(getOfferDocRef(offerId), offer);
@@ -5653,6 +6902,7 @@
                 await setDoc(getInterestDocRef(id), data);
                 await createNotification(char.ownerId, 'interest_received', 'Nuevo interés en tu personaje', `${currentUser.username} está interesado en ${char.name}. Elige qué aceptarías a cambio.`, { tab: 'trades', interestId: id });
                 showToast(`Interés enviado. ${users.find(u => u.id === char.ownerId)?.username || 'El dueño'} recibirá un aviso.`, 'gold');
+                gpRecord('vitrina');
             } catch (err) {
                 console.error('Error registrando interés:', err);
                 interests = interests.filter(i => i.id !== id);
@@ -6620,8 +7870,8 @@
         // MODO OSCURO (se guarda en este navegador)
         // =====================================================================
         // ---- Modo de color: Original (como se diseñó) ↔ su versión contraria (oscura si el fondo es claro, clara si es oscuro) ----
-        const DARK_SKINS = new Set(["black-clover-5leaf", "edgerunners", "elden-erdtree", "fate-chaldea", "fate-ubw", "fma-crimson", "frieren-mana", "gta-vice", "guilty-gear", "img-bc-antimagia", "img-bc-gran-marcha", "img-bc-reino-trebol", "img-bc-union-demoniaca", "img-elden-arbol", "img-fate-colina", "img-fate-rey", "img-fma-transmutacion", "img-fma-vinetas", "img-fr-bosque", "img-fr-camino", "img-gato-juzgon", "img-gg-duelo", "img-gta-vice", "img-jjk-expansion", "img-jjk-gojo", "img-ky-atardecer", "img-ky-batalla-llamas", "img-p3-aigis", "img-p3-hora-oscura", "img-p4-equipo", "img-p5-corazones", "img-p5-start", "img-pk-greninja", "img-sl-despertar", "img-sl-monarca", "img-varios-dragon", "img-varios-mar", "img-varios-nubes", "img-ve-atardecer", "img-zelda-calamidad", "img-zelda-majora", "img-zelda-rumbo", "jjk-shrine", "jjk-void", "kimetsu-infinity", "kimetsu-sun", "obsidian-free", "persona-3", "persona-5", "pokemon-umbreon", "solo-shadow", "solo-system", "star-rail"]);
-        const FIXED_SKINS = new Set(["black-clover-5leaf", "edgerunners", "elden-erdtree", "fate-ubw", "fma-crimson", "guilty-gear", "img-bc-reino-trebol", "img-fate-colina", "img-fma-vinetas", "img-gg-duelo", "img-gta-vice", "img-jjk-expansion", "img-jjk-gojo", "img-ky-batalla-llamas", "img-p3-aigis", "img-p4-equipo", "img-p5-corazones", "img-p5-start", "img-sl-despertar", "jjk-shrine", "kimetsu-sun", "obsidian-free", "persona-5", "pokemon-umbreon"]); // oscuros de rojo/amarillo: siempre como están
+        const DARK_SKINS = new Set(["gp-checkered", "gp-paddock-gold", "gp-pitstop", "gp-legend", "black-clover-5leaf", "edgerunners", "elden-erdtree", "fate-chaldea", "fate-ubw", "fma-crimson", "frieren-mana", "gta-vice", "guilty-gear", "img-bc-antimagia", "img-bc-gran-marcha", "img-bc-reino-trebol", "img-bc-union-demoniaca", "img-elden-arbol", "img-fate-colina", "img-fate-rey", "img-fma-transmutacion", "img-fma-vinetas", "img-fr-bosque", "img-fr-camino", "img-gato-juzgon", "img-gg-duelo", "img-gta-vice", "img-jjk-expansion", "img-jjk-gojo", "img-ky-atardecer", "img-ky-batalla-llamas", "img-p3-aigis", "img-p3-hora-oscura", "img-p4-equipo", "img-p5-corazones", "img-p5-start", "img-pk-greninja", "img-sl-despertar", "img-sl-monarca", "img-varios-dragon", "img-varios-mar", "img-varios-nubes", "img-ve-atardecer", "img-zelda-calamidad", "img-zelda-majora", "img-zelda-rumbo", "jjk-shrine", "jjk-void", "kimetsu-infinity", "kimetsu-sun", "obsidian-free", "persona-3", "persona-5", "pokemon-umbreon", "solo-shadow", "solo-system", "star-rail"]);
+        const FIXED_SKINS = new Set(["gp-checkered", "gp-paddock-gold", "gp-pitstop", "gp-legend", "black-clover-5leaf", "edgerunners", "elden-erdtree", "fate-ubw", "fma-crimson", "guilty-gear", "img-bc-reino-trebol", "img-fate-colina", "img-fma-vinetas", "img-gg-duelo", "img-gta-vice", "img-jjk-expansion", "img-jjk-gojo", "img-ky-batalla-llamas", "img-p3-aigis", "img-p4-equipo", "img-p5-corazones", "img-p5-start", "img-sl-despertar", "jjk-shrine", "kimetsu-sun", "obsidian-free", "persona-5", "pokemon-umbreon"]); // oscuros de rojo/amarillo: siempre como están
         function getThemePref() {
             const me = getCurrentUser();
             if (me && ['original', 'dark', 'light'].includes(me.themePref)) return me.themePref;
@@ -7269,7 +8519,7 @@
             activeTab = tab;
             if (tab === 'trades') subscribeHistory();
             if (tab === 'wishlist') subscribeCharInfo();
-            ['catalog', 'trades', 'wishlist', 'ranking', 'shop', 'gachapon'].forEach(t => {
+            ['catalog', 'trades', 'wishlist', 'ranking', 'shop', 'gachapon', 'granpremio'].forEach(t => {
                 const viewEl = document.getElementById(`view-${t}`);
                 const btnEl = document.getElementById(`tab-btn-${t}`);
                 if (t === tab) {
@@ -7285,6 +8535,7 @@
             document.getElementById('filter-bar-section')?.classList.toggle('hidden', tab !== 'catalog');
             if (tab === 'shop') renderShopView();
             if (tab === 'gachapon') renderGachaponView();
+            if (tab === 'granpremio') gpOpenView();
             refreshIcons();
         }
 
