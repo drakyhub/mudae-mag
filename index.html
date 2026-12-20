@@ -243,7 +243,32 @@
         html body[data-skin] .bg-white, html body[data-skin] .bg-paper, html body[data-skin] [class*="border-neutral-"] { border-color: var(--sk-line) !important; }
         html body[data-skin] .text-ink, html body[data-skin] .text-neutral-800, html body[data-skin] .text-neutral-900 { color: var(--sk-ink) !important; }
         html body[data-skin] .text-neutral-400, html body[data-skin] .text-neutral-500, html body[data-skin] .text-neutral-600, html body[data-skin] .text-neutral-700 { color: var(--sk-muted) !important; }
-        html body[data-skin] .text-gold, html body[data-skin] .text-goldLight { color: var(--sk-accent) !important; }
+        html body[data-skin] .text-gold, html body[data-skin] .text-goldLight { color: var(--sk-accent-text, var(--sk-accent)) !important; }
+        /* Sobre las zonas que siempre son oscuras (barra superior, portada, vitrina): el acento en su versión clara */
+        html body[data-skin] :is(.bg-ink, .bg-neutral-900, .bg-neutral-950, .bg-black, #cover-story-section) :is(.text-gold, .text-goldLight),
+        html body[data-skin] :is(.bg-ink, .bg-neutral-900, .bg-neutral-950, .bg-black):is(.text-gold, .text-goldLight) { color: color-mix(in srgb, var(--sk-accent) 45%, #fff) !important; }
+        /* Acento demasiado claro para leerse sobre fondo claro (Persona 4): versión oscura solo para texto */
+        [data-skin="persona-4"] { --sk-accent-text: #8a6d00; }
+        html.theme-dark [data-skin] { --sk-accent-text: var(--sk-accent); }
+        /* Cajas de color pastel (bolsa, tu tarjeta, avisos…): se tiñen sobre la superficie del tema y su texto se aclara u oscurece con él */
+        html body[data-skin] .bg-amber-50, html body[data-skin] .bg-amber-50\/80 { background-color: color-mix(in srgb, #f59e0b 14%, var(--sk-surface)) !important; }
+        html body[data-skin] .bg-amber-100 { background-color: color-mix(in srgb, #f59e0b 22%, var(--sk-surface)) !important; }
+        html body[data-skin] .text-amber-600, html body[data-skin] .text-amber-700, html body[data-skin] .text-amber-800, html body[data-skin] .text-amber-900, html body[data-skin] .text-amber-950 { color: color-mix(in srgb, #f59e0b 58%, var(--sk-ink)) !important; }
+        html body[data-skin] .bg-emerald-50, html body[data-skin] .bg-emerald-50\/80 { background-color: color-mix(in srgb, #10b981 14%, var(--sk-surface)) !important; }
+        html body[data-skin] .bg-emerald-100 { background-color: color-mix(in srgb, #10b981 22%, var(--sk-surface)) !important; }
+        html body[data-skin] .text-emerald-600, html body[data-skin] .text-emerald-700, html body[data-skin] .text-emerald-800, html body[data-skin] .text-emerald-900, html body[data-skin] .text-emerald-950 { color: color-mix(in srgb, #10b981 58%, var(--sk-ink)) !important; }
+        html body[data-skin] .bg-sky-50, html body[data-skin] .bg-sky-50\/80 { background-color: color-mix(in srgb, #0ea5e9 14%, var(--sk-surface)) !important; }
+        html body[data-skin] .bg-sky-100 { background-color: color-mix(in srgb, #0ea5e9 22%, var(--sk-surface)) !important; }
+        html body[data-skin] .text-sky-600, html body[data-skin] .text-sky-700, html body[data-skin] .text-sky-800, html body[data-skin] .text-sky-900, html body[data-skin] .text-sky-950 { color: color-mix(in srgb, #0ea5e9 58%, var(--sk-ink)) !important; }
+        html body[data-skin] .bg-red-50, html body[data-skin] .bg-red-50\/80 { background-color: color-mix(in srgb, #ef4444 14%, var(--sk-surface)) !important; }
+        html body[data-skin] .bg-red-100 { background-color: color-mix(in srgb, #ef4444 22%, var(--sk-surface)) !important; }
+        html body[data-skin] .text-red-600, html body[data-skin] .text-red-700, html body[data-skin] .text-red-800, html body[data-skin] .text-red-900, html body[data-skin] .text-red-950 { color: color-mix(in srgb, #ef4444 58%, var(--sk-ink)) !important; }
+        html body[data-skin] .bg-indigo-50, html body[data-skin] .bg-indigo-50\/80 { background-color: color-mix(in srgb, #6366f1 14%, var(--sk-surface)) !important; }
+        html body[data-skin] .bg-indigo-100 { background-color: color-mix(in srgb, #6366f1 22%, var(--sk-surface)) !important; }
+        html body[data-skin] .text-indigo-600, html body[data-skin] .text-indigo-700, html body[data-skin] .text-indigo-800, html body[data-skin] .text-indigo-900, html body[data-skin] .text-indigo-950 { color: color-mix(in srgb, #6366f1 58%, var(--sk-ink)) !important; }
+        html body[data-skin] .bg-purple-50, html body[data-skin] .bg-purple-50\/80 { background-color: color-mix(in srgb, #a855f7 14%, var(--sk-surface)) !important; }
+        html body[data-skin] .bg-purple-100 { background-color: color-mix(in srgb, #a855f7 22%, var(--sk-surface)) !important; }
+        html body[data-skin] .text-purple-600, html body[data-skin] .text-purple-700, html body[data-skin] .text-purple-800, html body[data-skin] .text-purple-900, html body[data-skin] .text-purple-950 { color: color-mix(in srgb, #a855f7 58%, var(--sk-ink)) !important; }
         html body[data-skin] .bg-gold, html body[data-skin] .bg-goldLight { background-color: var(--sk-accent) !important; color: var(--sk-on-accent) !important; }
         html body[data-skin] .border-gold, html body[data-skin] [class*="border-gold\/"] { border-color: var(--sk-accent) !important; }
         html body[data-skin] .bg-ink { background-color: var(--sk-deep) !important; }
@@ -7073,7 +7098,7 @@
                                         ${skin.kind === 'img' ? '🖼 ' : ''}${escapeHtml(skin.franchise)}
                                     </span>
                                     ${isEquipped ? '<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-gold text-ink border border-ink font-mono text-[10px] font-black uppercase">ACTIVO</span>' : ''}
-                                    ${!isUnlocked ? `<span class="absolute inset-0 ${skin.kind === 'img' ? '' : 'bg-black/60 backdrop-blur-[1px]'} flex items-center justify-center text-white font-mono text-xs font-bold uppercase tracking-wider">🔒 Bloqueado</span>` : ''}
+                                    ${!isUnlocked ? `<span class="absolute inset-0 ${skin.kind === 'img' ? '' : 'bg-black/60 backdrop-blur-[1px]'} flex items-center justify-center text-white font-mono text-xs font-bold uppercase tracking-wider"><span class="px-2 py-1 rounded-md" style="background:rgba(0,0,0,.72);color:#fff">🔒 Bloqueado</span></span>` : ''}
                                 </div>
                                 <div class="p-4">
                                     <h5 class="font-serif text-base font-bold text-ink">${escapeHtml(skin.name)}</h5>
