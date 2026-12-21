@@ -2128,6 +2128,14 @@
 .ar-relic-card:hover { transform: translateY(-2px); }
 .ar-relics-row.all { grid-template-columns: repeat(3, 1fr); }
 .ar-filter { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.ar-coll-tools { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, .8fr); gap: 8px; margin-bottom: 10px; align-items: center; }
+.ar-coll-tools input[type=search], .ar-coll-tools select { width: 100%; border: 2px solid var(--ar-ink); border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 700; background: #fff; color: var(--ar-ink); }
+.ar-coll-tools input[type=search]:focus, .ar-coll-tools select:focus { outline: 3px solid var(--ar-gold-bright); outline-offset: 1px; }
+.ar-coll-hide { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--ar-ink-soft); cursor: pointer; }
+#ar-coll-rarity button { font-size: 10.5px; }
+.ar-coll-count { grid-column: 1 / -1; font-family: var(--ar-font-mono); font-size: 11px; color: var(--ar-ink-soft); margin: 0 0 2px; }
+.ar-coll-reset { border: none; background: none; color: var(--ar-crimson); font-weight: 800; text-decoration: underline; cursor: pointer; font-size: 11px; padding: 0; }
+@media (max-width: 640px) { .ar-coll-tools { grid-template-columns: 1fr 1fr; } .ar-coll-tools input[type=search] { grid-column: 1 / -1; } }
 .ar-filter button { border: 1.5px solid var(--ar-ink); background: var(--ar-paper-alt); border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 800; cursor: pointer; }
 .ar-filter button.on { background: var(--ar-ink); color: var(--ar-gold-bright); }
 .ar-deck-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
@@ -2135,7 +2143,7 @@
 
 /* Cartas y mejoras */
 .ar-cards-layout { display: grid; grid-template-columns: 320px 1fr; gap: 16px; align-items: start; }
-.ar-up-box { position: sticky; top: 90px; }
+.ar-up-box { position: sticky; top: 90px; max-height: calc(100vh - 110px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .ar-up-box .ar-card { max-width: 190px; margin: 0 auto 12px; }
 .ar-up-line { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; padding: 6px 0; border-bottom: 1px dashed var(--ar-border); }
 .ar-up-line b { font-family: var(--ar-font-mono); }
@@ -5693,6 +5701,9 @@
 
         // ---------- Mazo ----------
         let arDraft = null, arPicked = -1, arCollType = 'all';
+        // Filtros de la colección del constructor de mazo
+        let arCollQ = '', arCollSeries = '', arCollRarity = 'all', arCollSort = 'ka', arCollHide = false, arCollTimer = null;
+        const AR_SORTS = [['ka', 'Más kakera'], ['cost', 'Coste (PC)'], ['lv', 'Nivel'], ['atk', 'Más ATQ'], ['hp', 'Más vida'], ['name', 'Nombre A-Z']];
         function arRenderDeck() {
             const st = arMyState(); if (!st) return;
             if (!arDraft) arDraft = Array.from({ length: 9 }, (_, i) => st.deckIds[i] || null);
@@ -5722,14 +5733,52 @@
             document.getElementById('ar-deck-errors').style.color = v.ok ? '#15803d' : '';
             document.getElementById('ar-save-deck').disabled = !v.ok;
             document.getElementById('ar-relics').innerHTML = AR_RELICS.map(r => `<div class="ar-relic-card ${st.relics.includes(r.id) ? 'on' : ''}" onclick="AR.relic('${r.id}')"><strong>${r.icon} ${r.name}</strong><div style="color:#d6d3d1;margin-top:3px">${r.desc}</div></div>`).join('');
-            // colección
-            const mine = arMyChars().map(c => arCardFromChar(c, st)).sort((a, b) => b.ka - a.ka);
-            const shown = arCollType === 'all' ? mine : arCollType === 'guest' ? [] : mine.filter(c => c.type === arCollType);
-            document.getElementById('ar-coll-filter').innerHTML = [['all', 'Todas'], ...AR_TYPES.map(t => [t, `${TYPE_META[t].icon} ${TYPE_META[t].label}`]), ['guest', '📰 Invitados']]
+            arRenderColl();
+        }
+        // Colección con buscador, serie, rareza y orden (el buscador no se repinta para no perder el foco al escribir)
+        function arRenderColl() {
+            const st = arMyState(); if (!st || !arDraft) return;
+            const mine = arMyChars().map(c => arCardFromChar(c, st));
+            const filterBox = document.getElementById('ar-coll-filter');
+            let tools = document.getElementById('ar-coll-tools');
+            if (!tools) {
+                filterBox.insertAdjacentHTML('beforebegin', `<div class="ar-coll-tools" id="ar-coll-tools">
+                    <input id="ar-coll-q" type="search" placeholder="Buscar por nombre o serie…" autocomplete="off" oninput="AR.collQ(this.value)">
+                    <select id="ar-coll-series" onchange="AR.collSeries(this.value)"></select>
+                    <select id="ar-coll-sort" onchange="AR.collSort(this.value)">${AR_SORTS.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select>
+                    <label class="ar-coll-hide"><input type="checkbox" id="ar-coll-hide" onchange="AR.collHide(this.checked)"> Ocultar las que ya están en el mazo</label>
+                </div><div class="ar-filter" id="ar-coll-rarity"></div>`);
+                tools = document.getElementById('ar-coll-tools');
+            }
+            document.getElementById('ar-coll-q').value !== arCollQ && document.activeElement?.id !== 'ar-coll-q' && (document.getElementById('ar-coll-q').value = arCollQ);
+            document.getElementById('ar-coll-sort').value = arCollSort;
+            document.getElementById('ar-coll-hide').checked = arCollHide;
+            // series de tu colección, de más a menos cartas
+            const sc = {}; mine.forEach(c => { const k = String(c.series || 'Colección'); sc[k] = (sc[k] || 0) + 1; });
+            const seriesList = Object.entries(sc).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+            if (arCollSeries && !sc[arCollSeries]) arCollSeries = '';
+            const sel = document.getElementById('ar-coll-series');
+            const sig = seriesList.map(x => x.join(':')).join('|');
+            if (sel.dataset.sig !== sig) { sel.innerHTML = `<option value="">Todas las series (${seriesList.length})</option>` + seriesList.map(([n, k]) => `<option value="${escapeHtml(n)}">${escapeHtml(n)} · ${k}</option>`).join(''); sel.dataset.sig = sig; }
+            sel.value = arCollSeries;
+            filterBox.innerHTML = [['all', 'Todas'], ...AR_TYPES.map(t => [t, `${TYPE_META[t].icon} ${TYPE_META[t].label}`]), ['guest', '📰 Invitados']]
                 .map(([k, l]) => `<button class="${arCollType === k ? 'on' : ''}" onclick="AR.coll('${k}')">${l}</button>`).join('');
-            const guests = arCollType === 'guest' || (arCollType === 'all' && mine.length < 12) ? AR_TYPES.map((t, i) => arGuest(t, i)) : [];
-            document.getElementById('ar-coll-grid').innerHTML = [...shown, ...guests].map(c => renderCardHTML(c, { extra: arDraft.includes(c.id) ? 'in-deck' : '', onclick: `AR.add('${escapeHtml(c.id)}')` })).join('')
-                || '<p style="font-size:12px">No tienes personajes de este tipo. Puedes usar Invitados de Revista (máx. 2).</p>';
+            document.getElementById('ar-coll-rarity').innerHTML = [['all', 'Cualquier rareza'], ...AR_RARITY.map(r => [r.id, `${r.label} · ${r.cost} PC`])]
+                .map(([k, l]) => `<button class="${arCollRarity === k ? 'on' : ''}" onclick="AR.collRarity('${k}')">${l}</button>`).join('');
+            const q = arNorm(arCollQ);
+            let shown = arCollType === 'guest' ? [] : mine.filter(c =>
+                (arCollType === 'all' || c.type === arCollType) &&
+                (arCollRarity === 'all' || c.rarity === arCollRarity) &&
+                (!arCollSeries || String(c.series || 'Colección') === arCollSeries) &&
+                (!q || arNorm(`${c.name} ${c.realName || ''} ${c.series || ''}`).includes(q)) &&
+                (!arCollHide || !arDraft.includes(c.id)));
+            const by = { ka: (a, b) => b.ka - a.ka, cost: (a, b) => a.cost - b.cost || b.ka - a.ka, lv: (a, b) => b.lv - a.lv || b.ka - a.ka, atk: (a, b) => b.atk - a.atk, hp: (a, b) => b.maxHp - a.maxHp, name: (a, b) => a.name.localeCompare(b.name) }[arCollSort];
+            shown.sort(by);
+            const guests = arCollType === 'guest' || (arCollType === 'all' && !q && !arCollSeries && arCollRarity === 'all' && mine.length < 12) ? AR_TYPES.map((t, i) => arGuest(t, i)) : [];
+            const total = shown.length;
+            document.getElementById('ar-coll-grid').innerHTML = `<p class="ar-coll-count">${arCollType === 'guest' ? 'Invitados de Revista: comunes Nv.1 de 1 PC (máx. 2 en el mazo)' : `Mostrando ${total} de ${mine.length} cartas`}${(q || arCollSeries || arCollRarity !== 'all' || arCollType !== 'all' || arCollHide) && arCollType !== 'guest' ? ' · <button class="ar-coll-reset" onclick="AR.collReset()">Quitar filtros</button>' : ''}</p>`
+                + ([...shown, ...guests].map(c => renderCardHTML(c, { extra: arDraft.includes(c.id) ? 'in-deck' : '', onclick: `AR.add('${escapeHtml(c.id)}')` })).join('')
+                || '<p style="font-size:12px">Ninguna carta coincide con los filtros.</p>');
             bindHoloTilt();
         }
         function arAdd(id) {
@@ -6062,7 +6111,11 @@
             bench: (i) => { const w = arMatch?.waiting; if (!w) return; if (w.mode === 'fill') arAnswer({ kind: 'fill', benchIdx: i }); else if (w.mode === 'swap') arAnswer({ kind: 'swap', benchIdx: i }); },
             slot: arSlot, unslot: (i) => { arDraft[i] = null; arPicked = -1; arRenderDeck(); }, add: arAdd, autoDeck: arAutoDeck, saveDeck: arSaveDeck,
             clearDeck: () => { arDraft = Array(9).fill(null); arPicked = -1; arRenderDeck(); }, relic: arToggleRelic, captain: arSetCaptain,
-            coll: (k) => { arCollType = k; arRenderDeck(); }, gal: (k) => { arGalType = k; arRenderCards(); },
+            coll: (k) => { arCollType = k; arRenderColl(); }, gal: (k) => { arGalType = k; arRenderCards(); },
+            collQ: (v) => { arCollQ = v; clearTimeout(arCollTimer); arCollTimer = setTimeout(arRenderColl, 160); },
+            collSeries: (v) => { arCollSeries = v; arRenderColl(); }, collSort: (v) => { arCollSort = v; arRenderColl(); },
+            collRarity: (v) => { arCollRarity = v; arRenderColl(); }, collHide: (v) => { arCollHide = v; arRenderColl(); },
+            collReset: () => { arCollQ = ''; arCollSeries = ''; arCollRarity = 'all'; arCollType = 'all'; arCollHide = false; const i = document.getElementById('ar-coll-q'); if (i) i.value = ''; arRenderColl(); },
             pickCard: (id) => { arSelCard = id; arPendingPassive = null; arRenderCards(); }, passive: (id) => { arPendingPassive = id; arRenderCards(); },
             levelUp: arLevelUp, awaken: arAwaken, exchange: arExchange,
             flip: (el) => el.classList.toggle('flipped'), buff: arChooseBuff
@@ -6711,7 +6764,7 @@
             { id: "img-bc-union-demoniaca", kind: 'img', name: "Unión Demoníaca", franchise: "Black Clover", rarity: "Mítico", thumb: "fondos/bc-union-demoniaca-mini.jpg", desc: "Asta y su demonio entre rayos y humo negro." },
             { id: "img-bc-antimagia", kind: 'img', name: "Antimagia", franchise: "Black Clover", rarity: "Épico", thumb: "fondos/bc-antimagia-mini.jpg", desc: "El grimorio de cinco hojas en penumbra." },
             { id: "img-bc-reino-trebol", kind: 'img', name: "Reino del Trébol", franchise: "Black Clover", rarity: "Épico", thumb: "fondos/bc-reino-trebol-mini.jpg", desc: "Los capitanes y sus dragones en plena batalla." },
-            { id: "img-bc-gran-marcha", kind: 'img', name: "La Gran Marcha", franchise: "Black Clover", rarity: "Raro", thumb: "fondos/bc-gran-marcha-mini.jpg", desc: "El escuadrón avanzando hacia la luz." },
+            { id: "img-bc-gran-marcha", kind: 'img', name: "La Gran Marcha", franchise: "Kimetsu no Yaiba", rarity: "Raro", thumb: "fondos/bc-gran-marcha-mini.jpg", desc: "El escuadrón avanzando hacia la luz." },
             { id: "img-ky-atardecer", kind: 'img', name: "Respiración del Atardecer", franchise: "Kimetsu no Yaiba", rarity: "Épico", thumb: "fondos/ky-atardecer-mini.jpg", desc: "Tanjiro, Zenitsu e Inosuke frente al sol poniente." },
             { id: "img-ky-batalla-llamas", kind: 'img', name: "Batalla en Llamas", franchise: "Kimetsu no Yaiba", rarity: "Épico", thumb: "fondos/ky-batalla-llamas-mini.jpg", desc: "Un campo de batalla entre brasas." },
             { id: "img-sl-monarca", kind: 'img', name: "Monarca de las Sombras", franchise: "Solo Leveling", rarity: "Mítico", thumb: "fondos/sl-monarca-mini.jpg", desc: "Jinwoo entre esquirlas de sombra." },
@@ -6719,7 +6772,7 @@
             { id: "img-jjk-expansion", kind: 'img', name: "Expansión Carmesí", franchise: "Jujutsu Kaisen", rarity: "Épico", thumb: "fondos/jjk-expansion-mini.jpg", desc: "Los hechiceros en viñetas rojas y negras." },
             { id: "img-jjk-gojo", kind: 'img', name: "Gafas Oscuras", franchise: "Jujutsu Kaisen", rarity: "Legendario", thumb: "fondos/jjk-gojo-mini.jpg", desc: "Gojo sobre fondo rojo." },
             { id: "img-csm-equipo", kind: 'img', name: "Seguridad Pública", franchise: "Chainsaw Man", rarity: "Raro", thumb: "fondos/csm-equipo-mini.jpg", desc: "Denji, Aki y Power haciendo el tonto." },
-            { id: "img-varios-mar", kind: 'img', name: "Risa bajo el Mar", franchise: "Varios", rarity: "Raro", thumb: "fondos/varios-mar-mini.jpg", desc: "Un reflejo azul sobre el agua." },
+            { id: "img-varios-mar", kind: 'img', name: "Risa bajo el Mar", franchise: "Chainsaw Man", rarity: "Raro", thumb: "fondos/varios-mar-mini.jpg", desc: "Un reflejo azul sobre el agua." },
             { id: "img-fr-bosque", kind: 'img', name: "Sendero del Bosque Élfico", franchise: "Frieren", rarity: "Épico", thumb: "fondos/fr-bosque-mini.jpg", desc: "El grupo de Frieren entre árboles y luz." },
             { id: "img-fr-camino", kind: 'img', name: "Camino de Aventuras", franchise: "Frieren", rarity: "Raro", thumb: "fondos/fr-camino-mini.jpg", desc: "Frieren, Fern y Stark tras la lluvia." },
             { id: "img-fma-transmutacion", kind: 'img', name: "Alquimia de Acero", franchise: "Fullmetal Alchemist", rarity: "Mítico", thumb: "fondos/fma-transmutacion-mini.jpg", desc: "Ed y Al ante un círculo de transmutación." },
@@ -6727,19 +6780,19 @@
             { id: "img-fate-colina", kind: 'img', name: "Colina de Espadas", franchise: "Fate", rarity: "Épico", thumb: "fondos/fate-colina-mini.jpg", desc: "Archer y Shirou en Unlimited Blade Works." },
             { id: "img-fate-rio", kind: 'img', name: "Descanso junto al Río", franchise: "Fate", rarity: "Raro", thumb: "fondos/fate-rio-mini.jpg", desc: "Saber entre flores, junto al agua." },
             { id: "img-fate-rey", kind: 'img', name: "Rey de los Caballeros", franchise: "Fate", rarity: "Legendario", thumb: "fondos/fate-rey-mini.jpg", desc: "Saber entre destellos dorados." },
-            { id: "img-varios-caramelo", kind: 'img', name: "Caramelo Mágico", franchise: "Varios", rarity: "Raro", thumb: "fondos/varios-caramelo-mini.jpg", desc: "Una chica mágica con piruleta." },
+            { id: "img-varios-caramelo", kind: 'img', name: "Caramelo Mágico", franchise: "Guilty Gear", rarity: "Raro", thumb: "fondos/varios-caramelo-mini.jpg", desc: "Una chica mágica con piruleta." },
             { id: "img-ve-cartas", kind: 'img', name: "Cartas al Cielo", franchise: "Violet Evergarden", rarity: "Épico", thumb: "fondos/ve-cartas-mini.jpg", desc: "Violet entre cartas que vuelan." },
             { id: "img-ve-prado", kind: 'img', name: "Prado de Violet", franchise: "Violet Evergarden", rarity: "Raro", thumb: "fondos/ve-prado-mini.jpg", desc: "Violet en un prado bajo nubes de verano." },
             { id: "img-ve-atardecer", kind: 'img', name: "Atardecer Violeta", franchise: "Violet Evergarden", rarity: "Raro", thumb: "fondos/ve-atardecer-mini.jpg", desc: "Un campo morado al caer la tarde." },
             { id: "img-ve-petalos", kind: 'img', name: "Pétalos de Despedida", franchise: "Violet Evergarden", rarity: "Épico", thumb: "fondos/ve-petalos-mini.jpg", desc: "Violet entre pétalos rojos sobre blanco." },
             { id: "img-pk-latios", kind: 'img', name: "Latios y Latias", franchise: "Pokémon", rarity: "Épico", thumb: "fondos/pk-latios-mini.jpg", desc: "Los dos legendarios surcando el atardecer." },
             { id: "img-pk-greninja", kind: 'img', name: "Danza de Greninja", franchise: "Pokémon", rarity: "Épico", thumb: "fondos/pk-greninja-mini.jpg", desc: "Greninja entre estelas de agua." },
-            { id: "img-varios-nubes", kind: 'img', name: "Guardián de las Nubes", franchise: "Varios", rarity: "Épico", thumb: "fondos/varios-nubes-mini.jpg", desc: "Una serpiente celeste entre nubes y luna." },
+            { id: "img-varios-nubes", kind: 'img', name: "Guardián de las Nubes", franchise: "Pokémon", rarity: "Épico", thumb: "fondos/varios-nubes-mini.jpg", desc: "Una serpiente celeste entre nubes y luna." },
             { id: "img-zelda-majora", kind: 'img', name: "La Luna de Majora", franchise: "The Legend of Zelda", rarity: "Mítico", thumb: "fondos/zelda-majora-mini.jpg", desc: "La luna que cae sobre Termina." },
             { id: "img-zelda-calamidad", kind: 'img', name: "Hyrule y la Calamidad", franchise: "The Legend of Zelda", rarity: "Épico", thumb: "fondos/zelda-calamidad-mini.jpg", desc: "El castillo envuelto en la Calamidad." },
             { id: "img-zelda-rumbo", kind: 'img', name: "Rumbo al Castillo", franchise: "The Legend of Zelda", rarity: "Raro", thumb: "fondos/zelda-rumbo-mini.jpg", desc: "Link mirando el castillo al atardecer." },
-            { id: "img-elden-arbol", kind: 'img', name: "Árbol Áureo", franchise: "Elden Ring", rarity: "Épico", thumb: "fondos/elden-arbol-mini.jpg", desc: "El gran árbol bajo un cielo violeta." },
-            { id: "img-varios-dragon", kind: 'img', name: "Dragón del Abismo Azul", franchise: "Varios", rarity: "Legendario", thumb: "fondos/varios-dragon-mini.jpg", desc: "Dos dragones de fuego azul en la oscuridad." },
+            { id: "img-elden-arbol", kind: 'img', name: "Árbol Áureo", franchise: "Frieren", rarity: "Épico", thumb: "fondos/elden-arbol-mini.jpg", desc: "El gran árbol bajo un cielo violeta." },
+            { id: "img-varios-dragon", kind: 'img', name: "Dragón del Abismo Azul", franchise: "Solo Leveling", rarity: "Legendario", thumb: "fondos/varios-dragon-mini.jpg", desc: "Dos dragones de fuego azul en la oscuridad." },
             { id: "img-gg-duelo", kind: 'img', name: "Duelo Carmesí", franchise: "Guilty Gear", rarity: "Raro", thumb: "fondos/gg-duelo-mini.jpg", desc: "Sol y Ky en Guilty Gear Strive." },
             { id: "img-gta-vice", kind: 'img', name: "Horizonte Vice", franchise: "Grand Theft Auto", rarity: "Raro", thumb: "fondos/gta-vice-mini.jpg", desc: "Palmeras sobre el atardecer de Vice City." },
             { id: "img-gato-juzgon", kind: 'img', name: "El Gato Juzgón", franchise: "Secreto", rarity: "Mítico", thumb: "fondos/gato-juzgon-mini.jpg", desc: "Te está juzgando. Siempre." }
