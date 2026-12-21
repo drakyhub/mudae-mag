@@ -338,7 +338,7 @@
         .pin-btn.is-pinned svg { transform: rotate(0deg); }
         .pin-btn.readonly { cursor: default; }
         .pin-btn.readonly:hover { transform: none; }
-        .is-pinned-card { box-shadow: 0 0 0 2px #C69738, 0 10px 24px -12px rgba(198,151,56,.7) !important; }
+        .is-pinned-card:not(.gp-frame-holo):not(.gp-frame-fire):not(.gp-frame-neon) { box-shadow: 0 0 0 2px #C69738, 0 10px 24px -12px rgba(198,151,56,.7) !important; }
         /* Al clavar: la chincheta cae, rebota y deja una onda dorada */
         .pin-drop svg { animation: pinDrop .6s cubic-bezier(.2, 1.5, .4, 1); }
         .pin-drop::after { content: ''; position: absolute; inset: -2px; border-radius: 999px; border: 2px solid #E6C86E; animation: pinRing .6s ease-out forwards; pointer-events: none; }
@@ -975,9 +975,6 @@
 
         /* Premios cosméticos que se ven en el resto de la web */
         .char-mote.mote-gold { background: linear-gradient(90deg, #b8860b, #f5d76e, #b8860b); -webkit-background-clip: text; background-clip: text; color: transparent !important; font-weight: 800; }
-        .magazine-card.gp-frame-holo { box-shadow: 0 0 0 3px transparent, 0 0 16px rgba(168,85,247,.35); background-image: linear-gradient(var(--sk-surface, #fff), var(--sk-surface, #fff)), linear-gradient(135deg, #06b6d4, #a855f7, #ec4899, #facc15); background-origin: border-box; background-clip: padding-box, border-box; border: 3px solid transparent !important; }
-        .magazine-card.gp-frame-fire { border: 3px solid #f97316 !important; box-shadow: 0 0 16px rgba(239,68,68,.5); }
-        .magazine-card.gp-frame-neon { border: 3px solid #22d3ee !important; box-shadow: 0 0 16px rgba(34,211,238,.55); }
 
         @media (max-width: 900px) {
             .gp-chests, .gp-shop { grid-template-columns: 1fr 1fr; }
@@ -2189,6 +2186,54 @@
 }
 .ar-banner-overlay { pointer-events: auto; }
 
+
+        /* ===== Marcos del Gran Premio (más potentes) ===== */
+        @property --gp-ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+        @keyframes gpHoloSpin { to { --gp-ang: 360deg; } }
+        @keyframes gpSweep { 0%, 55% { transform: translateX(-130%) skewX(-18deg); } 85%, 100% { transform: translateX(160%) skewX(-18deg); } }
+        @keyframes gpFlame { 0% { box-shadow: 0 0 14px 2px rgba(249,115,22,.65), 0 0 34px 6px rgba(239,68,68,.35), 0 8px 26px -6px rgba(234,88,12,.6); border-color: #f97316; }
+            35% { box-shadow: 0 0 22px 4px rgba(251,191,36,.85), 0 0 46px 10px rgba(239,68,68,.5), 0 8px 30px -4px rgba(234,88,12,.75); border-color: #fbbf24; }
+            60% { box-shadow: 0 0 12px 2px rgba(249,115,22,.6), 0 0 30px 6px rgba(220,38,38,.4), 0 8px 24px -6px rgba(234,88,12,.55); border-color: #ea580c; }
+            100% { box-shadow: 0 0 20px 3px rgba(251,146,60,.8), 0 0 42px 8px rgba(239,68,68,.45), 0 8px 28px -4px rgba(234,88,12,.7); border-color: #fb923c; } }
+                @keyframes gpNeon { 0%, 100% { box-shadow: 0 0 8px 1px rgba(34,211,238,.75), 0 0 24px 4px rgba(34,211,238,.45), 0 0 48px 10px rgba(14,165,233,.25); }
+            50% { box-shadow: 0 0 14px 3px rgba(103,232,249,.95), 0 0 36px 8px rgba(34,211,238,.6), 0 0 70px 16px rgba(14,165,233,.35); } }
+        @keyframes gpNeonFlicker { 0%, 91%, 93%, 95%, 100% { border-color: #67e8f9; } 92%, 94% { border-color: rgba(103,232,249,.35); } }
+
+        .magazine-card.gp-frame-holo, .magazine-card.gp-frame-fire, .magazine-card.gp-frame-neon { position: relative; isolation: isolate; }
+        .magazine-card.is-pinned-card.gp-frame-holo {
+            border: 3px solid transparent !important;
+            background: linear-gradient(var(--sk-surface, #fff), var(--sk-surface, #fff)) padding-box,
+                        conic-gradient(from var(--gp-ang), #06b6d4, #a855f7, #ec4899, #facc15, #22c55e, #06b6d4) border-box !important;
+            box-shadow: 0 0 18px 2px rgba(168,85,247,.45), 0 0 34px 6px rgba(6,182,212,.25), 0 10px 26px -8px rgba(236,72,153,.5) !important;
+            animation: gpHoloSpin 3.5s linear infinite;
+        }
+        .magazine-card.is-pinned-card.gp-frame-holo::after { content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.0) 30%, rgba(255,255,255,.55) 48%, rgba(186,230,253,.35) 52%, rgba(255,255,255,0) 70%);
+            mix-blend-mode: overlay; animation: gpSweep 4.5s ease-in-out infinite; }
+        .magazine-card.is-pinned-card.gp-frame-fire { border: 3px solid #f97316 !important; animation: gpFlame 1.1s ease-in-out infinite alternate; }
+        .magazine-card.is-pinned-card.gp-frame-fire::after { content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none; border-radius: inherit;
+            background: linear-gradient(to top, rgba(249,115,22,.42) 0%, rgba(251,191,36,.18) 14%, transparent 34%);
+            box-shadow: inset 0 0 16px rgba(251,146,60,.45), inset 0 -10px 18px -6px rgba(239,68,68,.5);
+            animation: gpHeat 1.3s ease-in-out infinite alternate; }
+        @keyframes gpHeat { 0% { opacity: .65; transform: scaleY(1); transform-origin: bottom; } 50% { opacity: 1; } 100% { opacity: .8; transform: scaleY(1.08); transform-origin: bottom; } }
+        .magazine-card.is-pinned-card.gp-frame-neon { border: 3px solid #67e8f9 !important; animation: gpNeon 1.8s ease-in-out infinite, gpNeonFlicker 6s linear infinite; }
+        .magazine-card.is-pinned-card.gp-frame-neon::after { content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none; border-radius: inherit;
+            box-shadow: inset 0 0 18px rgba(34,211,238,.45), inset 0 0 3px rgba(207,250,254,.9); }
+
+        /* Arena: mismos marcos, sin pisar los efectos de turno/golpe */
+        .ar-card.gp-frame-holo { border: 3px solid transparent !important;
+            background: linear-gradient(#1d1b18, #1d1b18) padding-box, conic-gradient(from var(--gp-ang), #06b6d4, #a855f7, #ec4899, #facc15, #22c55e, #06b6d4) border-box !important;
+            box-shadow: 0 0 24px 3px rgba(168,85,247,.6), 0 0 40px 8px rgba(6,182,212,.25) !important; }
+        .ar-card.gp-frame-holo:not(.active-turn):not([class*="anim-"]) { animation: gpHoloSpin 3.5s linear infinite !important; }
+        .ar-card.gp-frame-fire { border: 3px solid #f97316 !important; }
+        .ar-card.gp-frame-fire:not(.active-turn):not([class*="anim-"]) { animation: gpFlame 1.1s ease-in-out infinite alternate !important; }
+        .ar-card.gp-frame-neon { border: 3px solid #67e8f9 !important; }
+        .ar-card.gp-frame-neon:not(.active-turn):not([class*="anim-"]) { animation: gpNeon 1.8s ease-in-out infinite, gpNeonFlicker 6s linear infinite !important; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .magazine-card.gp-frame-holo, .magazine-card.gp-frame-fire, .magazine-card.gp-frame-neon, .ar-card.gp-frame-holo, .ar-card.gp-frame-fire, .ar-card.gp-frame-neon { animation: none !important; }
+            .magazine-card.gp-frame-holo::after, .magazine-card.gp-frame-fire::after { animation: none; }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-gold selection:text-white">
