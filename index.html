@@ -9107,7 +9107,7 @@
 
         // =====================================================================
         // ÁLBUM DE CROMOS: colecciones que se crean bajo pedido (mudae_collections)
-        // y que cada uno añade a su álbum (mudae_users.albumIds). Los que faltan
+        // y cada una es el álbum de quien la crea (createdBy). Los que faltan
         // salen en gris; su foto llega cuando alguien hace !im en Discord.
         // =====================================================================
         const ALBUM_TEMPLATES = [
@@ -9123,7 +9123,10 @@
         ];
         let albumCollections = [];
         let albumLoaded = false;
-        const albumUi = { personId: null, mode: 'album', openId: null, filter: 'all', editId: null };
+        // Cada álbum es de una sola persona: quien lo crea (createdBy). Por defecto se ven todos.
+        const albumUi = { personId: null, mode: 'all', openId: null, filter: 'all', editId: null };
+        const albumOwnerOf = (c) => users.find(u => u.id === c?.createdBy) || null;
+        const albumsOf = (uid) => albumCollections.filter(c => c.createdBy === uid);
         const getAlbumCollectionRef = () => collection(db, 'artifacts', appId, 'public', 'data', 'mudae_collections');
         const getAlbumDocRef = (id) => doc(db, 'artifacts', appId, 'public', 'data', 'mudae_collections', id);
         // Misma clave que usa el bot (normalizeName): sin acentos, solo letras y números
@@ -9179,11 +9182,9 @@
             const person = albumPerson();
             const pid = person?.id || null;
             const isMe = me && pid === me.id;
-            const followed = new Set(person?.albumIds || []);
-            const myFollowed = new Set(me?.albumIds || []);
             const nav = document.getElementById('album-nav-badge');
             if (nav && me) {
-                const mine = albumCollections.filter(c => myFollowed.has(c.id));
+                const mine = albumsOf(me.id);
                 const done = mine.filter(c => albumStats(c, me.id).pct === 100).length;
                 nav.textContent = mine.length ? `${done}/${mine.length}` : '0';
             }
@@ -9191,40 +9192,46 @@
             const people = users.slice().sort((a, b) => (b.id === me?.id) - (a.id === me?.id) || displayNamePlain(a).localeCompare(displayNamePlain(b), 'es'));
             const peopleHtml = people.map(u => {
                 const fb = generateEditorialPlaceholder(u.username || '?');
-                const n = albumCollections.filter(c => (u.albumIds || []).includes(c.id)).length;
-                return `<button type="button" onclick="albumSetPerson('${escapeHtml(u.id)}')" aria-pressed="${u.id === pid}" class="alb-person">
+                const n = albumsOf(u.id).length;
+                return `<button type="button" onclick="albumSetPerson('${escapeHtml(u.id)}')" aria-pressed="${albumUi.mode === 'album' && u.id === pid}" class="alb-person">
                     <img src="${escapeHtml(u.avatar || fb)}" onerror="this.onerror=null;this.src='${fb}'" alt="" style="outline-color:${escapeHtml(u.color || '#C69738')}">
                     <span>${u.id === me?.id ? 'Yo' : escapeHtml(displayNamePlain(u))}</span><small>${n}</small></button>`;
             }).join('');
 
             let body = '';
             const open = albumUi.openId ? albumCollections.find(c => c.id === albumUi.openId) : null;
-            if (open) body = albumDetailHtml(open, person, isMe, myFollowed.has(open.id));
+            if (open) {
+                // Un álbum se ve siempre desde su dueño
+                const owner = albumOwnerOf(open);
+                body = albumDetailHtml(open, owner, Boolean(me && owner?.id === me.id));
+            }
             else {
-                const list = albumUi.mode === 'all' ? albumCollections : albumCollections.filter(c => followed.has(c.id));
-                const cards = list.map(c => albumCoverHtml(c, pid, me ? myFollowed.has(c.id) : null)).join('');
+                const list = albumUi.mode === 'all' ? albumCollections.slice().sort((a, b) => displayNamePlain(albumOwnerOf(a), '').localeCompare(displayNamePlain(albumOwnerOf(b), ''), 'es') || String(a.title).localeCompare(String(b.title), 'es')) : albumsOf(pid);
+                const cards = list.map(c => albumCoverHtml(c)).join('');
                 const empty = albumUi.mode === 'all'
-                    ? `<div class="alb-empty"><p class="font-serif text-xl font-bold text-ink">Todavía no hay colecciones</p><p class="text-xs text-neutral-500 mt-1">Crea una con «Nueva colección» o empieza con las sugeridas (Mugiwara, Fairy Tail, Akatsuki…).</p>${me ? `<button onclick="albumSeedTemplates()" class="mt-3 px-4 py-2 rounded-full bg-ink text-paper text-xs font-bold">Añadir las 9 sugeridas</button>` : ''}</div>`
-                    : `<div class="alb-empty"><p class="font-serif text-xl font-bold text-ink">${isMe ? 'Tu álbum está vacío' : `${escapeHtml(displayNamePlain(person, 'Esta persona'))} no colecciona nada aún`}</p><p class="text-xs text-neutral-500 mt-1">${isMe ? 'Ve a «Todas las colecciones» y añade las series que quieras completar.' : 'Cuando añada colecciones a su álbum, saldrán aquí.'}</p>${isMe ? `<button onclick="albumSetMode('all')" class="mt-3 px-4 py-2 rounded-full bg-ink text-paper text-xs font-bold">Ver todas las colecciones</button>` : ''}</div>`;
+                    ? `<div class="alb-empty"><p class="font-serif text-xl font-bold text-ink">Todavía no hay álbumes</p><p class="text-xs text-neutral-500 mt-1">Cada uno crea los suyos con «Nueva colección»: la serie que quiera completar y los personajes que entran.</p></div>`
+                    : `<div class="alb-empty"><p class="font-serif text-xl font-bold text-ink">${isMe ? 'Aún no tienes álbumes' : `${escapeHtml(displayNamePlain(person, 'Esta persona'))} aún no tiene álbumes`}</p><p class="text-xs text-neutral-500 mt-1">${isMe ? 'Crea el primero con «Nueva colección».' : 'Cuando cree alguno, saldrá aquí.'}</p></div>`;
                 body = `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">${cards || ''}</div>${cards ? '' : empty}`;
             }
             root.innerHTML = `
                 <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-neutral-200">
                     <div>
                         <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Álbum de cromos</h3>
-                        <p class="text-xs text-neutral-600 mt-1 max-w-2xl">Cada uno colecciona solo las series que quiere completar. Los que faltan salen en gris; si no tienen foto, haced <code class="px-1 bg-paper rounded">!im Nombre</code> en Discord y el bot la guarda.</p>
+                        <p class="text-xs text-neutral-600 mt-1 max-w-2xl">Cada álbum es de quien lo crea y no se repiten: el tuyo con la serie que quieras completar. Los que faltan salen en gris; si no tienen foto, haced <code class="px-1 bg-paper rounded">!im Nombre</code> en Discord y el bot la guarda.</p>
                     </div>
                     ${me ? `<button onclick="albumOpenEditor()" class="px-4 py-2 rounded-full bg-ink text-paper text-xs font-bold uppercase tracking-wider">＋ Nueva colección</button>` : ''}
                 </div>
                 <div class="alb-people no-scrollbar" role="group" aria-label="Álbum de">${peopleHtml}</div>
                 ${open ? '' : `<div class="flex flex-wrap gap-1.5">
-                    <button onclick="albumSetMode('album')" class="alb-chip" aria-pressed="${albumUi.mode === 'album'}">${isMe ? 'Mi álbum' : `Álbum de ${escapeHtml(displayNamePlain(person, '¿?'))}`}</button>
                     <button onclick="albumSetMode('all')" class="alb-chip" aria-pressed="${albumUi.mode === 'all'}">Todas las colecciones (${albumCollections.length})</button>
+                    ${me ? `<button onclick="albumSetPerson('${escapeHtml(me.id)}')" class="alb-chip" aria-pressed="${albumUi.mode === 'album' && isMe}">Mis álbumes (${albumsOf(me.id).length})</button>` : ''}
                 </div>`}
                 ${body}`;
         }
-        function albumCoverHtml(c, pid, followedByMe) {
-            const { slots, owned, total, pct } = albumStats(c, pid);
+        function albumCoverHtml(c) {
+            const ownerU = albumOwnerOf(c);
+            const { slots, owned, total, pct } = albumStats(c, ownerU?.id || null);
+            const ofb = generateEditorialPlaceholder(ownerU?.username || '?');
             const prev = slots.slice(0, 5);
             return `
                 <article class="alb-cover ${pct === 100 ? 'is-complete' : ''}" style="--acc:${escapeHtml(c.accent || '#C69738')}" onclick="albumOpen('${escapeHtml(c.id)}')">
@@ -9243,11 +9250,14 @@
                             <div class="flex justify-between text-[11px] mb-1"><span class="text-neutral-500">${pct === 100 ? 'Colección completa' : `Faltan ${total - owned}`}</span><strong class="font-mono text-ink">${owned}/${total}</strong></div>
                             <div class="alb-bar"><i style="width:${pct}%"></i></div>
                         </div>
-                        ${followedByMe === null ? '' : `<button onclick="event.stopPropagation(); albumToggleFollow('${escapeHtml(c.id)}')" class="w-full py-1.5 rounded-full text-[11px] font-bold ${followedByMe ? 'bg-paper border border-neutral-300 text-neutral-600' : 'bg-ink text-paper'}">${followedByMe ? '✓ En mi álbum' : '＋ Añadir a mi álbum'}</button>`}
+                        <div class="flex items-center gap-2 pt-1 border-t border-neutral-200">
+                            <img src="${escapeHtml(ownerU?.avatar || ofb)}" onerror="this.onerror=null;this.src='${ofb}'" alt="" class="w-6 h-6 rounded-full object-cover" style="outline:2px solid ${escapeHtml(ownerU?.color || '#C69738')};outline-offset:1px">
+                            <span class="text-[11px] text-neutral-600 truncate">Álbum de <strong class="text-ink">${escapeHtml(displayNamePlain(ownerU, 'alguien que ya no está'))}</strong></span>
+                        </div>
                     </div>
                 </article>`;
         }
-        function albumDetailHtml(c, person, isMe, followedByMe) {
+        function albumDetailHtml(c, person, isMe) {
             const pid = person?.id || null;
             const { slots, owned, total, pct } = albumStats(c, pid);
             const shown = slots.filter(s => albumUi.filter === 'owned' ? s.state === 'owned' : albumUi.filter === 'missing' ? s.state !== 'owned' : true);
@@ -9283,7 +9293,6 @@
                     <button onclick="albumOpen(null)" class="px-3.5 py-1.5 rounded-full bg-paper border border-neutral-300 text-xs font-bold">← Volver</button>
                     <div class="flex flex-wrap gap-1.5">
                         ${['all', 'owned', 'missing'].map(f => `<button onclick="albumSetFilter('${f}')" class="alb-chip" aria-pressed="${albumUi.filter === f}">${f === 'all' ? 'Todos' : f === 'owned' ? 'Tiene' : 'Le faltan'}</button>`).join('')}
-                        ${me ? `<button onclick="albumToggleFollow('${escapeHtml(c.id)}')" class="alb-chip">${followedByMe ? '✓ En mi álbum' : '＋ A mi álbum'}</button>` : ''}
                         ${editable ? `<button onclick="albumOpenEditor('${escapeHtml(c.id)}')" class="alb-chip">✎ Editar</button>` : ''}
                     </div>
                 </div>
@@ -9305,18 +9314,6 @@
             const cmd = `!im ${name}`;
             try { await navigator.clipboard.writeText(cmd); showToast(`Copiado: ${cmd} · pégalo en Discord y el bot guardará su foto.`, 'gold'); }
             catch (e) { showToast(`Escribe en Discord: ${cmd}`, 'gold'); }
-        }
-        async function albumToggleFollow(id) {
-            const me = requireAuthenticatedUser('coleccionar');
-            if (!me) return;
-            const set = new Set(me.albumIds || []);
-            const on = !set.has(id);
-            if (on) set.add(id); else set.delete(id);
-            me.albumIds = [...set];
-            renderAlbumView();
-            const col = albumCollections.find(c => c.id === id);
-            showToast(on ? `«${col?.title}» añadida a tu álbum.` : `«${col?.title}» quitada de tu álbum.`, 'gold');
-            await updateDoc(getUserDocRef(me.id), { albumIds: me.albumIds }).catch(e => { console.error(e); showToast('No se pudo guardar tu álbum.', 'crimson'); });
         }
         function albumOpenEditor(id = null) {
             const me = requireAuthenticatedUser('crear colecciones');
@@ -9355,14 +9352,18 @@
             const members = document.getElementById('alb-f-members').value.split('\n').map(parseMemberLine).filter(Boolean).slice(0, 60);
             if (!title || members.length < 2) { showToast('Pon un título y al menos 2 personajes (uno por línea).', 'crimson'); return; }
             const prev = albumUi.editId ? albumCollections.find(c => c.id === albumUi.editId) : null;
+            // Los álbumes son únicos: si otro ya tiene uno igual (mismo título y serie), no se repite
+            const seriesVal = document.getElementById('alb-f-series').value.trim();
+            const dup = albumCollections.find(c => c.id !== prev?.id && albumKey(c.title) === albumKey(title) && albumKey(c.series) === albumKey(seriesVal));
+            if (dup) { showToast(`Ese álbum ya existe: es de ${displayNamePlain(albumOwnerOf(dup), 'otra persona')}. Ponle otro nombre o elige otro grupo.`, 'crimson'); return; }
             const id = prev?.id || ('col_' + albumKey(title).slice(0, 30) + '_' + Date.now().toString(36));
             const data = { id, title, series: document.getElementById('alb-f-series').value.trim().slice(0, 80), subtitle: document.getElementById('alb-f-sub').value.trim().slice(0, 80),
                 accent: document.getElementById('alb-f-accent').value || '#C69738', members, createdBy: prev?.createdBy || me.id, createdAt: prev?.createdAt || Date.now(), updatedAt: Date.now() };
             try {
                 await setDoc(getAlbumDocRef(id), data);
-                if (!prev && !(me.albumIds || []).includes(id)) { me.albumIds = [...(me.albumIds || []), id]; await updateDoc(getUserDocRef(me.id), { albumIds: me.albumIds }); }
                 closeModal('album-edit-modal');
-                showToast(prev ? 'Colección guardada.' : `«${title}» creada y añadida a tu álbum.`, 'gold');
+                if (!prev) { albumUi.mode = 'album'; albumUi.personId = me.id; albumUi.openId = id; renderAlbumView(); }
+                showToast(prev ? 'Álbum guardado.' : `«${title}» creado: ya es tu álbum.`, 'gold');
             } catch (e) { console.error(e); showToast('No se pudo guardar la colección.', 'crimson'); }
         }
         async function albumDelete() {
@@ -9373,20 +9374,6 @@
             if (albumUi.openId === c.id) albumUi.openId = null;
             closeModal('album-edit-modal');
             showToast('Colección borrada.', 'gold');
-        }
-        async function albumSeedTemplates() {
-            const me = requireAuthenticatedUser('crear colecciones');
-            if (!me) return;
-            const existing = new Set(albumCollections.map(c => albumKey(c.title)));
-            let n = 0;
-            for (const t of ALBUM_TEMPLATES) {
-                if (existing.has(albumKey(t.title))) continue;
-                const id = 'col_' + albumKey(t.title).slice(0, 30);
-                await setDoc(getAlbumDocRef(id), { id, title: t.title, series: t.series, subtitle: t.subtitle, accent: t.accent,
-                    members: t.members.map(parseMemberLine), createdBy: me.id, createdAt: Date.now(), updatedAt: Date.now() }).catch(console.error);
-                n++;
-            }
-            showToast(`${n} colecciones añadidas. Revisad que los nombres coinciden con Mudae (!im).`, 'gold');
         }
 
         // ---- Colección con IA: la web pide, el bot pregunta a Gemini con la lista de !ima ----
@@ -9461,8 +9448,8 @@
         }
         window.albumAskAI = albumAskAI; window.albumAiApply = albumAiApply; window.albumAiToggleAll = albumAiToggleAll; window.albumCopyText = albumCopyText;
         window.albumSetPerson = albumSetPerson; window.albumSetMode = albumSetMode; window.albumOpen = albumOpen; window.albumSetFilter = albumSetFilter;
-        window.albumCopyIm = albumCopyIm; window.albumToggleFollow = albumToggleFollow; window.albumOpenEditor = albumOpenEditor; window.albumUseTemplate = albumUseTemplate;
-        window.albumSave = albumSave; window.albumDelete = albumDelete; window.albumSeedTemplates = albumSeedTemplates;
+        window.albumCopyIm = albumCopyIm; window.albumOpenEditor = albumOpenEditor; window.albumUseTemplate = albumUseTemplate;
+        window.albumSave = albumSave; window.albumDelete = albumDelete;
 
         // Bloques plegables (vitrina, deseados…): se recuerdan en este navegador
         function getCollapsedBlocks(key) {
