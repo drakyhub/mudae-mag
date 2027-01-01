@@ -20,6 +20,9 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Fuentes Editoriales: Playfair Display (Revista), Inter (UI) y Space Mono (Estadísticas/Kakera) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://mudae.net" crossorigin>
+    <link rel="dns-prefetch" href="https://i.imgur.com">
+    <link rel="dns-prefetch" href="https://cdn.discordapp.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
@@ -2375,6 +2378,13 @@
         .esc-arrow { position: absolute; top: 45%; z-index: 3; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font: 700 24px/1 "Inter", sans-serif; color: #efe3c8; background: #2b2116; box-shadow: 0 6px 16px -6px rgba(0,0,0,.7); cursor: pointer; transition: opacity .2s; }
         .esc-arrow.is-left { left: -10px; } .esc-arrow.is-right { right: -10px; }
         .esc-arrow[disabled] { opacity: 0; pointer-events: none; }
+
+        /* Imágenes: fondo de carga y aparición suave en vez de un hueco negro */
+        .card-zoom-img, .alb-photo img, .esc-photo img, .tt-card img { background: linear-gradient(100deg, #2a2a2e 30%, #3a3a40 50%, #2a2a2e 70%) 0 0 / 200% 100%; animation: imgShimmer 1.3s linear infinite; }
+        .img-ready { animation: imgIn .35s ease-out both !important; background: none !important; }
+        @keyframes imgShimmer { to { background-position: -200% 0; } }
+        @keyframes imgIn { from { opacity: 0; } to { opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { .card-zoom-img, .alb-photo img, .esc-photo img, .tt-card img { animation: none; } .img-ready { animation: none !important; } }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-gold selection:text-white">
@@ -4632,7 +4642,7 @@
                     gpShownPos.set(u.id, p);
                     const start = gpPoint(gpTrack.stopL[from]);
                     html.push(`<div class="gp-tok ${isMe ? 'is-me' : ''}" data-u="${escapeHtml(u.id)}" data-dx="${dx}" style="--c:${escapeHtml(u.color || '#C69738')};left:${(start.x + dx) / 10}%;top:${(start.y - 44) / (GP_H / 100)}%" title="${escapeHtml(gpName(u))} · parada ${p}/${GP_TOTAL}">
-                        <img src="${gpAvatar(u)}" ${gpFallbackAttr(u)} alt="">${p >= GP_TOTAL ? '<span class="gp-tok-flag">🏁</span>' : ''}</div>`);
+                        <img loading="lazy" decoding="async" src="${gpAvatar(u)}" ${gpFallbackAttr(u)} alt="">${p >= GP_TOTAL ? '<span class="gp-tok-flag">🏁</span>' : ''}</div>`);
                     if (from !== p) anims.push({ id: u.id, from, to: p, dx });
                 });
                 if (extra > 0) { const pt = gpPoint(gpTrack.stopL[p]); const dx = ((shown.length) - shown.length / 2) * 24; html.push(`<div class="gp-tok more" style="left:${(pt.x + dx) / 10}%;top:${(pt.y - 44) / (GP_H / 100)}%">+${extra}</div>`); }
@@ -4718,7 +4728,7 @@
                     const segs = Array.from({ length: GP_TOTAL }, (_, k) => `<i class="${k < r.progress ? GP_LAPS[Math.floor(k / 5)].cls : ''}"></i>`).join('');
                     const where = r.progress >= GP_TOTAL ? '🏁 Meta' : `V${Math.floor(r.progress / 5) + 1} · P${r.progress % 5 + 1}`;
                     return `<div class="gp-rank-row ${r.u.id === me?.id ? 'is-me' : ''}"><span class="gp-pos">${i + 1}</span>
-                        <img class="gp-av" style="--c:${escapeHtml(r.u.color || '#C69738')}" src="${gpAvatar(r.u)}" ${gpFallbackAttr(r.u)} alt="">
+                        <img loading="lazy" decoding="async" class="gp-av" style="--c:${escapeHtml(r.u.color || '#C69738')}" src="${gpAvatar(r.u)}" ${gpFallbackAttr(r.u)} alt="">
                         <span class="gp-rname"><b>${escapeHtml(gpName(r.u))}${gpTitleHtml(r.u)}</b><span class="gp-segs">${segs}</span></span>
                         <span class="gp-rmeta">${where}${r.bestHL ? `<br><span style="color:${r.bestHL === kingHL ? 'var(--gp-gold)' : 'inherit'}">racha ${r.bestHL}</span>` : ''}</span></div>`;
                 }).join('') : '<p style="color:var(--gp-mute);font-size:13px">Nadie ha salido aún. La primera parada está a una racha de 3.</p>'}</div>
@@ -4958,7 +4968,7 @@
                     const blur = Math.max(0, (cfg.blur || 16) - hints * 4.5), scale = Math.max(1.05, 2.6 - hints * .4);
                     gpModal(cfg.kicker || 'Adivina el personaje', `Acierto ${wins + 1} de ${cfg.wins}`, `${gpPips(cfg.wins, wins)}
                         ${cfg.time ? '<div class="gp-timer"><i></i></div>' : ''}
-                        <div class="gp-zoom-frame"><img src="${escapeHtml(target.image)}" alt="Personaje misterioso" style="filter:${cfg.night ? 'invert(1) hue-rotate(180deg) ' : ''}blur(${blur}px) saturate(1.1);transform:scale(${scale});transform-origin:${ox}% ${oy}%"></div>
+                        <div class="gp-zoom-frame"><img loading="lazy" decoding="async" src="${escapeHtml(target.image)}" alt="Personaje misterioso" style="filter:${cfg.night ? 'invert(1) hue-rotate(180deg) ' : ''}blur(${blur}px) saturate(1.1);transform:scale(${scale});transform-origin:${ox}% ${oy}%"></div>
                         <div class="gp-hints">${all.slice(0, hints).map((h, i) => `<div class="gp-hint"><b>Pista ${i + 1}</b>${escapeHtml(h)}</div>`).join('')}</div>
                         <form class="flex gap-2" id="gp-z-form" autocomplete="off"><input class="gp-input" id="gp-z-in" list="gp-z-names" placeholder="Escribe el nombre del personaje" value="${escapeHtml(keepVal)}"><datalist id="gp-z-names">${names.map(n => `<option value="${escapeHtml(n)}">`).join('')}</datalist>
                         <button class="gp-btn gp-btn-gold" type="submit">Probar</button></form>
@@ -5002,9 +5012,9 @@
             else { take(ownerPairs, Math.ceil(cfg.pairs / 2)); take(seriesPairs, cfg.pairs); take(ownerPairs, cfg.pairs); }
             if (chosen.length < cfg.pairs) return gpResult('🫥', 'Faltan personajes', `Hacen falta ${cfg.pairs} parejas distintas (dueños o series) con imagen.`);
             const cards = gpShuffle(chosen.flatMap((p, i) => [
-                { pair: i, html: `<img src="${escapeHtml(p.c.image)}" alt=""><b>${escapeHtml(p.c.nickname || p.c.name)}</b>` },
+                { pair: i, html: `<img loading="lazy" decoding="async" src="${escapeHtml(p.c.image)}" alt=""><b>${escapeHtml(p.c.nickname || p.c.name)}</b>` },
                 { pair: i, html: p.kind === 'owner'
-                    ? `<span class="lbl">Dueño</span><img class="who-av" src="${gpAvatar(p.u)}" ${gpFallbackAttr(p.u)} alt=""><span class="who">${escapeHtml(gpName(p.u))}</span>`
+                    ? `<span class="lbl">Dueño</span><img loading="lazy" decoding="async" class="who-av" src="${gpAvatar(p.u)}" ${gpFallbackAttr(p.u)} alt=""><span class="who">${escapeHtml(gpName(p.u))}</span>`
                     : `<span class="lbl">Serie</span><span class="who">${escapeHtml(p.s)}</span>` }
             ]));
             const cols = cards.length <= 8 ? 4 : cards.length <= 12 ? 6 : 8;
@@ -5545,7 +5555,7 @@
             side.energy -= arUltCost(u);
             if (arSynLevel(u) >= 2) u.ultDiscount = true;
             arSfx('ult');
-            const art = u.image ? `<img src="${escapeHtml(u.image)}" alt="" style="width:86px;height:86px;object-fit:cover;border-radius:14px;border:3px solid #fde047">` : TYPE_META[u.type].icon;
+            const art = u.image ? `<img loading="lazy" decoding="async" src="${escapeHtml(u.image)}" alt="" style="width:86px;height:86px;object-fit:cover;border-radius:14px;border:3px solid #fde047">` : TYPE_META[u.type].icon;
             spawnCutin(art, `DEFINITIVA · ${rar.label.toUpperCase()} ${'★'.repeat(AR_RARITY.indexOf(rar) + 1)}`, rar.ult.toUpperCase());
             await arSleep(920);
             const t = arFront(foe, { ignoreTaunt: u.rarity === 'mythic' }); if (!t) return;
@@ -5875,7 +5885,7 @@
               </div>
             </div>`;
         }
-        const arMini = (u) => (u.image && !u.guest ? `<img src="${escapeHtml(u.image)}" alt="" onerror="this.remove()">` : (u.emoji || TYPE_META[u.type].icon));
+        const arMini = (u) => (u.image && !u.guest ? `<img loading="lazy" decoding="async" src="${escapeHtml(u.image)}" alt="" onerror="this.remove()">` : (u.emoji || TYPE_META[u.type].icon));
         function arRenderBoard() {
             const m = arMatch;
             const st = arMyState();
@@ -5892,7 +5902,7 @@
                 A = { name: (me?.nickname || me?.username || 'TÚ').toUpperCase(), avatar: me?.avatar, field: deck.slice(0, 3), bench: deck.slice(3).filter(Boolean), energy: 0, kos: 0, target: 5, key: 'A' };
                 B = { name: 'RIVAL', field: [null, null, null], bench: [], energy: 0, kos: 0, target: 5, key: 'B' };
             }
-            const av = (s, el) => { const e = document.getElementById(el); e.innerHTML = s.avatar ? `<img src="${escapeHtml(s.avatar)}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover" onerror="this.remove()">` : escapeHtml((s.name || '?')[0]); };
+            const av = (s, el) => { const e = document.getElementById(el); e.innerHTML = s.avatar ? `<img loading="lazy" decoding="async" src="${escapeHtml(s.avatar)}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover" onerror="this.remove()">` : escapeHtml((s.name || '?')[0]); };
             av(A, 'ar-p1-av'); av(B, 'ar-p2-av');
             const myDiv = st ? arLeagueOf(st.elo) : AR_LEAGUE[0];
             document.getElementById('ar-p1-name').innerHTML = `${escapeHtml(A.name)} <span class="ar-pill mod" style="font-size:9px">${myDiv.name.toUpperCase()}</span>`;
@@ -5980,7 +5990,7 @@
                 </div>
                 <div class="ar-panel"><div class="ar-kicker">Duelos asíncronos · luchas contra su mazo de defensa</div><h3>RIVALES</h3>
                     <div class="ar-rivals">${rivals.length ? rivals.map(u => { const e = Number(u.arenaState.elo) || 1000, d = arLeagueOf(e);
-                        return `<div class="ar-rival"><img src="${gpAvatar(u)}" ${gpFallbackAttr(u)} alt=""><div><b>${escapeHtml(gpName(u))}</b><small>${d.icon} ${d.name} · ${e} ELO</small></div>
+                        return `<div class="ar-rival"><img loading="lazy" decoding="async" src="${gpAvatar(u)}" ${gpFallbackAttr(u)} alt=""><div><b>${escapeHtml(gpName(u))}</b><small>${d.icon} ${d.name} · ${e} ELO</small></div>
                         <small>${u.arenaState.weeklyStats?.week === arWeek() ? `${u.arenaState.weeklyStats.wins}–${u.arenaState.weeklyStats.losses}` : '0–0'}</small>
                         <button class="ar-btn red" ${v.ok ? '' : 'disabled'} onclick="AR.start('duel','${escapeHtml(u.id)}')">Retar</button></div>`; }).join('')
                         : '<p style="font-size:12px;color:var(--ar-ink-soft)">Nadie ha guardado su mazo todavía. Cuando alguien lo guarde, aparecerá aquí.</p>'}</div>
@@ -6014,7 +6024,7 @@
                 return `<div class="ar-deck-slot filled ${i < 3 ? 'starter' : ''} ${arPicked === i ? 'picked' : ''}" onclick="AR.slot(${i})" title="${escapeHtml(c.realName || c.name)}">
                     <button class="ar-slot-x" onclick="event.stopPropagation();AR.unslot(${i})" aria-label="Quitar">✕</button>
                     ${capOk ? `<button class="ar-slot-cap ${st.captainId === c.id ? 'on' : ''}" onclick="event.stopPropagation();AR.captain('${escapeHtml(c.id)}')" title="Capitán: +15% stats sin subir el coste">👑</button>` : ''}
-                    ${c.image && !c.guest ? `<img class="ar-slot-img" src="${escapeHtml(c.image)}" alt="" onerror="this.remove()">` : `<span style="font-size:20px">${c.emoji || tm.icon}</span>`}
+                    ${c.image && !c.guest ? `<img loading="lazy" decoding="async" class="ar-slot-img" src="${escapeHtml(c.image)}" alt="" onerror="this.remove()">` : `<span style="font-size:20px">${c.emoji || tm.icon}</span>`}
                     <strong style="font-size:12px">${tm.icon} ${escapeHtml(c.name)}</strong>
                     <span class="ar-slot-role">${roles[i]} · ${c.cost} PC · Nv.${c.lv}</span></div>`;
             }).join('');
@@ -7281,7 +7291,7 @@
             const prev = document.getElementById('gs-preview');
             prev.dataset.skin = skin.id;
             prev.className = 'gs-preview skin-swatch';
-            prev.innerHTML = (skin.kind === 'img' ? `<img src="${escapeHtml(skin.thumb.replace('-mini.jpg', '.jpg'))}" alt="">` : '') + '<span class="gs-shine"></span>';
+            prev.innerHTML = (skin.kind === 'img' ? `<img loading="lazy" decoding="async" src="${escapeHtml(skin.thumb.replace('-mini.jpg', '.jpg'))}" alt="">` : '') + '<span class="gs-shine"></span>';
             document.getElementById('gs-name').textContent = skin.name;
             document.getElementById('gs-sub').textContent = isDuplicate
                 ? `Repetido · +1 fragmento (${state.shards % 4}/4 para una ficha gratis)`
@@ -8181,7 +8191,7 @@
 
             container.innerHTML = `
                 <button onclick="inspectMyCollection()" title="Ver mis personajes en el catálogo" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-paper font-bold transition">
-                    <img src="${escapeHtml(currentUser.avatar || generateEditorialPlaceholder(currentUser.username))}" onerror="this.onerror=null;this.src='${generateEditorialPlaceholder(currentUser.username)}'" alt="" class="w-4 h-4 rounded-full object-cover" style="outline:2px solid ${escapeHtml(currentUser.color || '#C69738')}">
+                    <img loading="lazy" decoding="async" src="${escapeHtml(currentUser.avatar || generateEditorialPlaceholder(currentUser.username))}" onerror="this.onerror=null;this.src='${generateEditorialPlaceholder(currentUser.username)}'" alt="" class="w-4 h-4 rounded-full object-cover" style="outline:2px solid ${escapeHtml(currentUser.color || '#C69738')}">
                     <span>${userLabel(currentUser, '')}</span>
                     ${isAdminUser(currentUser) ? `<span class="inline-flex items-center px-1.5 py-0.2 rounded bg-gold text-ink font-mono text-[9px] font-black uppercase">ADMIN</span>` : ''}
                 </button>
@@ -8315,6 +8325,8 @@
         })();
         window.escapedScroll = escapedScroll;
 
+
+        document.addEventListener('load', (e) => { const t = e.target; if (t && t.tagName === 'IMG') t.classList.add('img-ready'); }, true);
         function renderCoverStory() {
             const weekStart = getWeekStart();
             const weekEnd = weekStart + 7 * 86400000;
@@ -8378,7 +8390,7 @@
                 const fb = generateEditorialPlaceholder(u?.username || '?');
                 return `<li class="wb-row">
                     <span class="wb-pos">${i + 1}</span>
-                    <img class="wb-av" src="${escapeHtml(u?.avatar || fb)}" onerror="this.onerror=null;this.src='${fb}'" alt="">
+                    <img loading="lazy" decoding="async" class="wb-av" src="${escapeHtml(u?.avatar || fb)}" onerror="this.onerror=null;this.src='${fb}'" alt="">
                     <span class="wb-main"><span class="wb-name">${escapeHtml(u ? (u.nickname || u.username) : '¿?')}</span><span class="wb-bar"><i style="--w:${Math.max(6, Math.round(r.ka / max * 100))}%"></i></span></span>
                     <span class="wb-ka">${r.ka.toLocaleString('es-ES')} ka<small>${r.n} claim${r.n === 1 ? '' : 's'}</small></span>
                 </li>`;
@@ -8406,7 +8418,7 @@
             const rList = document.getElementById('wb-rolls-list');
             rList.innerHTML = rl.length ? rl.slice(0, 3).map(({ u, n }) => {
                 const fb = generateEditorialPlaceholder(u.username || '?');
-                return `<li class="wb-roll" title="${n} tiradas"><img class="wb-av" src="${escapeHtml(u.avatar || fb)}" onerror="this.onerror=null;this.src='${fb}'" alt=""><span class="wb-roll-name">${escapeHtml(u.nickname || u.username)}</span><span class="wb-roll-n">${n.toLocaleString('es-ES')}</span></li>`;
+                return `<li class="wb-roll" title="${n} tiradas"><img loading="lazy" decoding="async" class="wb-av" src="${escapeHtml(u.avatar || fb)}" onerror="this.onerror=null;this.src='${fb}'" alt=""><span class="wb-roll-name">${escapeHtml(u.nickname || u.username)}</span><span class="wb-roll-n">${n.toLocaleString('es-ES')}</span></li>`;
             }).join('') : '<li class="wb-empty">Aún no se ha contado ninguna tirada. Empieza con !wa, !ha o !m.</li>';
             countUp(document.getElementById('wb-rolls-total'), rl.reduce((a, x) => a + x.n, 0));
             if (wbAnimated) list.classList.add('no-anim');
@@ -8724,7 +8736,7 @@
                     <article data-char="${escapeHtml(char.id)}" onclick="openCharacterModal('${escapeHtml(char.id)}')" class="magazine-card bg-white rounded-xl border border-neutral-200 overflow-hidden cursor-pointer flex flex-col shadow-sm ${pinned ? 'is-pinned-card ' + gpFrameClass(owner) : ''}">
                         <div class="relative aspect-[3/4] bg-neutral-900 overflow-hidden">
                             ${pinHtml}
-                            <img src="${escapeHtml(imgSrc)}" onerror="this.onerror=null;this.src='${fallback}'" alt="${escapeHtml(char.name)}" class="card-zoom-img w-full h-full object-cover">
+                            <img loading="lazy" decoding="async" src="${escapeHtml(imgSrc)}" onerror="this.onerror=null;this.src='${fallback}'" alt="${escapeHtml(char.name)}" class="card-zoom-img w-full h-full object-cover">
                             <span title="Puesto por kakera entre los ${characters.length} personajes del servidor" class="absolute top-2 left-2 px-1.5 py-0.5 rounded ${kaRank.get(char.id) <= 3 ? 'bg-gold text-ink' : 'bg-ink/85 text-white'} font-mono text-[9px] font-bold">
                                 TOP ${kaRank.get(char.id) || '—'}
                             </span>
@@ -8805,7 +8817,7 @@
                         return `
                             <div class="group p-2 rounded-xl border-l-4 border ${isFiltered ? 'border-ink bg-amber-50' : 'border-neutral-200 hover:border-ink bg-white'} flex items-center justify-between gap-1.5 transition" style="border-left-color:${escapeHtml(u.color || '#C69738')}">
                                 <button type="button" onclick="setOwnerFilter('${escapeHtml(u.id)}')" class="flex items-center gap-2 min-w-0 flex-1 text-left">
-                                    <img src="${escapeHtml(u.avatar || fallbackAvatar)}" onerror="this.onerror=null;this.src='${fallbackAvatar}'" alt="" class="w-8 h-8 rounded-full object-cover shrink-0 border border-neutral-200">
+                                    <img loading="lazy" decoding="async" src="${escapeHtml(u.avatar || fallbackAvatar)}" onerror="this.onerror=null;this.src='${fallbackAvatar}'" alt="" class="w-8 h-8 rounded-full object-cover shrink-0 border border-neutral-200">
                                     <div class="min-w-0">
                                         <div class="flex items-center gap-1 flex-wrap">
                                             <p class="font-bold text-xs text-ink truncate">${userLabel(u, '')}${isMe ? ' <span class="text-gold">(Tú)</span>' : ''}</p>
@@ -8934,7 +8946,7 @@
                     <div class="p-4 rounded-2xl border border-neutral-200 bg-paper flex flex-wrap items-center justify-between gap-4">
                         <div class="flex items-center gap-3">
                             <span class="w-8 h-8 rounded-full bg-ink text-goldLight font-mono font-bold text-xs flex items-center justify-center">#${idx + 1}</span>
-                            <img src="${escapeHtml(u.avatar || fallbackAvatar)}" onerror="this.onerror=null;this.src='${fallbackAvatar}'" alt="${escapeHtml(displayName(u))}" class="w-11 h-11 rounded-full object-cover border-2" style="border-color:${escapeHtml(u.color || '#C69738')}">
+                            <img loading="lazy" decoding="async" src="${escapeHtml(u.avatar || fallbackAvatar)}" onerror="this.onerror=null;this.src='${fallbackAvatar}'" alt="${escapeHtml(displayName(u))}" class="w-11 h-11 rounded-full object-cover border-2" style="border-color:${escapeHtml(u.color || '#C69738')}">
                             <div>
                                 <div class="flex items-center gap-2 flex-wrap">
                                     <h4 class="font-serif text-lg font-bold text-ink">${userLabel(u, '')}</h4>
@@ -9080,7 +9092,7 @@
                         return `
                             <section class="rounded-2xl border ${isMe ? 'border-gold' : 'border-neutral-200'} overflow-hidden">
                                 <button type="button" onclick="toggleCollapsedBlock('mudae_vitrina_collapsed', '${escapeHtml(ownerId)}')" aria-expanded="${!closed}" class="w-full flex items-center gap-3 p-3 ${isMe ? 'bg-amber-50' : 'bg-paper'} hover:bg-white text-left transition">
-                                    <img src="${escapeHtml(owner?.avatar || avatarFallback)}" onerror="this.onerror=null;this.src='${avatarFallback}'" alt="" class="w-9 h-9 rounded-full object-cover shrink-0" style="outline:2px solid ${escapeHtml(owner?.color || '#C69738')}">
+                                    <img loading="lazy" decoding="async" src="${escapeHtml(owner?.avatar || avatarFallback)}" onerror="this.onerror=null;this.src='${avatarFallback}'" alt="" class="w-9 h-9 rounded-full object-cover shrink-0" style="outline:2px solid ${escapeHtml(owner?.color || '#C69738')}">
                                     <div class="min-w-0 flex-1">
                                         <p class="font-serif font-bold text-base text-ink truncate">${isMe ? 'Tu vitrina' : userLabel(owner, '¿?')}</p>
                                         <p class="font-mono text-[10px] text-neutral-500">${list.length} en la vitrina · ${list.reduce((a, c) => a + (Number(c.kakera) || 0), 0).toLocaleString('es-ES')} ka</p>
@@ -9093,7 +9105,7 @@
                                             const fallback = generateEditorialPlaceholder(char.name);
                                             return `
                                                 <div onclick="openCharacterModal('${escapeHtml(char.id)}')" class="p-3 rounded-2xl bg-paper border border-neutral-200 hover:border-ink cursor-pointer flex items-center gap-3 transition">
-                                                    <img src="${escapeHtml(char.image || fallback)}" onerror="this.onerror=null;this.src='${fallback}'" alt="${escapeHtml(char.name)}" class="w-16 h-20 rounded-xl object-cover shrink-0">
+                                                    <img loading="lazy" decoding="async" src="${escapeHtml(char.image || fallback)}" onerror="this.onerror=null;this.src='${fallback}'" alt="${escapeHtml(char.name)}" class="w-16 h-20 rounded-xl object-cover shrink-0">
                                                     <div class="min-w-0">
                                                         <span class="px-2 py-0.5 rounded bg-crimson text-white font-mono text-[9px] font-bold">SE CAMBIA</span>
                                                         <h5 class="font-serif font-bold text-base text-ink truncate mt-1">${charTitleHtml(char)}</h5>
@@ -9132,7 +9144,7 @@
                     return `
                         <section class="rounded-2xl border ${isMe ? 'border-gold' : 'border-neutral-200'} overflow-hidden">
                             <button type="button" onclick="toggleCollapsedBlock('mudae_tradetags_collapsed', '${escapeHtml(ownerId)}')" aria-expanded="${!closed}" class="w-full flex items-center gap-3 p-3 ${isMe ? 'bg-amber-50' : 'bg-paper'} hover:bg-white text-left transition">
-                                <img src="${escapeHtml(owner?.avatar || avatarFallback)}" onerror="this.onerror=null;this.src='${avatarFallback}'" alt="" class="w-9 h-9 rounded-full object-cover shrink-0" style="outline:2px solid ${escapeHtml(owner?.color || '#C69738')};outline-offset:1px">
+                                <img loading="lazy" decoding="async" src="${escapeHtml(owner?.avatar || avatarFallback)}" onerror="this.onerror=null;this.src='${avatarFallback}'" alt="" class="w-9 h-9 rounded-full object-cover shrink-0" style="outline:2px solid ${escapeHtml(owner?.color || '#C69738')};outline-offset:1px">
                                 <div class="min-w-0 flex-1">
                                     <p class="font-serif font-bold text-base text-ink truncate">${isMe ? 'Tus etiquetas' : userLabel(owner, '¿?')}</p>
                                     <p class="font-mono text-[10px] text-neutral-500">${nNever ? `${nNever} ni de coña` : ''}${nNever && nRes ? ' · ' : ''}${nRes ? `${nRes} reservado${nRes === 1 ? '' : 's'}` : ''}</p>
@@ -9264,7 +9276,7 @@
                 const fb = generateEditorialPlaceholder(u.username || '?');
                 const n = albumsOf(u.id).length;
                 return `<button type="button" onclick="albumSetPerson('${escapeHtml(u.id)}')" aria-pressed="${albumUi.mode === 'album' && u.id === pid}" class="alb-person">
-                    <img src="${escapeHtml(u.avatar || fb)}" onerror="this.onerror=null;this.src='${fb}'" alt="" style="outline-color:${escapeHtml(u.color || '#C69738')}">
+                    <img loading="lazy" decoding="async" src="${escapeHtml(u.avatar || fb)}" onerror="this.onerror=null;this.src='${fb}'" alt="" style="outline-color:${escapeHtml(u.color || '#C69738')}">
                     <span>${u.id === me?.id ? 'Yo' : escapeHtml(displayNamePlain(u))}</span><small>${n}</small></button>`;
             }).join('');
 
@@ -9314,14 +9326,14 @@
                     <div class="p-4 space-y-3">
                         <div class="grid grid-cols-5 gap-1.5">${prev.map(s => {
                             const fb = generateEditorialPlaceholder(s.member.name);
-                            return `<img src="${escapeHtml(s.image || fb)}" onerror="this.onerror=null;this.src='${fb}'" alt="" class="alb-mini ${s.state === 'owned' ? '' : 'is-off'}">`;
+                            return `<img loading="lazy" decoding="async" src="${escapeHtml(s.image || fb)}" onerror="this.onerror=null;this.src='${fb}'" alt="" class="alb-mini ${s.state === 'owned' ? '' : 'is-off'}">`;
                         }).join('')}</div>
                         <div>
                             <div class="flex justify-between text-[11px] mb-1"><span class="text-neutral-500">${pct === 100 ? 'Colección completa' : `Faltan ${total - owned}`}</span><strong class="font-mono text-ink">${owned}/${total}</strong></div>
                             <div class="alb-bar"><i style="width:${pct}%"></i></div>
                         </div>
                         <div class="flex items-center gap-2 pt-1 border-t border-neutral-200">
-                            <img src="${escapeHtml(ownerU?.avatar || ofb)}" onerror="this.onerror=null;this.src='${ofb}'" alt="" class="w-6 h-6 rounded-full object-cover" style="outline:2px solid ${escapeHtml(ownerU?.color || '#C69738')};outline-offset:1px">
+                            <img loading="lazy" decoding="async" src="${escapeHtml(ownerU?.avatar || ofb)}" onerror="this.onerror=null;this.src='${ofb}'" alt="" class="w-6 h-6 rounded-full object-cover" style="outline:2px solid ${escapeHtml(ownerU?.color || '#C69738')};outline-offset:1px">
                             <span class="text-[11px] text-neutral-600 truncate">Álbum de <strong class="text-ink">${escapeHtml(displayNamePlain(ownerU, 'alguien que ya no está'))}</strong></span>
                         </div>
                     </div>
@@ -10159,7 +10171,7 @@
                 return `<button type="button" role="radio" aria-checked="${on}" ${left ? 'disabled' : ''} onclick="pickShowoffTarget('${escapeHtml(u.id)}')"
                         title="${left ? `Ya le ofreciste a ${escapeHtml(char.name)}: podrás volver a ofrecérselo en ${hours} h` : `Ofrecérselo a ${escapeHtml(displayNamePlain(u))}`}"
                         class="flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full border text-[11px] font-bold transition ${on ? 'bg-ink text-paper border-ink' : 'bg-white border-neutral-300 hover:border-ink text-ink'} disabled:opacity-45 disabled:cursor-not-allowed">
-                    <img src="${escapeHtml(u.avatar || generateEditorialPlaceholder(u.username))}" onerror="this.onerror=null;this.src='${generateEditorialPlaceholder(u.username)}'" alt="" class="w-5 h-5 rounded-full object-cover">
+                    <img loading="lazy" decoding="async" src="${escapeHtml(u.avatar || generateEditorialPlaceholder(u.username))}" onerror="this.onerror=null;this.src='${generateEditorialPlaceholder(u.username)}'" alt="" class="w-5 h-5 rounded-full object-cover">
                     ${escapeHtml(displayNamePlain(u))}${left ? ` <span class="font-mono font-normal">· ${hours} h</span>` : ''}
                 </button>`;
             }).join('') : '<p class="text-[11px] text-neutral-500">Todavía no hay más coleccionistas.</p>';
@@ -10659,7 +10671,7 @@
                         const fallback = generateEditorialPlaceholder(it.charName || 'CHAR');
                         return `
                             <button id="interest-card-${escapeHtml(it.id)}" onclick="openInterestModal('${escapeHtml(it.id)}')" class="w-full text-left p-3 rounded-2xl ${action ? 'bg-emerald-50 border-2 border-emerald-500' : 'bg-paper border border-neutral-300 hover:border-ink'} ${highlightInterestId === it.id ? 'ring-4 ring-gold' : ''} flex items-center gap-3 transition">
-                                <img src="${escapeHtml(char?.image || fallback)}" onerror="this.onerror=null;this.src='${fallback}'" alt="" class="w-12 h-16 rounded-lg object-cover shrink-0">
+                                <img loading="lazy" decoding="async" src="${escapeHtml(char?.image || fallback)}" onerror="this.onerror=null;this.src='${fallback}'" alt="" class="w-12 h-16 rounded-lg object-cover shrink-0">
                                 <div class="min-w-0 flex-1 text-xs space-y-1">
                                     ${action ? '<p class="font-mono text-[10px] font-bold uppercase text-crimson">● Te toca responder</p>' : ''}
                                     <p class="font-bold text-ink">
@@ -10692,7 +10704,7 @@
                         const fallback = generateEditorialPlaceholder(char.name);
                         return `
                             <div onclick="openCharacterModal('${escapeHtml(char.id)}')" class="p-2.5 rounded-2xl bg-paper border border-emerald-300 hover:border-emerald-600 cursor-pointer flex items-center gap-3 transition">
-                                <img src="${escapeHtml(char.image || fallback)}" onerror="this.onerror=null;this.src='${fallback}'" alt="" class="w-12 h-16 rounded-lg object-cover shrink-0">
+                                <img loading="lazy" decoding="async" src="${escapeHtml(char.image || fallback)}" onerror="this.onerror=null;this.src='${fallback}'" alt="" class="w-12 h-16 rounded-lg object-cover shrink-0">
                                 <div class="min-w-0">
                                     <span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white font-mono text-[9px] font-bold">OFERTAS</span>
                                     <h5 class="font-serif font-bold text-sm text-ink truncate mt-1">${escapeHtml(char.name)}</h5>
@@ -10728,7 +10740,7 @@
             return `
                 <button type="button" ${clickable ? `onclick="toggleInterestSelection('${escapeHtml(c.id)}')"` : 'disabled'} class="relative text-left rounded-xl overflow-hidden border-2 ${selected ? 'border-emerald-600 ring-2 ring-emerald-300' : 'border-neutral-200'} ${clickable ? 'hover:border-ink cursor-pointer' : 'cursor-default'} bg-white transition">
                     <div class="relative aspect-[3/4] bg-neutral-900">
-                        <img src="${escapeHtml(c.image || fallback)}" onerror="this.onerror=null;this.src='${fallback}'" alt="" class="w-full h-full object-cover">
+                        <img loading="lazy" decoding="async" src="${escapeHtml(c.image || fallback)}" onerror="this.onerror=null;this.src='${fallback}'" alt="" class="w-full h-full object-cover">
                         ${selected ? '<span class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-bold shadow">✓</span>' : ''}
                         <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-full bg-gold text-ink font-mono text-[9px] font-bold">${Number(c.kakera || 0)} ka</span>
                         ${tradeTagOf(c) ? `<span class="absolute top-1.5 left-1.5">${tradeTagHtml(c, 'icon')}</span>` : ''}
@@ -10758,7 +10770,7 @@
 
             const header = `
                 <div class="p-6 pb-4 border-b border-neutral-300 flex items-center gap-4 pr-16">
-                    <img src="${escapeHtml(target?.image || tFallback)}" onerror="this.onerror=null;this.src='${tFallback}'" alt="" class="w-14 h-20 rounded-xl object-cover shrink-0 border-2 border-ink">
+                    <img loading="lazy" decoding="async" src="${escapeHtml(target?.image || tFallback)}" onerror="this.onerror=null;this.src='${tFallback}'" alt="" class="w-14 h-20 rounded-xl object-cover shrink-0 border-2 border-ink">
                     <div class="min-w-0">
                         <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-700 font-bold">Intercambio por interés</p>
                         <h3 class="font-serif text-2xl font-black text-ink leading-tight truncate">${escapeHtml(targetName)}</h3>
@@ -10844,7 +10856,7 @@
                                 ${packs.map((p, i) => `
                                     <button onclick="chooseInterestPack('${escapeHtml(p.id)}')" ${p.ok ? '' : 'disabled'} class="w-full flex items-center gap-2 p-2 rounded-xl border-2 ${pickedPack?.id === p.id ? 'border-emerald-600 bg-emerald-50' : 'border-neutral-200 bg-white hover:border-ink'} disabled:opacity-40 text-left text-xs transition">
                                         <span class="px-2 py-0.5 rounded-full bg-ink text-paper font-mono text-[10px] font-bold shrink-0">Pack ${i + 1}</span>
-                                        <span class="flex -space-x-2 shrink-0">${p.list.filter(Boolean).slice(0, 5).map(c => `<img src="${escapeHtml(c.image || generateEditorialPlaceholder(c.name))}" onerror="this.onerror=null;this.src='${generateEditorialPlaceholder(c.name)}'" alt="" class="w-7 h-9 rounded object-cover border-2 border-white">`).join('')}</span>
+                                        <span class="flex -space-x-2 shrink-0">${p.list.filter(Boolean).slice(0, 5).map(c => `<img loading="lazy" decoding="async" src="${escapeHtml(c.image || generateEditorialPlaceholder(c.name))}" onerror="this.onerror=null;this.src='${generateEditorialPlaceholder(c.name)}'" alt="" class="w-7 h-9 rounded object-cover border-2 border-white">`).join('')}</span>
                                         <span class="flex-1 min-w-0"><strong>${p.list.map(c => escapeHtml(c?.name || '¿?')).join(' + ')}</strong> <span class="text-neutral-500">→ por ${escapeHtml(targetName)}</span>${p.ok ? '' : ' <span class="text-crimson">(ya no tienes alguno)</span>'}</span>
                                         <span class="font-mono text-[10px] text-neutral-500 shrink-0">${p.list.reduce((a, c) => a + (Number(c?.kakera) || 0), 0)} ka</span>
                                     </button>`).join('')}
@@ -11504,7 +11516,7 @@
                 }
                 return `
                     <div class="p-3 rounded-2xl ${e.superwish && !forUserId ? 'bg-amber-50 border-2 border-gold' : 'bg-paper border border-neutral-200'} flex gap-3">
-                        <img src="${escapeHtml(e.image || fallback)}" onerror="this.onerror=null;this.src='${fallback}'" alt="" class="w-16 h-24 rounded-xl object-cover shrink-0 bg-neutral-900">
+                        <img loading="lazy" decoding="async" src="${escapeHtml(e.image || fallback)}" onerror="this.onerror=null;this.src='${fallback}'" alt="" class="w-16 h-24 rounded-xl object-cover shrink-0 bg-neutral-900">
                         <div class="min-w-0 flex-1 space-y-1.5">
                             <div>
                                 <p class="font-mono text-[9px] uppercase tracking-wider text-neutral-400 truncate">${escapeHtml(e.series || 'Serie desconocida')}</p>
@@ -11546,7 +11558,7 @@
                 return `
                     <section class="rounded-2xl border ${isMe ? 'border-gold' : 'border-neutral-200'} overflow-hidden">
                         <button type="button" onclick="toggleWishBlock('${escapeHtml(u.id)}')" aria-expanded="${!closed}" class="w-full flex items-center gap-3 p-3 ${isMe ? 'bg-amber-50' : 'bg-paper'} hover:bg-white text-left transition">
-                            <img src="${escapeHtml(u.avatar || avatarFallback)}" onerror="this.onerror=null;this.src='${avatarFallback}'" alt="" class="w-9 h-9 rounded-full object-cover shrink-0" style="outline:2px solid ${escapeHtml(u.color || '#C69738')}">
+                            <img loading="lazy" decoding="async" src="${escapeHtml(u.avatar || avatarFallback)}" onerror="this.onerror=null;this.src='${avatarFallback}'" alt="" class="w-9 h-9 rounded-full object-cover shrink-0" style="outline:2px solid ${escapeHtml(u.color || '#C69738')}">
                             <div class="min-w-0 flex-1">
                                 <p class="font-serif font-bold text-base text-ink truncate">${isMe ? 'Tus deseados' : userLabel(u, '¿?')}</p>
                                 <p class="font-mono text-[10px] text-neutral-500">${list.length} deseado${list.length === 1 ? '' : 's'} · ${total.toLocaleString('es-ES')} ka${unknown ? ` · ${unknown} sin valor` : ''}</p>
