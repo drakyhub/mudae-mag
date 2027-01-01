@@ -2386,16 +2386,27 @@
         @keyframes imgIn { from { opacity: 0; } to { opacity: 1; } }
         @media (prefers-reduced-motion: reduce) { .card-zoom-img, .alb-photo img, .esc-photo img, .tt-card img { animation: none; } .img-ready { animation: none !important; } }
 
-        /* Secciones del álbum: un título fino dentro de la misma cuadrícula */
-        .alb-sec { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin-top: 6px; padding: 2px 2px 0; min-height: 26px; border-radius: 10px; }
-        .alb-sec:first-child { margin-top: 0; }
-        .alb-sec-name { font: 900 15px/1 "Playfair Display", Georgia, serif; color: var(--sk-ink, #1c1917); white-space: nowrap; }
-        .alb-sec-line { flex: 1; height: 0; border-top: 1.5px dashed color-mix(in srgb, var(--sk-ink, #1c1917) 25%, transparent); }
-        .alb-sec-count { font: 700 11px/1 "Space Mono", monospace; color: var(--sk-muted, #78716c); }
+        /* Secciones del álbum: bloques de color plegables */
+        .alb-secbox { border-radius: 18px; padding: 10px 12px 12px; background: color-mix(in srgb, var(--sec) 14%, var(--sk-surface, #fff)); border: 1.5px solid color-mix(in srgb, var(--sec) 45%, transparent); box-shadow: inset 4px 0 0 var(--sec); transition: background .2s; }
+        .alb-secbox.is-closed { padding-bottom: 10px; }
+        .alb-secbox.is-done { box-shadow: inset 4px 0 0 var(--sec), 0 0 0 2px #C69738; }
+        .alb-sec { display: flex; align-items: center; gap: 10px; min-height: 30px; padding: 2px 2px 2px 4px; border-radius: 10px; cursor: pointer; user-select: none; }
+        .alb-secbox:not(.is-closed) .alb-sec { margin-bottom: 10px; }
+        .alb-sec:focus-visible { outline: 2px solid var(--sec); outline-offset: 2px; }
+        .alb-sec-chev { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; font-size: 13px; color: #fff; background: var(--sec); transition: transform .2s; flex-shrink: 0; }
+        .alb-secbox.is-closed .alb-sec-chev { transform: rotate(-90deg); }
+        .alb-sec-name { font: 900 17px/1 "Playfair Display", Georgia, serif; color: var(--sk-ink, #1c1917); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .alb-sec-peek { display: flex; gap: 3px; margin-left: 4px; }
+        .alb-sec-peek img, .alb-sec-peek i { width: 20px; height: 26px; border-radius: 4px; object-fit: cover; object-position: top; background: #27272a; border: 1px solid color-mix(in srgb, var(--sec) 60%, transparent); }
+        .alb-sec-peek img.is-off { filter: grayscale(1) brightness(.6); }
+        .alb-sec-mini { flex: 1; min-width: 40px; height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--sec) 22%, transparent); overflow: hidden; }
+        .alb-sec-mini > i { display: block; height: 100%; border-radius: 999px; background: var(--sec); }
+        .alb-sec-count { font: 800 12px/1 "Space Mono", monospace; color: var(--sk-ink, #1c1917); opacity: .75; white-space: nowrap; }
+        @media (max-width: 640px) { .alb-sec-peek { display: none; } }
         .alb-sec-tools { display: inline-flex; gap: 2px; }
         .alb-sec-tools button { width: 24px; height: 24px; border-radius: 7px; font-size: 12px; color: var(--sk-ink, #1c1917); background: color-mix(in srgb, var(--sk-ink, #1c1917) 8%, transparent); }
         .alb-sec-tools button:hover { background: color-mix(in srgb, var(--sk-ink, #1c1917) 18%, transparent); }
-        .alb-sec.is-org { padding: 6px 8px; border: 1.5px dashed color-mix(in srgb, var(--sk-ink, #1c1917) 22%, transparent); }
+        .alb-sec.is-org { padding: 6px 8px; border: 1.5px dashed color-mix(in srgb, var(--sec) 60%, transparent); }
         .alb-sec.is-drop, .alb-cromo.is-drop { outline: 3px solid #8b5cf6; outline-offset: 2px; background-color: color-mix(in srgb, #8b5cf6 10%, transparent); }
         .alb-cromo.is-org { cursor: grab; }
         .alb-cromo.is-org:active { cursor: grabbing; }
@@ -2410,6 +2421,16 @@
         .alb-cromo.is-fled .alb-photo img { filter: grayscale(1) sepia(.45) hue-rotate(-30deg) saturate(2.4) brightness(.6); }
         .alb-fled-stamp { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%) rotate(-14deg); white-space: nowrap; font: 900 13px/1 "Inter", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: rgba(190,18,60,.88); border: 2px solid #fecdd3; padding: 6px 10px; border-radius: 4px; box-shadow: 0 6px 14px rgba(0,0,0,.45); }
         .alb-state.is-fled { background: #ffe4e6; color: #9f1239; }
+
+        /* Arrastre de cromos */
+        .alb-cromo.is-org { cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+        .alb-cromo.is-org img { -webkit-user-drag: none; pointer-events: none; }
+        .alb-cromo.is-pressing { transform: scale(.97); transition: transform .28s; }
+        .alb-cromo.is-lifted { opacity: .3; transform: scale(.96); }
+        .alb-ghost { position: fixed !important; z-index: 120; pointer-events: none; margin: 0; transform: rotate(-3deg) scale(1.04); box-shadow: 0 24px 40px -12px rgba(0,0,0,.6) !important; opacity: .95; transition: none !important; }
+        body.alb-dragging, body.alb-dragging * { cursor: grabbing !important; }
+        .alb-cromo.is-drop-before { box-shadow: -6px 0 0 -1px #8b5cf6, 0 10px 20px -14px rgba(0,0,0,.6) !important; }
+        .alb-secbox.is-drop { outline: 3px solid #8b5cf6; outline-offset: 2px; background: color-mix(in srgb, #8b5cf6 14%, var(--sk-surface, #fff)); }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-gold selection:text-white">
@@ -9320,6 +9341,7 @@
         function renderAlbumView() {
             const root = document.getElementById('album-root');
             if (!root) return;
+            if (albumDrag.active) { albumDrag.pendingRender = true; return; }   // no cortar un arrastre a medias
             const me = getCurrentUser();
             const person = albumPerson();
             const pid = person?.id || null;
@@ -9412,7 +9434,7 @@
                 const idx = slots.indexOf(s) + 1;
                 const fb = generateEditorialPlaceholder(s.member.name);
                 const mi = (c.members || []).indexOf(s.member);
-                const onclick = organize ? `albumPickSection(event, ${mi})` : s.char ? `openCharacterModal('${escapeHtml(s.char.id)}')` : `albumCopyIm('${escapeHtml(s.member.name.replace(/'/g, "\\'"))}')`;
+                const onclick = organize ? `if(!albumDrag.justDropped) albumPickSection(event, ${mi})` : s.char ? `openCharacterModal('${escapeHtml(s.char.id)}')` : `albumCopyIm('${escapeHtml(s.member.name.replace(/'/g, "\\'"))}')`;
                 let label = '';
                 // Mirando el álbum de otro: si el que le falta lo tienes tú, se lo restriegas
                 const taunt = !isMe && me && s.state === 'other' && albumSamePerson(s.char.ownerId, me.id);
@@ -9425,7 +9447,7 @@
                 }
                 else label = `<span class="alb-state is-free">${s.info ? 'Libre en Mudae' : 'Sin foto · !im'}</span>`;
                 return `
-                    <article class="alb-cromo is-${s.state} ${taunt ? 'is-taunt' : ''} ${s.escaped ? 'is-fled' : ''} ${s.image ? '' : 'no-img'} ${organize ? 'is-org' : ''}" data-mi="${mi}" ${organize ? `draggable="true" ondragstart="albumDragStart(event, ${mi})" ondragover="albumDragOver(event)" ondragleave="this.classList.remove('is-drop')" ondrop="albumDropOn(event, ${mi})"` : ''} onclick="${onclick}" title="${organize ? 'Arrastra a otra sección o pulsa para elegirla' : taunt ? `Le falta a ${escapeHtml(displayNamePlain(person, ''))} y es tuyo: ábrelo si quieres ofrecérselo` : s.char ? 'Abrir ficha' : `Pulsa para copiar «!im ${escapeHtml(s.member.name)}»`}">
+                    <article class="alb-cromo is-${s.state} ${taunt ? 'is-taunt' : ''} ${s.escaped ? 'is-fled' : ''} ${s.image ? '' : 'no-img'} ${organize ? 'is-org' : ''}" data-mi="${mi}" onclick="${onclick}" title="${organize ? 'Arrastra a otra sección o pulsa para elegirla' : taunt ? `Le falta a ${escapeHtml(displayNamePlain(person, ''))} y es tuyo: ábrelo si quieres ofrecérselo` : s.char ? 'Abrir ficha' : `Pulsa para copiar «!im ${escapeHtml(s.member.name)}»`}">
                         <span class="alb-num">Nº ${String(idx).padStart(2, '0')}</span>
                         <div class="alb-photo">
                             ${s.image ? `<img src="${escapeHtml(s.image)}" onerror="this.onerror=null;this.src='${fb}'" alt="${escapeHtml(s.member.name)}" loading="lazy">` : `<span class="alb-q">?</span>`}
@@ -9438,22 +9460,38 @@
                         ${organize ? `<span class="alb-state is-free">↔ ${escapeHtml(s.member.section || 'Sin sección')}</span>` : label}
                     </article>`;
             };
-            // Agrupado por secciones: un título fino que ocupa la fila, dentro de la misma cuadrícula
-            let cromos = '';
-            const secHead = (name, list, key) => {
-                const have = list.filter(x => x.state === 'owned').length;
-                const tools = organize && key !== null ? `<span class="alb-sec-tools"><button type="button" onclick="albumRenameSection(${key})" title="Renombrar">✎</button><button type="button" onclick="albumMoveSection(${key}, -1)" title="Subir">↑</button><button type="button" onclick="albumMoveSection(${key}, 1)" title="Bajar">↓</button><button type="button" onclick="albumDeleteSection(${key})" title="Quitar sección (los personajes pasan a «Sin sección»)">✕</button></span>` : '';
-                return `<div class="alb-sec ${organize ? 'is-org' : ''}" data-sec="${escapeHtml(name || '')}" ${organize ? `ondragover="albumDragOver(event)" ondragleave="this.classList.remove('is-drop')" ondrop="albumDropOnSection(event, ${key === null ? 'null' : key})"` : ''}>
-                    <span class="alb-sec-name">${escapeHtml(name || 'Sin sección')}</span><span class="alb-sec-line"></span><span class="alb-sec-count">${have}/${list.length}</span>${tools}</div>`;
+            // Secciones en bloques de color que se pliegan y despliegan (se recuerda en este navegador)
+            const SEC_COLORS = ['#f59e0b', '#3b82f6', '#ec4899', '#10b981', '#8b5cf6', '#f97316', '#06b6d4', '#ef4444'];
+            const closedSet = albumClosedSections();
+            let cromos = '', grouped = false;
+            const secBlock = (name, listShown, listAll, key, color) => {
+                const have = listAll.filter(x => x.state === 'owned').length;
+                const ck = `${c.id}|${name || ''}`;
+                const closed = closedSet.has(ck);
+                const pct = Math.round(have / Math.max(1, listAll.length) * 100);
+                const tools = organize && key !== null ? `<span class="alb-sec-tools" onclick="event.stopPropagation()"><button type="button" onclick="albumRenameSection(${key})" title="Renombrar">✎</button><button type="button" onclick="albumMoveSection(${key}, -1)" title="Subir">↑</button><button type="button" onclick="albumMoveSection(${key}, 1)" title="Bajar">↓</button><button type="button" onclick="albumDeleteSection(${key})" title="Quitar sección (los personajes pasan a «Sin sección»)">✕</button></span>` : '';
+                const peek = closed ? `<span class="alb-sec-peek">${listAll.slice(0, 6).map(x => x.image ? `<img src="${escapeHtml(x.image)}" alt="" class="${x.state === 'owned' ? '' : 'is-off'}" loading="lazy">` : '<i></i>').join('')}</span>` : '';
+                return `<section class="alb-secbox ${closed ? 'is-closed' : ''} ${have === listAll.length && listAll.length ? 'is-done' : ''}" style="--sec:${color}" data-seckey="${key === null ? '' : key}">
+                    <div class="alb-sec ${organize ? 'is-org' : ''}" data-sec="${escapeHtml(name || '')}" role="button" tabindex="0" aria-expanded="${!closed}"
+                         onclick="albumToggleSection('${escapeHtml(ck.replace(/'/g, "\\'"))}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+                        <span class="alb-sec-chev" aria-hidden="true">▾</span>
+                        <span class="alb-sec-name">${escapeHtml(name || 'Sin sección')}</span>
+                        ${peek}
+                        <span class="alb-sec-mini"><i style="width:${pct}%"></i></span>
+                        <span class="alb-sec-count">${have === listAll.length && listAll.length ? '★ ' : ''}${have}/${listAll.length}</span>${tools}
+                    </div>
+                    ${closed ? '' : `<div class="alb-sec-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">${listShown.map(cromoHtml).join('') || `<p class="col-span-full text-xs opacity-60 italic px-1">${organize ? 'Arrastra aquí los cromos de esta sección.' : 'Nada con este filtro.'}</p>`}</div>`}
+                </section>`;
             };
             if (secs.length || organize) {
+                grouped = true;
                 const loose = shown.filter(x => !x.member.section || !secs.includes(x.member.section));
                 const looseAll = slots.filter(x => !x.member.section || !secs.includes(x.member.section));
-                if (loose.length || organize) cromos += (secs.length || organize ? secHead('', looseAll, null) : '') + loose.map(cromoHtml).join('');
+                if (loose.length || organize) cromos += secBlock('', loose, looseAll, null, '#a8a29e');
                 secs.forEach((name, k) => {
                     const inSec = shown.filter(x => x.member.section === name);
                     if (!inSec.length && !organize) return;
-                    cromos += secHead(name, slots.filter(x => x.member.section === name), k) + inSec.map(cromoHtml).join('');
+                    cromos += secBlock(name, inSec, slots.filter(x => x.member.section === name), k, SEC_COLORS[k % SEC_COLORS.length]);
                 });
             } else cromos = shown.map(cromoHtml).join('');
             return `
@@ -9473,9 +9511,119 @@
                     </div>
                     <div class="alb-bar mt-3"><i style="width:${pct}%"></i></div>
                 </div>
-                ${organize ? `<div class="alb-org-bar"><span>Arrastra los cromos a una sección o pulsa uno para elegirla. Los cambios se guardan solos.</span><button type="button" onclick="albumAddSection()" class="alb-chip">＋ Nueva sección</button></div>` : ''}
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">${cromos || '<p class="text-xs text-neutral-500 italic">Nada que mostrar con este filtro.</p>'}</div>`;
+                ${organize ? `<div class="alb-org-bar"><span>Arrastra los cromos a otra sección o entre otros cromos (en el móvil, mantén pulsado un momento). También puedes tocar uno y elegir la sección. Se guarda solo.</span><button type="button" onclick="albumAddSection()" class="alb-chip">＋ Nueva sección</button></div>` : ''}
+                ${grouped ? `<div class="space-y-3">${cromos}</div>` : `<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">${cromos || '<p class="text-xs text-neutral-500 italic">Nada que mostrar con este filtro.</p>'}</div>`}`;
         }
+
+        function albumClosedSections() {
+            try { return new Set(JSON.parse(localStorage.getItem('mudae_album_closed') || '[]')); } catch (_) { return new Set(); }
+        }
+        function albumToggleSection(ck) {
+            const set = albumClosedSections();
+            if (set.has(ck)) set.delete(ck); else set.add(ck);
+            try { localStorage.setItem('mudae_album_closed', JSON.stringify([...set].slice(-300))); } catch (_) {}
+            renderAlbumView();
+        }
+        window.albumToggleSection = albumToggleSection;
+        // ---- Arrastre propio (ratón y dedo): fluido, sin cortes y soltando en cualquier parte del bloque ----
+        const albumDrag = { active: false, pendingRender: false, justDropped: false };
+        window.albumDrag = albumDrag;
+        (function wireAlbumDrag() {
+            const root = document.getElementById('album-root');
+            if (!root) return;
+            let st = null;          // { mi, el, x, y, pointerId, touch, timer, ghost, dx, dy, target }
+            const clearMarks = () => document.querySelectorAll('#album-root .is-drop, #album-root .is-drop-before').forEach(e => e.classList.remove('is-drop', 'is-drop-before'));
+            const begin = (e) => {
+                albumDrag.active = true;
+                const r = st.el.getBoundingClientRect();
+                st.dx = st.x - r.left; st.dy = st.y - r.top;
+                const g = st.el.cloneNode(true);
+                g.className += ' alb-ghost';
+                g.style.width = r.width + 'px';
+                g.style.left = (st.x - st.dx) + 'px'; g.style.top = (st.y - st.dy) + 'px';
+                document.body.appendChild(g);
+                st.ghost = g;
+                st.el.classList.add('is-lifted');
+                document.body.classList.add('alb-dragging');
+                if (navigator.vibrate && st.touch) try { navigator.vibrate(12); } catch (_) {}
+            };
+            const findTarget = (x, y) => {
+                const under = document.elementFromPoint(x, y);
+                if (!under || !root.contains(under)) return null;
+                const card = under.closest('.alb-cromo');
+                if (card && card !== st.el) return { type: 'card', el: card, mi: Number(card.dataset.mi) };
+                const box = under.closest('.alb-secbox');
+                if (box) return { type: 'box', el: box, key: box.dataset.seckey === '' ? null : Number(box.dataset.seckey) };
+                return null;
+            };
+            let raf = 0, lastX = 0, lastY = 0;
+            const frame = () => {
+                raf = 0;
+                if (!st?.ghost) return;
+                st.ghost.style.left = (lastX - st.dx) + 'px';
+                st.ghost.style.top = (lastY - st.dy) + 'px';
+                const t = findTarget(lastX, lastY);
+                clearMarks();
+                st.target = t;
+                if (t?.type === 'card') t.el.classList.add('is-drop-before');
+                else if (t?.type === 'box') t.el.classList.add('is-drop');
+                // desplazar la página cerca de los bordes
+                const edge = 70, vh = window.innerHeight;
+                if (lastY < edge) window.scrollBy(0, -Math.ceil((edge - lastY) / 4));
+                else if (lastY > vh - edge) window.scrollBy(0, Math.ceil((lastY - (vh - edge)) / 4));
+            };
+            const move = (x, y) => { lastX = x; lastY = y; if (!raf) raf = requestAnimationFrame(frame); };
+            const finish = (drop) => {
+                if (!st) return;
+                clearTimeout(st.timer);
+                const wasActive = albumDrag.active;
+                if (wasActive && drop) { if (raf) { cancelAnimationFrame(raf); raf = 0; } st.target = findTarget(lastX, lastY); }   // el último movimiento puede no haberse pintado aún
+                if (st.ghost) st.ghost.remove();
+                st.el.classList.remove('is-lifted', 'is-pressing');
+                document.body.classList.remove('alb-dragging');
+                clearMarks();
+                const t = st.target, mi = st.mi;
+                st = null;
+                albumDrag.active = false;
+                if (wasActive) {
+                    albumDrag.justDropped = true; setTimeout(() => { albumDrag.justDropped = false; }, 60);
+                    const c = albumCurrentEditable();
+                    if (drop && c && t) {
+                        if (t.type === 'card') albumSetMemberSection(c, mi, c.members[t.mi]?.section || '', t.mi);
+                        else albumSetMemberSection(c, mi, t.key === null ? '' : albumSectionsOf(c)[t.key]);
+                        albumDrag.pendingRender = false;
+                        return;
+                    }
+                }
+                if (albumDrag.pendingRender) { albumDrag.pendingRender = false; renderAlbumView(); }
+            };
+            const blockScroll = (e) => { if (albumDrag.active) e.preventDefault(); };
+            // registrado desde el principio: así el navegador sabe que puede frenar el desplazamiento al arrastrar
+            root.addEventListener('touchmove', blockScroll, { passive: false });
+            root.addEventListener('pointerdown', (e) => {
+                const el = e.target.closest('.alb-cromo.is-org');
+                if (!el || e.button > 0) return;
+                st = { mi: Number(el.dataset.mi), el, x: e.clientX, y: e.clientY, pointerId: e.pointerId, touch: e.pointerType !== 'mouse' };
+                if (st.touch) {
+                    // en el móvil: mantener pulsado un momento para coger el cromo (si no, se desplaza la página)
+                    el.classList.add('is-pressing');
+                    st.timer = setTimeout(() => { if (st && !albumDrag.active) begin(); }, 280);
+                } else e.preventDefault();
+            });
+            window.addEventListener('pointermove', (e) => {
+                if (!st || e.pointerId !== st.pointerId) return;
+                if (!albumDrag.active) {
+                    const far = Math.hypot(e.clientX - st.x, e.clientY - st.y) > 6;
+                    if (st.touch) { if (far) finish(false); return; }   // se movió antes de tiempo: era un desplazamiento
+                    if (!far) return;
+                    begin();
+                }
+                move(e.clientX, e.clientY);
+            });
+            window.addEventListener('pointerup', (e) => { if (st && e.pointerId === st.pointerId) finish(true); });
+            window.addEventListener('pointercancel', (e) => { if (st && e.pointerId === st.pointerId) finish(false); });
+            window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && albumDrag.active) finish(false); });
+        })();
 
         // ---- Organizar secciones desde el propio álbum ----
         let albumDragIdx = null;
