@@ -4116,7 +4116,9 @@
         // Caché local en el navegador: al recargar o volver pronto solo se paga lo que cambió
         let db;
         try {
-            db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
+            // Conexión por «long polling»: algunos antivirus, bloqueadores y routers retienen la conexión en streaming
+            // de Firebase y la web tardaba 10-20 s en recibir datos («Could not reach Cloud Firestore backend»)
+            db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }), experimentalForceLongPolling: true });
         } catch (err) {
             console.warn('Caché local no disponible, uso normal:', err?.message);
             db = getFirestore(app);
