@@ -4118,9 +4118,11 @@
         try {
             // Conexión por «long polling»: algunos antivirus, bloqueadores y routers retienen la conexión en streaming
             // de Firebase y la web tardaba 10-20 s en recibir datos («Could not reach Cloud Firestore backend»)
-            // Modo de pruebas por la dirección: ?fs=memoria (sin copia guardada), ?fs=auto (conexión automática), ?fs=memoria,auto
+            // Por defecto: sin copia guardada en el navegador (con ella, en algunos navegadores Firebase no llegaba
+            // a conectar con la nube: «Could not reach Cloud Firestore backend») y con la conexión automática.
+            // Para pruebas, por la dirección: ?fs=guardada (usa la copia guardada), ?fs=lp (fuerza long polling)
             const fsMode = new URLSearchParams(location.search).get('fs') || '';
-            const fsMemory = /memoria/i.test(fsMode), fsAuto = /auto/i.test(fsMode);
+            const fsMemory = !/guardada/i.test(fsMode), fsAuto = !/\blp\b/i.test(fsMode);
             db = initializeFirestore(app, {
                 localCache: fsMemory ? memoryLocalCache() : persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
                 ...(fsAuto ? {} : { experimentalForceLongPolling: true })
